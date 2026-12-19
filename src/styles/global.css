@@ -2,7 +2,8 @@
 @import '@fontsource-variable/schibsted-grotesk';
 
 /* One sans family for the site; the serif is kept only for reading long essays.
- * Neutral greys, one accent, and a dark scheme that follows the reader's system. */
+ * Neutral greys, one accent. Light is the default; the dark scheme is a choice
+ * the reader makes with the toggle, kept in localStorage and applied before paint. */
 :root {
   --bg: #FFFFFF;
   --surface: #FFFFFF;
@@ -23,24 +24,23 @@
   --font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
   --max-width: 1120px;
   --sidebar-width: 236px;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0E0E10;
-    --surface: #141417;
-    --surface-2: #1C1C20;
-    --text: #EDEDEF;
-    --soft: #D2D3D8;
-    --muted: #A0A1A8;
-    --faint: #84858D;
-    --accent: #8FA3FF;
-    --accent-soft: rgba(143, 163, 255, 0.12);
-    --loss: #F0895B;
-    --hairline: #232327;
-    --hairline-strong: #2F2F34;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0E0E10;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --text: #EDEDEF;
+  --soft: #D2D3D8;
+  --muted: #A0A1A8;
+  --faint: #84858D;
+  --accent: #8FA3FF;
+  --accent-soft: rgba(143, 163, 255, 0.12);
+  --loss: #F0895B;
+  --hairline: #232327;
+  --hairline-strong: #2F2F34;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -192,6 +192,24 @@ main {
   margin-top: 0.65rem;
   font-size: 0.9rem;
 }
+
+/* Theme toggle: a plain text button, styled like the sidebar links. */
+.theme-toggle {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.topbar .theme-toggle { margin: 0 0 0 0.35rem; padding: 0.35rem 0.65rem; font-size: 0.92rem; font-weight: 500; border-radius: 8px; }
+.topbar .theme-toggle:hover { background: var(--surface-2); }
 
 /* Below 960px the sidebar becomes a compact header above the content. */
 @media (max-width: 959px) {

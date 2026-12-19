@@ -51,6 +51,10 @@ const NAV = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      // The site is light by default; a reader who chose dark keeps it across visits.
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -111,6 +115,7 @@ const NAV = [
           </a>
           <nav class="topbar-nav" aria-label="Pages">
             {NAV.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
           </nav>
         </header>
       )}
@@ -143,6 +148,8 @@ const NAV = [
           <a href="https://bitsnneurons.substack.com" target="_blank" rel="noopener">Newsletter</a>
         </nav>
         <a class="sidebar-mail" href="mailto:srijanskt@gmail.com">srijanskt@gmail.com</a>
+        <br />
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
       </aside>
       )}
 
@@ -168,5 +175,27 @@ const NAV = [
         </footer>
       </main>
     </div>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('[data-theme-toggle]');
+        function paint() {
+          var dark = root.dataset.theme === 'dark';
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-pressed', String(dark));
+            buttons[i].textContent = dark ? 'Light mode' : 'Dark mode';
+          }
+        }
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener('click', function () {
+            var dark = root.dataset.theme !== 'dark';
+            if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+            paint();
+          });
+        }
+        paint();
+      })();
+    </script>
   </body>
 </html>
