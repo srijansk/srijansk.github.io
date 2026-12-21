@@ -43,6 +43,19 @@ const NAV = [
   { href: '/design/', label: 'Design' },
   { href: '/talks/', label: 'Speaking' },
 ].map((n) => ({ ...n, current: n.href === '/' ? path === '/' : path.startsWith(n.href) }));
+
+// Visit counter (GoatCounter). It sets no cookie. The script sends the page
+// path and title, the referrer, the query string, the screen size and a bot
+// flag, and the request itself carries the IP address and User-Agent.
+// GoatCounter holds those last two for up to 8 hours to recognise a repeat
+// visit, and by default keeps counts by page, referrer, browser, system,
+// location and screen width: https://www.goatcounter.com/help/privacy
+// Leave the code empty to turn the counter off. The script is pinned to one
+// version with an integrity hash
+// (https://www.goatcounter.com/help/countjs-versions), and it does not count
+// visits on localhost.
+const GOATCOUNTER_CODE = 'srijansaket';
+const countVisits = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
 ---
 
 <!doctype html>
@@ -197,5 +210,15 @@ const NAV = [
         paint();
       })();
     </script>
+    {countVisits && (
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+        src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      ></script>
+    )}
   </body>
 </html>
