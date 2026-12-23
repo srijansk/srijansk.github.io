@@ -279,7 +279,7 @@ strong { font-weight: 600; color: var(--text); }
 /* ===== Sections =====
  * Spacing, not rules, separates sections on identity pages.
  */
-.section { margin-top: 4.25rem; }
+.section { margin-top: 4.25rem; scroll-margin-top: 1.5rem; }
 .section:first-of-type { margin-top: 0; }
 @media (min-width: 720px) { .section { margin-top: 5rem; } }
 
@@ -313,7 +313,8 @@ strong { font-weight: 600; color: var(--text); }
   font-weight: 650;
   letter-spacing: -0.026em;
   margin: 0 0 1.1rem;
-  max-width: 19ch;
+  max-width: 22ch;
+  text-wrap: balance;
 }
 @media (min-width: 720px) { .intro-title { font-size: 2.65rem; } }
 .intro-text {
@@ -324,10 +325,11 @@ strong { font-weight: 600; color: var(--text); }
   margin: 0;
 }
 @media (min-width: 720px) { .intro-text { font-size: 1.16rem; } }
+.intro-text + .intro-text { margin-top: 0.9rem; }
 .intro-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.6rem;
+  gap: 0.3rem 1.5rem;
   margin: 1.3rem 0 0;
   font-size: 0.92rem;
   color: var(--faint);
@@ -335,58 +337,83 @@ strong { font-weight: 600; color: var(--text); }
 .intro-facts a { color: var(--muted); text-decoration: none; }
 .intro-facts a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; }
 
-/* Beliefs: each one carries a numbered chip that links to the piece making
- * the case; hovering or focusing it shows the finding behind the belief. */
-.belief-list { list-style: none; padding: 0; margin: 0; }
-.belief-list li {
-  position: relative;
-  padding: 0.8rem 0;
+/* Takes: the position, then what it rests on and what would change it. One
+ * column on narrow containers; from 640px the position sits on the left so the
+ * five can be read straight down, and the evidence sits beside each. */
+.takes { container-type: inline-size; }
+.take-list { list-style: none; padding: 0; margin: 0; counter-reset: take; }
+.take-list > li {
+  counter-increment: take;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  row-gap: 0.6rem;
+  padding: 1.2rem 0 1.3rem;
   border-top: 1px solid var(--hairline);
-  font-size: 1.04rem;
-  line-height: 1.5;
 }
-.belief-list li:last-child { border-bottom: 1px solid var(--hairline); }
-.cite { margin-left: 0.4rem; text-decoration: none; }
-.cite-n {
-  display: inline-block;
-  min-width: 1.4rem;
-  padding: 0 0.35rem;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 650;
-  line-height: 1.6;
-  text-align: center;
-  vertical-align: 2px;
-  transition: background 0.12s ease, color 0.12s ease;
+.take-list > li:last-child { border-bottom: 1px solid var(--hairline); }
+.take-list > li::before {
+  content: counter(take);
+  content: counter(take) / '';
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+  color: var(--faint);
 }
-.cite:hover .cite-n,
-.cite:focus-visible .cite-n { background: var(--accent); color: var(--bg); }
-.cite:focus-visible { outline: none; }
-.cite-pop {
-  position: absolute;
-  left: 0;
-  top: calc(100% - 0.35rem);
-  z-index: 10;
-  width: min(380px, 100%);
-  padding: 0.7rem 0.85rem;
-  background: var(--bg);
-  color: var(--soft);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 10px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
-  font-size: 0.86rem;
-  line-height: 1.45;
-  opacity: 0;
-  transform: translateY(4px);
-  pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+.take-text {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 620;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: balance;
 }
-.cite-pop b { display: block; color: var(--text); font-weight: 650; margin-bottom: 0.2rem; }
-.cite:hover .cite-pop,
-.cite:focus-visible .cite-pop { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .cite-pop { transition: none; transform: none; } }
+.take-body { grid-column: 2; display: grid; gap: 0.6rem; }
+.take-evidence { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.take-mind { margin: 0; font-size: 0.92rem; line-height: 1.52; color: var(--muted); }
+.take-label {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.8rem;
+  font-weight: 620;
+  line-height: 1.4;
+  color: var(--faint);
+}
+.take-source { margin: 0; font-size: 0.86rem; color: var(--faint); }
+.take-source a { color: var(--muted); }
+.take-source a:hover { color: var(--text); }
+@container (min-width: 640px) {
+  .take-list > li {
+    grid-template-columns: 1.5rem minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 0;
+  }
+  .take-text { padding-right: 2rem; }
+  .take-body { grid-column: 3; }
+}
+
+/* Open source uses the same two columns: the project and the position it
+ * tests on the left, what it is and what would change the position beside it. */
+.bets { container-type: inline-size; }
+.bet-list { list-style: none; padding: 0; margin: 0; }
+.bet-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.6rem;
+  padding: 1.1rem 0 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+.bet-list > li:last-child { border-bottom: 1px solid var(--hairline); }
+.bet-list .take-body { grid-column: auto; }
+.bet-text { margin: 0.3rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--soft); text-wrap: balance; }
+.take-evidence code { font-size: 0.86em; background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 4px; }
+@container (min-width: 640px) {
+  .bet-list > li { grid-template-columns: calc(1.5rem + (100% - 1.5rem) * 5 / 12) minmax(0, 1fr); }
+  .bet-head { padding-right: 2rem; }
+}
 
 /* Work cards: writing and design. The whole card is one link. */
 .work-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem 1.75rem; }

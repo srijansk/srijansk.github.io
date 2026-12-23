@@ -12,9 +12,15 @@ import {
 } from '../lib/writing';
 
 const allTalks = await getCollection('talks');
+// The featured talks, keynotes first. /talks/ has everything.
 const talks = allTalks
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 4);
+  .filter((t) => t.data.featured)
+  .sort(
+    (a, b) =>
+      Number(b.data.type === 'keynote') - Number(a.data.type === 'keynote') ||
+      b.data.date.getTime() - a.data.date.getTime(),
+  )
+  .slice(0, 3);
 
 const allPubs = await getCollection('publications');
 const papers = allPubs
@@ -44,83 +50,169 @@ const talkType: Record<string, string> = {
   webinar: 'Webinar',
 };
 
-// What the essays argue, one line each. Every belief links to the piece that
-// makes the case, and the note under it gives the number or finding behind it.
-const beliefs = [
+// Positions, one sentence each. Every take links to the page on this site that
+// makes the case; `evidence` gives the number or finding exactly as that page
+// states it, with its limit, and `mind` is the test that page says is still open.
+const takes = [
   {
-    text: 'Evidence is only useful if it survives every handoff.',
-    href: '/writing/retrieval-is-not-delivery/',
-    source: 'Retrieval Is Not Delivery',
-    note: 'Of the excerpts one agent had read, 22% reached the next agent intact. A structured record, with the changes around it, took that to 60%.',
-  },
-  {
-    text: 'An agent is finished when it can prove it, not when it says so.',
-    href: '/writing/completion-is-a-proof/',
-    source: 'Completion Is a Proof, Not a Status',
-    note: 'A tool call can end while the command it started is still running. Four clocks have to settle first.',
-  },
-  {
-    text: 'Measure how much a benchmark moves before claiming it improved.',
-    href: '/writing/your-eval-has-a-noise-floor/',
-    source: 'Your Eval Has a Noise Floor',
-    note: 'One unchanged configuration scored 33, 27, 17 and 25 claims out of sixty.',
-  },
-  {
-    text: 'Choosing what an agent sees is a ranking problem.',
+    text: 'The usual retrieval stack has no ranking stage, and a reranker does not add one.',
+    evidence:
+      'In the agent-context stacks I have seen, that stage is missing or reduced to a reranker, which scores how well a passage matches the query. A ranking stage decides what to show for this task, given what is already in the prompt, and where to put it. This is a framing argument, not an experimental result.',
+    mind: 'A task-conditioned ranker tested against a strong cross-encoder reranker and plain top-k on a public agent benchmark, with no gain in task success. I have not run it.',
     href: '/writing/agent-context-is-a-recommendation-problem/',
     source: 'Agent Context Is a Recommendation Problem',
-    note: 'Picking a small, ordered set under a hard budget when nobody asked is a close cousin of what recommenders have worked on for twenty years.',
   },
   {
-    text: 'An agent forgets things it is still holding, so write them down when it sees them.',
+    text: 'When one agent summarises for the next, the gist gets through and most of the detail does not.',
+    evidence:
+      'Of the relevant excerpts one agent had read, 22% reached the next agent intact. A structured record, with the changes around it, took that to 60%. One system and 45 questions, each version run once per question, and the changes were not tested one at a time.',
+    mind: 'Other systems where a plain summary carries most of the detail across.',
+    href: '/writing/retrieval-is-not-delivery/',
+    source: 'Retrieval Is Not Delivery',
+    coauthor: 'Susnato Dhar',
+  },
+  {
+    text: 'One run of an agent benchmark rarely shows that a change helped.',
+    evidence:
+      'One unchanged configuration scored 33, 27, 17 and 25 claims out of sixty. On that benchmark a single-run difference had to exceed roughly 18 claims to mean anything at the usual 95% level.',
+    mind: 'These numbers come from one benchmark family and one judge model. Other long agent tasks where the score holds steady enough for one run to tell you something.',
+    href: '/writing/your-eval-has-a-noise-floor/',
+    source: 'Your Eval Has a Noise Floor',
+  },
+  {
+    text: 'An agent can do almost everything you ask and produce no better work.',
+    evidence:
+      'We added two required checks and a larger citation budget. The agent passed 11 of 12 compliance checks across three runs, and the mean score stayed inside the noise. Three runs can only pick up a large difference, so this does not prove the checks did nothing.',
+    mind: 'A clear gain from the note-taking ledger we built. I have not yet tested it on its own, with and without, over three or more runs each.',
     href: '/writing/context-aging/',
     source: 'Context Aging',
-    note: 'An agent read a two-step rule in its first minute and drafted it, more than twenty minutes later, as one step.',
+    coauthor: 'Susnato Dhar',
   },
   {
-    text: 'A person’s correction should outrank the agent that wrote the draft.',
-    href: '/design/reviewing-what-an-agent-wrote/',
-    source: 'Reviewing what an agent wrote',
-    note: 'In the review prototype, the agent can flag a sentence someone corrected and propose a change, but only a person can make it.',
+    text: 'Timing decides whether an agent acts on what you tell it.',
+    evidence:
+      'In work with Susnato Dhar, one run prompted the agent ten times while it was drafting to go back and read more, and it never did. In another run, a gate that made it read before its first draft was obeyed. In one experiment a gate like that fixed the symptom it targeted every time, and the final score still did not move.',
+    mind: 'I have not compared the ways of delivering a rule on the same tasks. If showing it as the agent opens the file does no better than putting it in the standing instructions, with an up-to-date copy both times, the argument is wrong.',
+    href: '/design/when-knowledge-reaches-the-agent/',
+    source: 'When knowledge reaches the agent',
   },
 ];
 ---
 
 <Layout title="Srijan Saket" pageType="home" ogImage="/card.png">
   <section class="intro">
-    <h1 class="intro-title">I build the knowledge layer AI agents work from.</h1>
+    <h1 class="intro-title">I'm Srijan. I build the knowledge layer AI&nbsp;agents work from.</h1>
     <p class="intro-text">
-      Founding engineer at Pavo AI. Before that, seven years scaling recommendation at ShareChat
-      from one million users to two hundred million, then code search at Sourcegraph. I write
-      about what agents lose between finding something and using it, and I design interfaces on
-      both sides of an agent: the ones people use to direct and check it, and the ones it works
-      through.
+      I'm a founding engineer at Pavo AI in Seattle. Before this I spent seven years at ShareChat,
+      where I became a staff engineer, led a team of 18 to 20, and scaled recommendation from one
+      million users to two hundred million. Then I worked on code search at Sourcegraph.
+    </p>
+    <p class="intro-text">
+      I came to agents from recommender systems, and it shapes how I see them: choosing what an AI
+      agent sees is a ranking problem. It matters because an agent can open the right document, lose
+      the one condition that changes the number, and still give an answer that sounds right. I write
+      about what an agent is shown, what survives on the way to it, and how to tell whether any of it
+      helped. I also design interfaces for AI: the ones people use to direct and check an agent, and
+      the ones the agent itself works through.
     </p>
     <p class="intro-facts">
-      <a href="#papers">Papers at WWW, RecSys, SIGIR and CIKM</a>
-      <span aria-hidden="true">·</span>
-      <a href="/talks/2023-12-fire-keynote/">Keynote at FIRE 2023</a>
-      <span aria-hidden="true">·</span>
-      <a href="#open-source">Open source: crewlore</a>
+      <a href="#papers">Papers at SIGIR and WWW, and at NeurIPS, RecSys and CIKM workshops</a>
+      <a href="https://www.amazon.com/dp/1645879097" target="_blank" rel="noopener">Co-author, Data Science: Uncovering the Reality</a>
+      <a href="#open-source">Open source: asof-bench and crewlore</a>
     </p>
   </section>
 
-  <section class="section beliefs" aria-labelledby="beliefs-title">
-    <h2 class="section-title" id="beliefs-title">What I believe about building with AI</h2>
-    <ol class="belief-list">
-      {beliefs.map((b, i) => (
+  <section class="section" id="speaking" aria-labelledby="speaking-title">
+    <div class="section-head">
+      <h2 class="section-title" id="speaking-title">Speaking</h2>
+      <a class="section-more" href="/talks/">All talks</a>
+    </div>
+    <ul class="row-list row-list--tight" role="list">
+      {talks.map((t) => (
         <li>
-          <span class="belief-text">{b.text}</span>
-          <a class="cite" href={b.href} aria-describedby={`belief-${i}`}>
-            <span class="cite-n">{i + 1}</span>
-            <span class="cite-pop" role="tooltip" id={`belief-${i}`}>
-              <b>{b.source}</b>
-              {b.note}
-            </span>
-          </a>
+          <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
+          <span class="row-meta">{talkType[t.data.type] ?? t.data.type} · {t.data.venue} · {monthYear.format(t.data.date)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section takes" aria-labelledby="takes-title">
+    <h2 class="section-title" id="takes-title">What I think, and what would change my mind</h2>
+    <ol class="take-list" role="list">
+      {takes.map((t) => (
+        <li>
+          <p class="take-text">{t.text}</p>
+          <div class="take-body">
+            <p class="take-evidence">{t.evidence}</p>
+            <p class="take-mind">
+              <span class="take-label">What would change my mind</span>
+              {t.mind}
+            </p>
+            <p class="take-source">
+              From <a href={t.href}>{t.source}</a>{t.coauthor && <>, with {t.coauthor}</>}
+            </p>
+          </div>
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="section bets" id="open-source" aria-labelledby="oss-title">
+    <div class="section-head">
+      <h2 class="section-title" id="oss-title">Open source</h2>
+      <a class="section-more" href="https://github.com/srijansk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <ul class="bet-list" role="list">
+      <li>
+        <div class="bet-head">
+          <a class="row-title" href="https://github.com/srijansk/asof-bench" target="_blank" rel="noopener">asof-bench</a>
+          <p class="bet-text">
+            A memory system should beat the same model simply reading the repository as it stood on
+            that date.
+          </p>
+        </div>
+        <div class="take-body">
+          <p class="take-evidence">
+            A pre-registered benchmark for the memory and retrieval systems that give agents their
+            context: 905 questions about what Python and Ethereum proposals had decided as of a
+            past date, with every answer key computed from git history. Seven systems are compared
+            with the same model reading the repository as it stood that day. Frozen on 1 November
+            2026, before any system answered. No results yet.
+          </p>
+        </div>
+      </li>
+      <li>
+        <div class="bet-head">
+          <a class="row-title" href="https://github.com/srijansk/crewlore" target="_blank" rel="noopener">crewlore</a>
+          <p class="bet-text">
+            Memory extracted from a team's work can store what the team rejected as if it were
+            current practice.
+          </p>
+        </div>
+        <div class="take-body">
+          <p class="take-evidence">
+            A local-first compiler that turns coding-agent sessions and agent-authored pull requests
+            into a plaintext, citable team-knowledge book in your git repo. Every claim quotes the
+            exact source line it came from, and records whether the team adopted it or tried it and
+            declined. The <a href="https://github.com/srijansk/crewlore#the-study-behind-the-adoption-field" target="_blank" rel="noopener">study behind that last field</a> is in the README.
+            Alpha, on PyPI: <code>pipx install crewlore</code>.
+          </p>
+        </div>
+      </li>
+      <li>
+        <div class="bet-head">
+          <a class="row-title" href="https://github.com/srijansk/agent-relay" target="_blank" rel="noopener">agent-relay</a>
+        </div>
+        <div class="take-body">
+          <p class="take-evidence">
+            Multi-agent workflows that reuse lessons from past reviews. Plans, reviews, build logs and
+            audits live in your git repo as markdown, and <code>relay distill --llm</code> turns past
+            reviewer rejections into lessons the next planner reads. Alpha.
+          </p>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section class="section" id="writing" aria-labelledby="writing-title">
@@ -173,39 +265,12 @@ const beliefs = [
     </section>
   )}
 
-  <section class="section" id="open-source" aria-labelledby="oss-title">
-    <div class="section-head">
-      <h2 class="section-title" id="oss-title">Open source</h2>
-      <a class="section-more" href="https://github.com/srijansk" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <ul class="row-list">
-      <li>
-        <a class="row-title" href="https://github.com/srijansk/crewlore" target="_blank" rel="noopener">crewlore</a>
-        <p class="row-text">
-          A local-first compiler that turns coding-agent sessions and agent-authored pull requests
-          into a plaintext, citable team-knowledge book in your git repo. Every claim quotes the
-          exact source line it came from, and records whether the team adopted it or tried it and
-          declined.
-          Alpha, on PyPI: <code>pipx install crewlore</code>.
-        </p>
-      </li>
-      <li>
-        <a class="row-title" href="https://github.com/srijansk/agent-relay" target="_blank" rel="noopener">agent-relay</a>
-        <p class="row-text">
-          Multi-agent workflows that learn from their own past runs. Plans, reviews, build logs and
-          audits live in your git repo as markdown, and <code>relay distill --llm</code> turns past
-          reviewer rejections into lessons the next planner reads. Alpha.
-        </p>
-      </li>
-    </ul>
-  </section>
-
   <section class="section" id="papers" aria-labelledby="papers-title">
     <div class="section-head">
       <h2 class="section-title" id="papers-title">Papers</h2>
       <a class="section-more" href="https://scholar.google.com/citations?user=hheK6oIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
     </div>
-    <ul class="row-list row-list--tight">
+    <ul class="row-list row-list--tight" role="list">
       {papers.map((p) => {
         const href = p.data.url ?? p.data.arxiv ?? (p.data.doi ? `https://doi.org/${p.data.doi}` : p.data.pdf);
         return (
@@ -223,21 +288,6 @@ const beliefs = [
             ? <a class="row-title" href={p.data.url} target="_blank" rel="noopener">{p.data.title}</a>
             : <span class="row-title">{p.data.title}</span>}
           <span class="row-meta">{p.data.type === 'patent' ? 'Patent' : 'Book'} · {p.data.venue}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="section" id="speaking" aria-labelledby="speaking-title">
-    <div class="section-head">
-      <h2 class="section-title" id="speaking-title">Speaking</h2>
-      <a class="section-more" href="/talks/">All talks</a>
-    </div>
-    <ul class="row-list row-list--tight">
-      {talks.map((t) => (
-        <li>
-          <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
-          <span class="row-meta">{talkType[t.data.type] ?? t.data.type} · {t.data.venue} · {monthYear.format(t.data.date)}</span>
         </li>
       ))}
     </ul>
@@ -267,6 +317,14 @@ const beliefs = [
         <span class="role"><strong>IIT Kanpur</strong>, BS and MS in Mathematics and Scientific Computing</span>
       </li>
     </ul>
+  </section>
+
+  <section class="section contact" aria-labelledby="away-title">
+    <h2 class="section-title" id="away-title">Away from work</h2>
+    <p>
+      I play cricket, follow Formula One and cheer for Carlos Alcaraz. I'm also a Bollywood buff and
+      a vocalist, and ShareChat's blog once <a href="https://sharechat.com/blogs/life-at-sharechat/sharechatinsider-srijan-saket-humming-in-hall-3-to-crooning-in-a-studio" target="_blank" rel="noopener">wrote about my singing</a>.
+    </p>
   </section>
 
   <section class="section contact" aria-labelledby="contact-title">
