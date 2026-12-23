@@ -57,7 +57,7 @@ const takes = [
   {
     text: 'The usual retrieval stack has no ranking stage, and a reranker does not add one.',
     evidence:
-      'In the agent-context stacks I have seen, that stage is missing or reduced to a reranker, which scores how well a passage matches the query. A ranking stage decides what to show for this task, given what is already in the prompt, and where to put it. This is a framing argument, not an experimental result.',
+      'Production recommenders work in two passes: a cheap one over everything, then a careful one over a short list that decides what to show for this task, given what is already chosen, and where. The two need different signals and different goals. In the agent-context stacks I have seen, the second pass is missing or is a reranker, which only scores how well a passage matches the query. This is a framing argument, not an experimental result.',
     mind: 'A task-conditioned ranker tested against a strong cross-encoder reranker and plain top-k on a public agent benchmark, with no gain in task success. I have not run it.',
     href: '/writing/agent-context-is-a-recommendation-problem/',
     source: 'Agent Context Is a Recommendation Problem',
@@ -105,7 +105,8 @@ const takes = [
     <p class="intro-text">
       I'm a founding engineer at Pavo AI in Seattle. Before this I spent seven years at ShareChat,
       where I became a staff engineer, led a team of 18 to 20, and scaled recommendation from one
-      million users to two hundred million. Then I worked on code search at Sourcegraph.
+      million users to two hundred million. Then I worked on code search at Sourcegraph, again at
+      staff level.
     </p>
     <p class="intro-text">
       I came to agents from recommender systems, and it shapes how I see them: choosing what an AI
@@ -115,26 +116,28 @@ const takes = [
       helped. I also design interfaces for AI: the ones people use to direct and check an agent, and
       the ones the agent itself works through.
     </p>
-    <p class="intro-facts">
-      <a href="#papers">Papers at SIGIR and WWW, and at NeurIPS, RecSys and CIKM workshops</a>
-      <a href="https://www.amazon.com/dp/1645879097" target="_blank" rel="noopener">Co-author, Data Science: Uncovering the Reality</a>
-      <a href="#open-source">Open source: asof-bench and crewlore</a>
-    </p>
-  </section>
-
-  <section class="section" id="speaking" aria-labelledby="speaking-title">
-    <div class="section-head">
-      <h2 class="section-title" id="speaking-title">Speaking</h2>
-      <a class="section-more" href="/talks/">All talks</a>
-    </div>
-    <ul class="row-list row-list--tight" role="list">
-      {talks.map((t) => (
-        <li>
-          <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
-          <span class="row-meta">{talkType[t.data.type] ?? t.data.type} · {t.data.venue} · {monthYear.format(t.data.date)}</span>
-        </li>
-      ))}
-    </ul>
+    <dl class="intro-facts">
+      <div>
+        <dt>Speaking</dt>
+        <dd>
+          <a href="/talks/2023-12-fire-keynote/">Industry keynote at FIRE 2023</a>, and talks at
+          <a href="/talks/2024-10-cikm-oars-kafka-flink/">Kafka Summit</a> and
+          <a href="/talks/2024-07-sigir-sirip-embedding-evolution/">SIGIR</a> in 2024
+        </dd>
+      </div>
+      <div>
+        <dt>Papers</dt>
+        <dd><a href="#papers">SIGIR and WWW, and workshops at NeurIPS, RecSys and CIKM</a></dd>
+      </div>
+      <div>
+        <dt>Book</dt>
+        <dd><a href="https://www.amazon.com/dp/1645879097" target="_blank" rel="noopener">Data Science: Uncovering the Reality</a>, co-author</dd>
+      </div>
+      <div>
+        <dt>Open source</dt>
+        <dd><a href="#open-source">asof-bench, crewlore and agent-relay</a></dd>
+      </div>
+    </dl>
   </section>
 
   <section class="section takes" aria-labelledby="takes-title">
@@ -156,6 +159,37 @@ const takes = [
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <div class="section-head">
+      <h2 class="section-title" id="writing-title">Writing</h2>
+      <a class="section-more" href="/writing/">All writing</a>
+    </div>
+    <div class="work-grid">
+      {writing.map((w) => {
+        const own = isSelfHosted(w);
+        const minutes = own ? readingTime(w.body)?.replace(' read', '') : undefined;
+        const image = w.data.cover ?? w.data.thumbnail;
+        return (
+          <a class="work-card" href={hrefFor(w)} {...linkAttrs(w)}>
+            {image && (
+              <span class:list={['work-media', w.data.cover && 'work-media--figure']}>
+                <img src={image} alt="" width="480" height="300" loading="lazy" decoding="async" />
+              </span>
+            )}
+            <span class="work-title">{w.data.title}</span>
+            <span class="work-meta">
+              {monthYear.format(w.data.date)}
+              {minutes && <> · {minutes}</>}
+              {w.data.coauthors.length > 0 && <> · with {w.data.coauthors.join(' and ')}</>}
+              {!own && <> · {w.data.publication}</>}
+            </span>
+            <span class="work-text">{w.data.teaser}</span>
+          </a>
+        );
+      })}
+    </div>
   </section>
 
   <section class="section bets" id="open-source" aria-labelledby="oss-title">
@@ -215,37 +249,6 @@ const takes = [
     </ul>
   </section>
 
-  <section class="section" id="writing" aria-labelledby="writing-title">
-    <div class="section-head">
-      <h2 class="section-title" id="writing-title">Writing</h2>
-      <a class="section-more" href="/writing/">All writing</a>
-    </div>
-    <div class="work-grid">
-      {writing.map((w) => {
-        const own = isSelfHosted(w);
-        const minutes = own ? readingTime(w.body)?.replace(' read', '') : undefined;
-        const image = w.data.cover ?? w.data.thumbnail;
-        return (
-          <a class="work-card" href={hrefFor(w)} {...linkAttrs(w)}>
-            {image && (
-              <span class:list={['work-media', w.data.cover && 'work-media--figure']}>
-                <img src={image} alt="" width="480" height="300" loading="lazy" decoding="async" />
-              </span>
-            )}
-            <span class="work-title">{w.data.title}</span>
-            <span class="work-meta">
-              {monthYear.format(w.data.date)}
-              {minutes && <> · {minutes}</>}
-              {w.data.coauthors.length > 0 && <> · with {w.data.coauthors.join(' and ')}</>}
-              {!own && <> · {w.data.publication}</>}
-            </span>
-            <span class="work-text">{w.data.teaser}</span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-
   {design.length > 0 && (
     <section class="section" id="design" aria-labelledby="design-title">
       <div class="section-head">
@@ -264,6 +267,47 @@ const takes = [
       </div>
     </section>
   )}
+
+  <section class="section" id="career" aria-labelledby="career-title">
+    <h2 class="section-title" id="career-title">Career</h2>
+    <ul class="timeline">
+      <li>
+        <span class="dates">2025–now</span>
+        <span class="role"><strong>Pavo AI</strong>, founding engineer<span class="desc">The knowledge layer AI agents work from; building the founding engineering team across the US, London and India.</span></span>
+      </li>
+      <li>
+        <span class="dates">2024–2025</span>
+        <span class="role"><strong>Sourcegraph</strong>, machine learning engineer (IC5, staff level)<span class="desc">LLM-driven ranking and retrieval for code search over large codebases.</span></span>
+      </li>
+      <li>
+        <span class="dates">2017–2024</span>
+        <span class="role"><strong>ShareChat</strong>, staff machine learning engineer<span class="desc">Scaled the recommender system from one million users to two hundred million; led a team of 18 to 20 engineers across ranking, moderation and feature pipelines.</span></span>
+      </li>
+      <li>
+        <span class="dates">2016–2017</span>
+        <span class="role"><strong>Fidelity Investments</strong>, data scientist</span>
+      </li>
+      <li>
+        <span class="dates">2011–2016</span>
+        <span class="role"><strong>IIT Kanpur</strong>, BS and MS in Mathematics and Scientific Computing</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="speaking" aria-labelledby="speaking-title">
+    <div class="section-head">
+      <h2 class="section-title" id="speaking-title">Speaking</h2>
+      <a class="section-more" href="/talks/">All talks</a>
+    </div>
+    <ul class="row-list row-list--tight" role="list">
+      {talks.map((t) => (
+        <li>
+          <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
+          <span class="row-meta">{talkType[t.data.type] ?? t.data.type} · {t.data.venue} · {monthYear.format(t.data.date)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="section" id="papers" aria-labelledby="papers-title">
     <div class="section-head">
@@ -290,32 +334,6 @@ const takes = [
           <span class="row-meta">{p.data.type === 'patent' ? 'Patent' : 'Book'} · {p.data.venue}</span>
         </li>
       ))}
-    </ul>
-  </section>
-
-  <section class="section" id="career" aria-labelledby="career-title">
-    <h2 class="section-title" id="career-title">Career</h2>
-    <ul class="timeline">
-      <li>
-        <span class="dates">2025–now</span>
-        <span class="role"><strong>Pavo AI</strong>, founding engineer<span class="desc">The knowledge layer AI agents work from; building the founding engineering team across the US, London and India.</span></span>
-      </li>
-      <li>
-        <span class="dates">2024–2025</span>
-        <span class="role"><strong>Sourcegraph</strong>, machine learning engineer<span class="desc">LLM-driven ranking and retrieval for code search over large codebases.</span></span>
-      </li>
-      <li>
-        <span class="dates">2017–2024</span>
-        <span class="role"><strong>ShareChat</strong>, staff machine learning engineer<span class="desc">Scaled the recommender system from one million users to two hundred million; led a team of 18 to 20 engineers across ranking, moderation and feature pipelines.</span></span>
-      </li>
-      <li>
-        <span class="dates">2016–2017</span>
-        <span class="role"><strong>Fidelity Investments</strong>, data scientist</span>
-      </li>
-      <li>
-        <span class="dates">2011–2016</span>
-        <span class="role"><strong>IIT Kanpur</strong>, BS and MS in Mathematics and Scientific Computing</span>
-      </li>
     </ul>
   </section>
 

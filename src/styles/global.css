@@ -327,15 +327,20 @@ strong { font-weight: 600; color: var(--text); }
 @media (min-width: 720px) { .intro-text { font-size: 1.16rem; } }
 .intro-text + .intro-text { margin-top: 0.9rem; }
 .intro-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.5rem;
-  margin: 1.3rem 0 0;
-  font-size: 0.92rem;
-  color: var(--faint);
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.6rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--hairline);
+  max-width: 44rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
-.intro-facts a { color: var(--muted); text-decoration: none; }
-.intro-facts a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; }
+.intro-facts > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1rem; }
+.intro-facts dt { color: var(--faint); }
+.intro-facts dd { margin: 0; color: var(--soft); }
+.intro-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--hairline-strong); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.intro-facts a:hover { color: var(--text); text-decoration-color: currentColor; }
 
 /* Takes: the position, then what it rests on and what would change it. One
  * column on narrow containers; from 640px the position sits on the left so the
