@@ -120,6 +120,10 @@ const countVisits = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
     <a class="skip-link" href="#content">Skip to content</a>
     <SocialIcons />
     <div class:list={['site', isPost && 'site--post']}>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></svg>
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" /></svg>
+      </button>
       {isPost && (
         <header class="topbar">
           <a class="topbar-identity" href="/" aria-label="Home">
@@ -128,7 +132,6 @@ const countVisits = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
           </a>
           <nav class="topbar-nav" aria-label="Pages">
             {NAV.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
-            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
           </nav>
         </header>
       )}
@@ -161,8 +164,6 @@ const countVisits = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
           <a href="https://bitsnneurons.substack.com" target="_blank" rel="noopener">Newsletter</a>
         </nav>
         <a class="sidebar-mail" href="mailto:srijanskt@gmail.com">srijanskt@gmail.com</a>
-        <br />
-        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
       </aside>
       )}
 
@@ -191,22 +192,20 @@ const countVisits = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        var buttons = document.querySelectorAll('[data-theme-toggle]');
+        var button = document.querySelector('[data-theme-toggle]');
+        if (!button) return;
+        // The icon follows data-theme in CSS; only the button's name is set here.
         function paint() {
-          var dark = root.dataset.theme === 'dark';
-          for (var i = 0; i < buttons.length; i++) {
-            buttons[i].setAttribute('aria-pressed', String(dark));
-            buttons[i].textContent = dark ? 'Light mode' : 'Dark mode';
-          }
+          var label = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
         }
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].addEventListener('click', function () {
-            var dark = root.dataset.theme !== 'dark';
-            if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
-            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-            paint();
-          });
-        }
+        button.addEventListener('click', function () {
+          var dark = root.dataset.theme !== 'dark';
+          if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+          paint();
+        });
         paint();
       })();
     </script>
