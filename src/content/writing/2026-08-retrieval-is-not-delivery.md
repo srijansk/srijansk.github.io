@@ -52,7 +52,7 @@ That makes agent reliability an information-flow problem. The useful unit of mea
 
 <figure class="wide">
   <iframe src="/writing/retrieval-is-not-delivery/figures/evidence-path.html" title="Interactive diagram: the checkpoints between a source and an answer, each with what it measures, its before-and-after number where one was measured, and what a miss means" loading="lazy" class="fig-evidence-path"></iframe>
-  <figcaption><b>FIG. 01</b> — Four measured checkpoints between a source and the writer, then the answer, which this evaluation did not score. Select one to see what it measures, its before-and-after number, and what a miss there means. Each number has its own denominator, so they do not chain.</figcaption>
+  <figcaption><b>Figure 1</b> — Four measured checkpoints between a source and the writer, then the answer, which this evaluation did not score. Select one to see what it measures, its before-and-after number, and what a miss there means. Each number has its own denominator, so they do not chain.</figcaption>
 </figure>
 
 None of this is new in kind. Anthropic's account of its [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) routes subagent output to a filesystem to minimise a game of telephone between stages, and Cognition [argues](https://cognition.com/blog/dont-build-multi-agents) for sharing full agent traces rather than individual messages. [RAGAS](https://arxiv.org/abs/2309.15217) and [ARES](https://arxiv.org/abs/2311.09476) already score retrieval separately from generation. The [MAST failure taxonomy](https://arxiv.org/abs/2503.13657) groups multi-agent failures into system design issues, inter-agent misalignment and task verification, and argues that failure is *"not merely a function of challenges in the underlying model."* And Anthropic's [context-engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) recommends that sub-agents return *"a condensed, distilled summary"* of their work, which is the compression this post is about. What has been missing is a measurement of what that compression costs, and of what a structured record recovers.
@@ -65,7 +65,7 @@ A source might say that a rule applies only to eligible records, at a daily aggr
 
 <figure class="wide">
   <a class="fig-zoom" href="/writing/zoom.html?f=/writing/retrieval-is-not-delivery/figures/evidence-record.svg"><img src="/writing/retrieval-is-not-delivery/figures/evidence-record.svg" alt="Side-by-side comparison: a free-form summary preserving only the gist, versus a structured evidence record preserving verbatim excerpt, source, conditions, interpretation, and open gaps." width="1000" height="520" loading="lazy" decoding="async" /></a>
-  <figcaption><b>FIG. 02</b> — A summary preserves the gist. A structured evidence record also preserves the exact wording, where it came from, the conditions attached to it, and what remains unresolved.</figcaption>
+  <figcaption><b>Figure 2</b> — A summary preserves the gist. A structured evidence record also preserves the exact wording, where it came from, the conditions attached to it, and what remains unresolved.</figcaption>
 </figure>
 
 We replaced the free-form summary with a structured evidence record. The handoff message had to carry the finding, a verbatim excerpt, the source and location, the conditions that applied, and any unresolved gap, each in its own field. The receiving agent could now distinguish what a source said from what the research agent concluded about it.

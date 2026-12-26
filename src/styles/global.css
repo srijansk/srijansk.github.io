@@ -355,9 +355,9 @@ strong { font-weight: 600; color: var(--text); }
 .intro-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--hairline-strong); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .intro-facts a:hover { color: var(--text); text-decoration-color: currentColor; }
 
-/* Takes: the position, then what it rests on and what would change it. One
- * column on narrow containers; from 640px the position sits on the left so the
- * five can be read straight down, and the evidence sits beside each. */
+/* Takes: the position, then one line of what it rests on; the rest, and what
+ * would change it, opens in place. One column on narrow containers; from 640px
+ * the position sits on the left so the five can be read straight down. */
 .takes { container-type: inline-size; }
 .take-list { list-style: none; padding: 0; margin: 0; counter-reset: take; }
 .take-list > li {
@@ -404,6 +404,17 @@ strong { font-weight: 600; color: var(--text); }
 .take-source { margin: 0; font-size: 0.86rem; color: var(--faint); }
 .take-source a { color: var(--muted); }
 .take-source a:hover { color: var(--text); }
+.take-more summary {
+  width: fit-content;
+  font-size: 0.86rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.take-more summary:hover { color: var(--text); }
+.take-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.take-more > p { margin-top: 0.6rem; }
+.take-more .when-open, .take-more[open] .when-closed { display: none; }
+.take-more[open] .when-open { display: inline; }
 @container (min-width: 640px) {
   .take-list > li {
     grid-template-columns: 1.5rem minmax(0, 5fr) minmax(0, 7fr);
@@ -491,7 +502,25 @@ strong { font-weight: 600; color: var(--text); }
 .row-list li:last-child { border-bottom: 1px solid var(--hairline); }
 .row-list--tight li { padding: 0.72rem 0; }
 .row-title { font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--text); text-decoration: none; }
-a.row-title:hover { color: var(--accent); }
+/* The whole row is the link: the title's hit area covers it, and an arrow says
+ * so before hover. Links inside the row (slides, video) sit above it. */
+.row-list li:has(> a.row-title) { position: relative; padding-right: 2rem; }
+.row-list a.row-title::after { content: ''; position: absolute; inset: 0; }
+.row-list li:has(> a.row-title)::after {
+  content: '\2192';
+  content: '\2192' / '';
+  position: absolute;
+  top: 0.9rem;
+  right: 0.35rem;
+  line-height: 1.4;
+  color: var(--faint);
+  pointer-events: none;
+}
+.row-list--tight li:has(> a.row-title)::after { top: 0.72rem; }
+.row-list li:hover > a.row-title, .row-list li:has(> a.row-title):hover::after { color: var(--accent); }
+.row-list a.row-title:focus-visible { outline: 0; }
+.row-list a.row-title:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+.row-links a { position: relative; z-index: 1; }
 .row-text { margin: 0.3rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--muted); max-width: 66ch; }
 .row-text code { font-size: 0.86em; background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 4px; }
 .row-meta { display: block; margin-top: 0.15rem; font-size: 0.88rem; color: var(--faint); }
@@ -1127,8 +1156,6 @@ a.row-title:hover { color: var(--accent); }
 
 /* ===== Contents ===== */
 .post-toc {
-  border-left: 2px solid var(--hairline-strong);
-  padding: 0.15rem 0 0.15rem 1.25rem;
   margin: 0 0 2.75rem;
 }
 .post-toc h2 {
@@ -1153,7 +1180,7 @@ a.row-title:hover { color: var(--accent); }
   position: relative;
 }
 .post-toc li::before {
-  content: counter(toc, decimal-leading-zero);
+  content: counter(toc);
   position: absolute;
   left: 0;
   font-size: 0.72rem;
@@ -1175,7 +1202,7 @@ a.row-title:hover { color: var(--accent); }
 
 /* ===== Series block (index) =====
  * A reading path, not a shelf: numbered, no thumbnails, one line each. The
- * full cards live in the year archive below it.
+ * year archive below lists everything that is not in a series.
  */
 .series-block h2 {
   margin-bottom: 0.35rem;
@@ -1211,7 +1238,7 @@ a.row-title:hover { color: var(--accent); }
 }
 .series-item:hover { background: var(--surface-2); }
 .series-item::before {
-  content: counter(series-item, decimal-leading-zero);
+  content: counter(series-item);
   grid-row: 1 / span 3;
   font-family: var(--font-heading);
   font-size: 0.8rem;
@@ -1239,7 +1266,6 @@ a.row-title:hover { color: var(--accent); }
   color: var(--muted);
   margin-top: 0.45rem;
 }
-.series-item-meta .sep { margin: 0 0.4rem; opacity: 0.5; }
 
 /* Only ever visible in the dev server: production builds list no drafts. */
 .draft-pill {
@@ -1391,7 +1417,7 @@ a.row-title:hover { color: var(--accent); }
  * the full cards.
  */
 
-/* ===== Page intros (Writing, Design, Speaking, talk pages) ===== */
+/* ===== Page intros (Writing, Design, Talks, talk pages) ===== */
 .page-intro { margin-bottom: 0.5rem; }
 .page-title {
   font-size: 2rem;
@@ -1411,7 +1437,7 @@ a.row-title:hover { color: var(--accent); }
 .series-label { font-size: 0.9rem; color: var(--faint); margin: 0 0 0.35rem; }
 .series-title { font-size: 1.45rem; font-weight: 650; letter-spacing: -0.018em; margin: 0 0 0.45rem; }
 
-/* All writing: one link per entry, figure on the left. */
+/* More writing: one link per entry, figure on the left. */
 .list-cards { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.6rem; }
 .list-card { display: grid; grid-template-columns: 1fr; gap: 0.85rem; color: inherit; text-decoration: none; }
 @media (min-width: 620px) { .list-card { grid-template-columns: 200px 1fr; gap: 1.4rem; align-items: start; } }

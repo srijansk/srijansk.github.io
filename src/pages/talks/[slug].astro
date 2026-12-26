@@ -25,7 +25,7 @@ const talkTypeLabel: Record<string, string> = {
   talk: 'Talk',
   panel: 'Panel',
   tutorial: 'Tutorial',
-  'pc-service': 'Program committee service',
+  'pc-service': 'Program committee',
   webinar: 'Webinar',
 };
 
@@ -60,7 +60,7 @@ const videoEmbedUrl = youtubeEmbed(talk.data.video);
 >
   <section class="page-intro">
     <p class="eyebrow">
-      <a href="/talks/">Speaking</a>
+      <a href="/talks/">Talks</a>
       <span class="sep">&middot;</span>
       <span>{talkTypeLabel[talk.data.type] ?? talk.data.type}</span>
     </p>

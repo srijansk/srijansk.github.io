@@ -1,10 +1,10 @@
 /**
  * The two sides of an interface for AI. Every card and page kicker uses the
- * same words; `people` is AI-human, `agents` is AI-native (the agent is the user).
+ * same words; `people` direct and check an agent; for `agents`, the agent is the user.
  */
 export const SURFACES = [
-  { key: 'people', label: 'AI-human interface' },
-  { key: 'agents', label: 'AI-native interface' },
+  { key: 'people', label: 'Interface for people' },
+  { key: 'agents', label: 'Interface for agents' },
 ] as const;
 
 export type Surface = (typeof SURFACES)[number]['key'];

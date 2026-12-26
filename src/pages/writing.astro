@@ -5,9 +5,7 @@ import {
   getPublishedWriting,
   hrefFor,
   linkAttrs,
-  isSelfHosted,
-  readingTime,
-  byline,
+  listMeta,
   seriesBlocks,
   type WritingEntry,
 } from '../lib/writing';
@@ -18,10 +16,12 @@ const all = await getPublishedWriting({ includeDrafts: import.meta.env.DEV });
 
 const series = seriesBlocks(all);
 
-const dateShort = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+// Each piece is listed once: whatever a series block shows stays out of the archive.
+const inSeries = new Set(series.flatMap((s) => s.posts.map((p) => p.id)));
+const rest = all.filter((w) => !inSeries.has(w.id));
 
 const groupedByYear = new Map<number, WritingEntry[]>();
-for (const w of all) {
+for (const w of rest) {
   const y = w.data.date.getUTCFullYear();
   if (!groupedByYear.has(y)) groupedByYear.set(y, []);
   groupedByYear.get(y)!.push(w);
@@ -47,43 +47,33 @@ const years = [...groupedByYear.keys()].sort((a, b) => b - a);
 
   {series.map((s) => (
     <section class="section series-block" aria-labelledby={`series-${s.posts[0].id}`}>
-      <p class="series-label">Series · {s.posts.length} parts</p>
+      <p class="series-label">Series in {s.posts.length} parts</p>
       <h2 class="series-title" id={`series-${s.posts[0].id}`}>{s.name}</h2>
       {s.thesis && <p class="series-thesis">{s.thesis}</p>}
       <ol class="series-list">
-        {s.posts.map((w) => {
-          const minutes = readingTime(w.body);
-          return (
-            <li>
-              <a class="series-item" href={hrefFor(w)} {...linkAttrs(w)}>
-                <span class="series-item-title">
-                  {w.data.title}
-                  {w.data.draft && <span class="draft-pill">draft</span>}
-                </span>
-                <span class="series-item-teaser">{w.data.teaser}</span>
-                <span class="series-item-meta">
-                  {byline(w)}
-                  <span class="sep">&middot;</span>
-                  {dateShort.format(w.data.date)}
-                  {minutes && <><span class="sep">&middot;</span>{minutes}</>}
-                </span>
-              </a>
-            </li>
-          );
-        })}
+        {s.posts.map((w) => (
+          <li>
+            <a class="series-item" href={hrefFor(w)} {...linkAttrs(w)}>
+              <span class="series-item-title">
+                {w.data.title}
+                {w.data.draft && <span class="draft-pill">draft</span>}
+              </span>
+              <span class="series-item-teaser">{w.data.teaser}</span>
+              <span class="series-item-meta">{listMeta(w)}</span>
+            </a>
+          </li>
+        ))}
       </ol>
     </section>
   ))}
 
-  <section class="section" aria-labelledby="all-writing">
-    <h2 class="section-title" id="all-writing">All writing</h2>
+  <section class="section" aria-labelledby="more-writing">
+    <h2 class="section-title" id="more-writing">More writing</h2>
     {years.map((y) => (
       <div class="year-group">
         <h3 class="year-label">{y}</h3>
         <ul class="list-cards">
           {groupedByYear.get(y)!.map((w) => {
-            const own = isSelfHosted(w);
-            const minutes = own ? readingTime(w.body)?.replace(' read', '') : undefined;
             const image = w.data.cover ?? w.data.thumbnail;
             return (
               <li>
@@ -98,12 +88,7 @@ const years = [...groupedByYear.keys()].sort((a, b) => b - a);
                       {w.data.title}
                       {w.data.draft && <span class="draft-pill">draft</span>}
                     </span>
-                    <span class="work-meta">
-                      {dateShort.format(w.data.date)}
-                      {minutes && <> · {minutes}</>}
-                      {w.data.coauthors.length > 0 && <> · with {w.data.coauthors.join(' and ')}</>}
-                      {own ? (w.data.series && <> · {w.data.series}</>) : <> · {w.data.publication}</>}
-                    </span>
+                    <span class="work-meta">{listMeta(w)}</span>
                     <span class="work-text work-text--3">{w.data.excerpt ?? w.data.teaser}</span>
                   </span>
                 </a>

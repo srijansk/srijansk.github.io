@@ -1,25 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { talkMeta } from '../lib/talks';
 
 const all = (await getCollection('talks')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
-
-const dateLong = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  timeZone: 'UTC',
-});
-
-const talkTypeLabel: Record<string, string> = {
-  keynote: 'Keynote',
-  talk: 'Talk',
-  panel: 'Panel',
-  tutorial: 'Tutorial',
-  'pc-service': 'Programme committee',
-  webinar: 'Webinar',
-};
 
 const groupedByYear = new Map<number, typeof all>();
 for (const t of all) {
@@ -31,14 +17,14 @@ const years = [...groupedByYear.keys()].sort((a, b) => b - a);
 ---
 
 <Layout
-  title="Speaking — Srijan Saket"
-  description="Keynotes, talks, workshop presentations and programme-committee service by Srijan Saket."
+  title="Talks — Srijan Saket"
+  description="Keynotes, talks, workshop presentations and program-committee service by Srijan Saket."
   pageType="inner"
 >
   <section class="page-intro">
-    <h1 class="page-title">Speaking</h1>
+    <h1 class="page-title">Talks</h1>
     <p class="page-lede">
-      Keynotes, paper presentations, workshop talks and programme-committee service. Each entry
+      Keynotes, paper presentations, workshop talks and program-committee service. Each entry
       has its own page, with the slides where they are public.
     </p>
   </section>
@@ -51,9 +37,7 @@ const years = [...groupedByYear.keys()].sort((a, b) => b - a);
           {groupedByYear.get(y)!.map((t) => (
             <li>
               <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
-              <span class="row-meta">
-                {talkTypeLabel[t.data.type] ?? t.data.type} · {t.data.venue}{t.data.location ? `, ${t.data.location}` : ''} · {dateLong.format(t.data.date)}
-              </span>
+              <span class="row-meta">{talkMeta(t, { location: true })}</span>
               {t.data.abstract && <p class="row-text">{t.data.abstract}</p>}
               {(t.data.slides || t.data.video) && (
                 <p class="row-links">
