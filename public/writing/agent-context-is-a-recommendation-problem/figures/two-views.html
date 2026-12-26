@@ -139,7 +139,7 @@
       b.className = 'node' + (s.absent ? ' absent' : '');
       b.setAttribute('role', 'tab');
       b.innerHTML =
-        '<span class="n-step">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="n-step">' + (i + 1) + '</span>' +
         '<span class="n-name">' + s.name + '</span>' +
         '<span class="n-sub">' + s.sub + '</span>' +
         '<span class="n-vol">' + s.vol + '</span>';

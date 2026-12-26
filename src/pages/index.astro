@@ -2,13 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import DesignPreview from '../components/DesignPreview.astro';
 import { SURFACES, surfaceLabel } from '../lib/design';
+import { talkMeta } from '../lib/talks';
 import { getCollection } from 'astro:content';
 import {
   getPublishedWriting,
   hrefFor,
   linkAttrs,
-  isSelfHosted,
-  readingTime,
+  listMeta,
 } from '../lib/writing';
 
 const allTalks = await getCollection('talks');
@@ -41,31 +41,28 @@ const design = SURFACES.map((s) => designPieces.find((d) => d.data.surface === s
 );
 
 const monthYear = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
-const talkType: Record<string, string> = {
-  keynote: 'Keynote',
-  talk: 'Talk',
-  panel: 'Panel',
-  tutorial: 'Tutorial',
-  'pc-service': 'Programme committee',
-  webinar: 'Webinar',
-};
 
 // Positions, one sentence each. Every take links to the page on this site that
-// makes the case; `evidence` gives the number or finding exactly as that page
-// states it, with its limit, and `mind` is the test that page says is still open.
+// makes the case. `proof` is the one line of evidence shown beside the take;
+// `evidence` is the rest, with its limits, and `mind` is the test that page says
+// is still open. Both sit behind "Show evidence".
 const takes = [
   {
     text: 'The usual retrieval stack has no ranking stage, and a reranker does not add one.',
+    proof:
+      'Production recommenders rank a short list for the task at hand. In the agent-context stacks I have seen, that pass is missing or is a reranker. This is a framing argument, not an experimental result.',
     evidence:
-      'Production recommenders work in two passes: a cheap one over everything, then a careful one over a short list that decides what to show for this task, given what is already chosen, and where. The two need different signals and different goals. In the agent-context stacks I have seen, the second pass is missing or is a reranker, which only scores how well a passage matches the query. This is a framing argument, not an experimental result.',
+      'Production recommenders work in two passes: a cheap one over everything, then a careful one over a short list that decides what to show for this task, given what is already chosen, and where. The two need different signals and different goals. A reranker only scores how well a passage matches the query.',
     mind: 'A task-conditioned ranker tested against a strong cross-encoder reranker and plain top-k on a public agent benchmark, with no gain in task success. I have not run it.',
     href: '/writing/agent-context-is-a-recommendation-problem/',
     source: 'Agent Context Is a Recommendation Problem',
   },
   {
     text: 'When one agent summarises for the next, the gist gets through and most of the detail does not.',
+    proof:
+      'Of the relevant excerpts one agent had read, 22% reached the next agent intact, in one system on 45 questions.',
     evidence:
-      'Of the relevant excerpts one agent had read, 22% reached the next agent intact. A structured record, with the changes around it, took that to 60%. One system and 45 questions, each version run once per question, and the changes were not tested one at a time.',
+      'A structured record, with the changes around it, took that to 60%. Each version was run once per question, and the changes were not tested one at a time.',
     mind: 'Other systems where a plain summary carries most of the detail across.',
     href: '/writing/retrieval-is-not-delivery/',
     source: 'Retrieval Is Not Delivery',
@@ -73,16 +70,19 @@ const takes = [
   },
   {
     text: 'One run of an agent benchmark rarely shows that a change helped.',
+    proof: 'One unchanged configuration scored 33, 27, 17 and 25 claims out of sixty.',
     evidence:
-      'One unchanged configuration scored 33, 27, 17 and 25 claims out of sixty. On that benchmark a single-run difference had to exceed roughly 18 claims to mean anything at the usual 95% level.',
+      'On that benchmark a single-run difference had to exceed roughly 18 claims to mean anything at the usual 95% level.',
     mind: 'These numbers come from one benchmark family and one judge model. Other long agent tasks where the score holds steady enough for one run to tell you something.',
     href: '/writing/your-eval-has-a-noise-floor/',
     source: 'Your Eval Has a Noise Floor',
   },
   {
     text: 'An agent can do almost everything you ask and produce no better work.',
+    proof:
+      'The agent passed 11 of 12 compliance checks across three runs, and the mean score stayed inside the noise.',
     evidence:
-      'We added two required checks and a larger citation budget. The agent passed 11 of 12 compliance checks across three runs, and the mean score stayed inside the noise. Three runs can only pick up a large difference, so this does not prove the checks did nothing.',
+      'We had added two required checks and a larger citation budget. Three runs can only pick up a large difference, so this does not prove the checks did nothing.',
     mind: 'A clear gain from the note-taking ledger we built. I have not yet tested it on its own, with and without, over three or more runs each.',
     href: '/writing/context-aging/',
     source: 'Context Aging',
@@ -90,8 +90,10 @@ const takes = [
   },
   {
     text: 'Timing decides whether an agent acts on what you tell it.',
+    proof:
+      'In work with Susnato Dhar, one run prompted the agent ten times while it was drafting to go back and read more, and it never did.',
     evidence:
-      'In work with Susnato Dhar, one run prompted the agent ten times while it was drafting to go back and read more, and it never did. In another run, a gate that made it read before its first draft was obeyed. In one experiment a gate like that fixed the symptom it targeted every time, and the final score still did not move.',
+      'In another run, a gate that made it read before its first draft was obeyed. In one experiment a gate like that fixed the symptom it targeted every time, and the final score still did not move.',
     mind: 'I have not compared the ways of delivering a rule on the same tasks. If showing it as the agent opens the file does no better than putting it in the standing instructions, with an up-to-date copy both times, the argument is wrong.',
     href: '/design/when-knowledge-reaches-the-agent/',
     source: 'When knowledge reaches the agent',
@@ -118,7 +120,7 @@ const takes = [
     </p>
     <dl class="intro-facts">
       <div>
-        <dt>Speaking</dt>
+        <dt>Talks</dt>
         <dd>
           <a href="/talks/2023-12-fire-keynote/">Industry keynote at FIRE 2023</a>, and talks at
           <a href="/talks/2024-10-cikm-oars-kafka-flink/">Kafka Summit</a> and
@@ -147,14 +149,18 @@ const takes = [
         <li>
           <p class="take-text">{t.text}</p>
           <div class="take-body">
-            <p class="take-evidence">{t.evidence}</p>
-            <p class="take-mind">
-              <span class="take-label">What would change my mind</span>
-              {t.mind}
-            </p>
+            <p class="take-evidence">{t.proof}</p>
             <p class="take-source">
               From <a href={t.href}>{t.source}</a>{t.coauthor && <>, with {t.coauthor}</>}
             </p>
+            <details class="take-more">
+              <summary><span class="when-closed">Show evidence</span><span class="when-open">Hide evidence</span></summary>
+              <p class="take-evidence">{t.evidence}</p>
+              <p class="take-mind">
+                <span class="take-label">What would change my mind</span>
+                {t.mind}
+              </p>
+            </details>
           </div>
         </li>
       ))}
@@ -168,8 +174,6 @@ const takes = [
     </div>
     <div class="work-grid">
       {writing.map((w) => {
-        const own = isSelfHosted(w);
-        const minutes = own ? readingTime(w.body)?.replace(' read', '') : undefined;
         const image = w.data.cover ?? w.data.thumbnail;
         return (
           <a class="work-card" href={hrefFor(w)} {...linkAttrs(w)}>
@@ -179,12 +183,7 @@ const takes = [
               </span>
             )}
             <span class="work-title">{w.data.title}</span>
-            <span class="work-meta">
-              {monthYear.format(w.data.date)}
-              {minutes && <> · {minutes}</>}
-              {w.data.coauthors.length > 0 && <> · with {w.data.coauthors.join(' and ')}</>}
-              {!own && <> · {w.data.publication}</>}
-            </span>
+            <span class="work-meta">{listMeta(w)}</span>
             <span class="work-text">{w.data.teaser}</span>
           </a>
         );
@@ -260,7 +259,7 @@ const takes = [
           <a class="work-card" href={`/design/${d.id}/`}>
             <div class="work-media work-media--live"><DesignPreview kind={d.data.preview} /></div>
             <span class="work-title">{d.data.title}</span>
-            <span class="work-meta">{surfaceLabel(d.data.surface)} · {monthYear.format(d.data.date)}</span>
+            <span class="work-meta">{surfaceLabel(d.data.surface)}, {monthYear.format(d.data.date)}</span>
             <span class="work-text work-text--3">{d.data.teaser ?? d.data.summary}</span>
           </a>
         ))}
@@ -296,14 +295,14 @@ const takes = [
 
   <section class="section" id="speaking" aria-labelledby="speaking-title">
     <div class="section-head">
-      <h2 class="section-title" id="speaking-title">Speaking</h2>
+      <h2 class="section-title" id="speaking-title">Talks</h2>
       <a class="section-more" href="/talks/">All talks</a>
     </div>
     <ul class="row-list row-list--tight" role="list">
       {talks.map((t) => (
         <li>
           <a class="row-title" href={`/talks/${t.id}/`}>{t.data.title}</a>
-          <span class="row-meta">{talkType[t.data.type] ?? t.data.type} · {t.data.venue} · {monthYear.format(t.data.date)}</span>
+          <span class="row-meta">{talkMeta(t)}</span>
         </li>
       ))}
     </ul>
@@ -331,7 +330,7 @@ const takes = [
           {p.data.url
             ? <a class="row-title" href={p.data.url} target="_blank" rel="noopener">{p.data.title}</a>
             : <span class="row-title">{p.data.title}</span>}
-          <span class="row-meta">{p.data.type === 'patent' ? 'Patent' : 'Book'} · {p.data.venue}</span>
+          <span class="row-meta">{p.data.type === 'patent' ? p.data.venue : `Book, ${p.data.venue}`}</span>
         </li>
       ))}
     </ul>

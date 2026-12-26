@@ -49,7 +49,7 @@ A conflict of interest first: I built the benchmark, and my team built the syste
 
 <figure class="wide">
   <iframe src="/writing/your-eval-has-a-noise-floor/figures/noise-floor.html" title="Interactive chart: an observed difference between two configurations compared against the 95% noise band for one, three or ten runs per configuration" loading="lazy" class="fig-noise-floor"></iframe>
-  <figcaption><b>FIG. 01</b> — Drag the observed difference, and choose how many runs each configuration got. The band is the 95% range for the difference between two configurations that are actually identical, given a run-to-run standard deviation of 6.4 claims. It narrows with repeats, not with hope.</figcaption>
+  <figcaption><b>Figure 1</b> — Drag the observed difference, and choose how many runs each configuration got. The band is the 95% range for the difference between two configurations that are actually identical, given a run-to-run standard deviation of 6.4 claims. It narrows with repeats, not with hope.</figcaption>
 </figure>
 
 ## What the floor costs
@@ -76,7 +76,7 @@ Decomposing each claim into atomic assertions and scoring those changes both the
 
 <figure class="wide">
   <a class="fig-zoom" href="/writing/zoom.html?f=/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg"><img src="/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg" alt="Diagram: one compound rubric claim decomposed into four atomic assertions, three of them met, scored three ways: whole claim 0%, fraction of assertions met 75%, all assertions required 0%." width="1000" height="440" loading="lazy" decoding="async" /></a>
-  <figcaption><b>FIG. 02</b> — The same output, three rulers. Whole-claim scoring cannot tell <i>almost complete</i> from <i>entirely absent</i>, and a judge may round it either way. Counting the fraction of assertions met keeps that distinction; requiring every assertion scores the claim as missing, but from four answerable questions instead of one ambiguous one.</figcaption>
+  <figcaption><b>Figure 2</b> — The same output, three rulers. Whole-claim scoring cannot tell <i>almost complete</i> from <i>entirely absent</i>, and a judge may round it either way. Counting the fraction of assertions met keeps that distinction; requiring every assertion scores the claim as missing, but from four answerable questions instead of one ambiguous one.</figcaption>
 </figure>
 
 The rule this implies: **a score is only comparable to another score computed under the same claim-set version.** Version your rubric, ship the changelog with the results, and never compare across versions without saying so. Re-scoring old artifacts under a new rubric is cheap. Silently mixing rubric versions is how a benchmark stops meaning anything.

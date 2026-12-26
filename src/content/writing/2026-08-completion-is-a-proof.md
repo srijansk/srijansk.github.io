@@ -115,7 +115,7 @@ Their order is not fixed. A request can vanish while the command continues. A pa
     <text class="lane-sub" x="30" y="404">A status field can only record one of these. A completion contract joins all four.</text>
   </svg>
   </a>
-  <figcaption><b>FIG. 01</b> — One possible order, in which the request returns first. Whatever the order, safe completion waits for process quiescence, output drain, and a verified workspace checkpoint. Between the first and last settle, a retry can duplicate work and a release can lose files.</figcaption>
+  <figcaption><b>Figure 1</b> — One possible order, in which the request returns first. Whatever the order, safe completion waits for process quiescence, output drain, and a verified workspace checkpoint. Between the first and last settle, a retry can duplicate work and a release can lose files.</figcaption>
 </figure>
 
 ## Replace the status with receipts
@@ -128,7 +128,7 @@ The useful abstraction is a small set of evidence receipts, each produced by the
 
 <figure class="wide">
   <a class="fig-zoom" href="/writing/zoom.html?f=/writing/completion-is-a-proof/figures/completion-authorities.svg"><img src="/writing/completion-is-a-proof/figures/completion-authorities.svg" alt="Diagram showing three authorities (session runtime, workspace service, close protocol), each certifying only facts it can observe, joined into a single completion decision." width="1000" height="500" loading="lazy" decoding="async" /></a>
-  <figcaption><b>FIG. 02</b> — No component is asked to certify a fact it cannot observe. The close protocol exposes success only after joining the runtime and workspace receipts.</figcaption>
+  <figcaption><b>Figure 2</b> — No component is asked to certify a fact it cannot observe. The close protocol exposes success only after joining the runtime and workspace receipts.</figcaption>
 </figure>
 
 This makes status a projection over durable facts rather than a value someone writes. If the process receipt is present but the checkpoint receipt is missing, the task is waiting for one named authority to settle one named obligation, and a retry can re-run the join without re-running the command.

@@ -115,6 +115,16 @@ export function byline(entry: WritingEntry): string {
   return `Srijan Saket with ${co.slice(0, -1).join(', ')} and ${co[co.length - 1]}`;
 }
 
+const monthYear = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** The line under a title in any list: when, where if elsewhere, and with whom. */
+export function listMeta(entry: WritingEntry): string {
+  const { date, publication, coauthors } = entry.data;
+  const where = isSelfHosted(entry) ? '' : ` on ${publication}`;
+  const who = coauthors.length ? `, with ${coauthors.join(' and ')}` : '';
+  return `${monthYear.format(date)}${where}${who}`;
+}
+
 /**
  * What each series argues, in one line. Rendered under the series nav so a
  * reader arriving at part two knows what the three parts add up to.
