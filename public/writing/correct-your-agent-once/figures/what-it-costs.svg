@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 384" width="1000" height="384" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">What each way of working costs</title><desc id="desc">Three ways of working, averaged over two models. Wrong answers, per 100 questions: just ask 11, read and correct 6, same questions, later 4. Your minutes, per 100 questions, estimated: just ask none, read and correct 22 to 33, same questions, later none. The agent’s tokens, just asking = 1: just ask 1×, read and correct 2×, same questions, later 0.9×.</desc>
+<rect width="1000" height="384" fill="#FFFFFF"/>
+<rect x="20" y="288" width="960" height="82" rx="6" fill="#F3F5FE" stroke="none" stroke-width="1" />
+<text x="40" y="136" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Just ask</text>
+<text x="40" y="159" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >The agent answers, and that’s it</text>
+<text x="40" y="228" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Read and correct</text>
+<text x="40" y="251" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >It says what it did, you reply once</text>
+<text x="40" y="320" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Same questions, later</text>
+<text x="40" y="343" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >Corrections on file, nobody replies</text>
+<text x="340" y="42" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Wrong answers</text>
+<text x="340" y="65" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions</text>
+<line x1="340" y1="96" x2="340" y2="370" stroke="#B9BBC3" stroke-width="1.25" />
+<rect x="340" y="124" width="122.0" height="28" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="471.0" y="145" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >11</text>
+<rect x="340" y="216" width="61.0" height="28" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="410.0" y="237" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >6</text>
+<rect x="340" y="308" width="43.57142857142858" height="28" rx="2" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="392.57142857142856" y="329" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >4</text>
+<text x="562" y="42" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Your minutes</text>
+<text x="562" y="65" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions, estimated</text>
+<line x1="562" y1="96" x2="562" y2="370" stroke="#B9BBC3" stroke-width="1.25" />
+<text x="571.0" y="145" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<rect x="562" y="216" width="122.0" height="28" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="693.0" y="237" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >22 to 33</text>
+<text x="571.0" y="329" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<text x="784" y="42" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >The agent’s tokens</text>
+<text x="784" y="65" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >just asking = 1</text>
+<line x1="784" y1="96" x2="784" y2="370" stroke="#B9BBC3" stroke-width="1.25" />
+<rect x="784" y="124" width="61.0" height="28" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="854.0" y="145" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >1×</text>
+<rect x="784" y="216" width="122.0" height="28" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="915.0" y="237" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >2×</text>
+<rect x="784" y="308" width="54.9" height="28" rx="2" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="847.9" y="329" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >0.9×</text>
+</svg>

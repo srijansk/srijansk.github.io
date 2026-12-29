@@ -38,22 +38,40 @@ html, body {
 
 body {
   padding: 20px 22px 22px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .fig-kicker {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   margin: 0 0 10px;
 }
 
 .fig-hint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 12px 0 0;
 }
+
+/* The first line of every interactive figure: what to do, then why. */
+.fig-try {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.fig-try b { color: var(--accent); margin-right: 4px; }
+
+/* Shared controls, sized for a thumb. */
+.seg { display: flex; border: 1px solid var(--hairline-strong); border-radius: 6px; width: fit-content; overflow: hidden; }
+.seg button { padding: 10px 16px; min-height: 44px; font-size: 14px; color: var(--muted); background: var(--bg); }
+.seg button + button { border-left: 1px solid var(--hairline-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; font-weight: 600; }
+input[type=range] { height: 32px; accent-color: #2443D6; }
 
 /* Focus must be visible: these figures are keyboard-operable. */
 :focus-visible {

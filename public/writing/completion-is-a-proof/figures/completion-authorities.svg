@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img"
      aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
   <title id="title">Three authorities, each certifying only what it can observe</title>
-  <desc id="desc">The session runtime issues a receipt proving process death and the final output cursor. The workspace service issues a receipt naming a committed mutation watermark and an immutable checkpoint manifest. The close protocol joins both receipts, after a final filesystem scan and a runtime fence, and only then publishes success. Each authority is annotated with the fact it cannot observe.</desc>
+  <desc id="desc">The session runtime issues a receipt proving process death and the final output cursor. The workspace service issues a receipt naming a which changes were saved and an which snapshot holds them. The close protocol joins both receipts, after a final filesystem scan and a runtime fence, and only then publishes success. Each authority is annotated with the fact it cannot observe.</desc>
 
   <style>
     .kicker { font-size: 11.75px; fill: #62646C; letter-spacing: .11em; text-transform: uppercase; }
@@ -22,24 +22,24 @@
   <!-- ── session runtime ────────────────────────────────────── -->
   <rect x="30" y="46" width="400" height="164" rx="3" fill="#F7F7F8" stroke="#DCDCE0"/>
   <text class="box-h" x="48" y="72">Session runtime</text>
-  <text class="owns"  x="48" y="92">owns the process tree and the byte log</text>
+  <text class="owns"  x="48" y="92">runs the commands, keeps the output</text>
   <line x1="48" y1="102" x2="412" y2="102" stroke="#EBEBEE"/>
-  <text class="item" x="48" y="122">• the process tree can no longer execute</text>
-  <text class="item" x="48" y="142">• the final output cursor is <tspan class="mono">N</tspan> bytes</text>
-  <text class="item" x="48" y="162">• last mutation for this session is <tspan class="mono">m</tspan></text>
+  <text class="item" x="48" y="122">• nothing it started is still running</text>
+  <text class="item" x="48" y="142">• the output ends at byte <tspan class="mono">N</tspan></text>
+  <text class="item" x="48" y="162">• the last file it changed was change <tspan class="mono">m</tspan></text>
   <rect x="48" y="174" width="364" height="24" rx="2" fill="rgba(194,65,12,0.06)"/>
-  <text class="cant" x="58" y="190">cannot see: whether those files were ever published</text>
+  <text class="cant" x="58" y="190">can’t see: whether the files were saved</text>
 
   <!-- ── workspace service ──────────────────────────────────── -->
   <rect x="490" y="46" width="400" height="164" rx="3" fill="#F7F7F8" stroke="#DCDCE0"/>
   <text class="box-h" x="508" y="72">Workspace service</text>
-  <text class="owns"  x="508" y="92">owns durable publication</text>
+  <text class="owns"  x="508" y="92">saves the files</text>
   <line x1="508" y1="102" x2="872" y2="102" stroke="#EBEBEE"/>
-  <text class="item" x="508" y="122">• committed mutation watermark</text>
-  <text class="item" x="508" y="142">• immutable checkpoint manifest</text>
-  <text class="item" x="508" y="162">• the runtime generation allowed to write</text>
+  <text class="item" x="508" y="122">• which changes were saved</text>
+  <text class="item" x="508" y="142">• which snapshot holds them</text>
+  <text class="item" x="508" y="162">• which run was allowed to write it</text>
   <rect x="508" y="174" width="364" height="24" rx="2" fill="rgba(194,65,12,0.06)"/>
-  <text class="cant" x="518" y="190">cannot see: whether a process is still running</text>
+  <text class="cant" x="518" y="190">can’t see: whether anything is still running</text>
 
   <!-- receipts flowing down -->
   <path d="M230 210 L230 246 L430 246 L430 268" stroke="#2443D6" stroke-width="1.25" fill="none" opacity=".55"/>
@@ -47,26 +47,26 @@
   <polygon points="430,274 426,266 434,266" fill="#2443D6" opacity=".55"/>
   <polygon points="490,274 486,266 494,266" fill="#2443D6" opacity=".55"/>
   <text class="note" x="240" y="240">receipt</text>
-  <text class="note" x="660" y="240">receipt</text>
+  <text class="note" x="636" y="240">receipt</text>
 
   <!-- ── close protocol ─────────────────────────────────────── -->
   <rect x="180" y="278" width="560" height="136" rx="3" fill="#FFFFFF" stroke="#2443D6" stroke-opacity=".5"/>
   <rect x="180" y="278" width="560" height="32" rx="3" fill="rgba(36,67,214,0.08)"/>
   <rect x="180" y="306" width="560" height="4" fill="rgba(36,67,214,0.08)"/>
-  <text class="box-h" x="198" y="300">Close protocol — a join, not a callback</text>
+  <text class="box-h" x="198" y="300">Close step: joins the two receipts</text>
 
-  <text class="join" x="198" y="332">1</text><text class="item" x="216" y="332">seal admission</text>
-  <text class="join" x="198" y="352">2</text><text class="item" x="216" y="352">settle every session; stop or hand off services</text>
-  <text class="join" x="198" y="372">3</text><text class="item" x="216" y="372">record a final scan; advance publication through it</text>
-  <text class="join" x="198" y="392">4</text><text class="item" x="216" y="392">write the manifest last, read it back, fence the runtime</text>
+  <text class="join" x="198" y="332">1</text><text class="item" x="216" y="332">let nothing new start</text>
+  <text class="join" x="198" y="352">2</text><text class="item" x="216" y="352">finish or stop every session</text>
+  <text class="join" x="198" y="372">3</text><text class="item" x="216" y="372">scan the files one last time</text>
+  <text class="join" x="198" y="392">4</text><text class="item" x="216" y="392">save the snapshot last, then read it back</text>
 
   <!-- outcome -->
   <path d="M460 414 L460 438" stroke="#2443D6" stroke-width="1.25"/>
   <polygon points="460,444 455,436 465,436" fill="#2443D6"/>
   <rect x="330" y="448" width="260" height="30" rx="3" fill="rgba(36,67,214,0.08)" stroke="#2443D6" stroke-opacity=".45"/>
-  <text class="join" x="460" y="468" text-anchor="middle">publish success · release compute</text>
+  <text class="join" x="460" y="468" text-anchor="middle">report success, release machine</text>
 
-  <text class="note" x="30" y="472">A missing receipt is not "stuck". It names</text>
-  <text class="note" x="30" y="488">one authority and one unmet obligation.</text>
+  <text class="note" x="30" y="472">If a receipt is missing, you know</text>
+  <text class="note" x="30" y="488">who to ask, and for what.</text>
   </g>
 </svg>

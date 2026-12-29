@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" width="400" height="580" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">One claim scored three ways</title><desc id="desc">A claim is broken into four parts and the document gets three right. Scored whole it earns 0%. Counting parts, 75%. Requiring every part, 0% again.</desc>
+<rect width="400" height="580" fill="#FFFFFF"/>
+<rect x="16" y="14" width="368" height="104" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="40" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >The claim</text>
+<text x="32" y="63" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“The nightly job excludes retried events</text>
+<text x="32" y="83" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >before aggregating, and this changed in</text>
+<text x="32" y="103" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >the second era of the pipeline.”</text>
+<text x="16" y="148" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Broken into four parts</text>
+<rect x="16" y="162" width="368" height="38" rx="4" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1" />
+<circle cx="38" cy="181" r="10" fill="#2443D6"/><path d="M33 181 l4 4 l7 -8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="58" y="186" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >a nightly job aggregates this metric</text>
+<rect x="16" y="208" width="368" height="38" rx="4" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1" />
+<circle cx="38" cy="227" r="10" fill="#2443D6"/><path d="M33 227 l4 4 l7 -8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="58" y="232" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >retried events are excluded</text>
+<rect x="16" y="254" width="368" height="38" rx="4" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1" />
+<circle cx="38" cy="273" r="10" fill="#2443D6"/><path d="M33 273 l4 4 l7 -8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="58" y="278" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >they are excluded before aggregation</text>
+<rect x="16" y="300" width="368" height="38" rx="4" fill="#FDF4F0" stroke="#E7B7A3" stroke-width="1" />
+<circle cx="38" cy="319" r="10" fill="#B93A0A"/><path d="M34 315 l8 8 m0 -8 l-8 8" stroke="#fff" stroke-width="2.2"/>
+<text x="58" y="324" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >this differs between the two eras</text>
+<text x="16" y="376" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Scored three ways</text>
+<rect x="16" y="390" width="368" height="52" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="422" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >The whole claim, all or nothing</text>
+<text x="368" y="425" font-size="23" fill="#B93A0A" font-weight="650" text-anchor="end" >0%</text>
+<rect x="16" y="450" width="368" height="52" rx="4" fill="#F3F5FE" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="482" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >The share of parts it got right</text>
+<text x="368" y="485" font-size="23" fill="#2443D6" font-weight="650" text-anchor="end" >75%</text>
+<rect x="16" y="510" width="368" height="52" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="542" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Every part required</text>
+<text x="368" y="545" font-size="23" fill="#111113" font-weight="650" text-anchor="end" >0%</text>
+</svg>

@@ -93,13 +93,15 @@ export async function getAllWriting(): Promise<WritingEntry[]> {
 /**
  * Reading time from the raw Markdown body. 220 wpm is the usual estimate
  * for technical prose; the number is a courtesy, not a measurement, so it
- * rounds up and never reads "1 min".
+ * rounds up and never reads "1 min". Folded detail is left out, since most
+ * readers never open it.
  */
 export function readingTime(body: string | undefined): string | undefined {
   if (!body) return undefined;
   const words = body
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<details[\s\S]*?<\/details>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length;
@@ -130,6 +132,8 @@ export function listMeta(entry: WritingEntry): string {
  * reader arriving at part two knows what the three parts add up to.
  */
 export const SERIES_THESIS: Record<string, string> = {
+  'Questions agents misread':
+    'An agent can find the right data and still answer the wrong question. Two posts on catching that, and on correcting it once.',
   'Evidence-carrying systems':
     'You cannot improve what you cannot locate. Three posts on making evidence, completion, and measurement legible enough to fix.',
   'Context as a ranking problem':

@@ -26,108 +26,106 @@ The traces showed something else. The system had found the answer and then compr
 
 That example is illustrative, with details changed, but the pattern came from real traces. Susnato Dhar and I found it while working on a two-stage question-answering workflow. One agent searched engineering documentation, a set of indexed document collections, and live data. A second agent used the returned evidence to write the answer. We tested a baseline and eight revisions of that workflow against the same 45 questions, usually one run per question per version, and inspected, by hand, where the expected evidence disappeared.
 
-## What we measured
+## An answer has a supply chain
+
+A production agent rarely goes straight from a source to an answer. It searches, opens documents, takes notes, hands work to another agent, and finally writes. Something can get lost at every step.
+
+So asking whether the right document was found isn't enough. We asked whether the exact evidence the answer needed made it all the way, and measured that at each step.
+
+<figure class="wide">
+  <iframe src="/writing/retrieval-is-not-delivery/figures/evidence-path.html" title="Interactive: five steps from a source to an answer, each with its before and after number and what a failure there means" loading="lazy" class="fig-evidence-path"></iframe>
+  <figcaption><b>Figure 1</b> — The biggest leak was step 3, passing the evidence on. Blue steps got better, and the orange one got worse. We didn’t score step 5.</figcaption>
+</figure>
+
+<div class="metric-grid">
+  <div><span class="metric-value">22% &rarr; 60%</span><span class="metric-label">of the evidence the first agent had read reached the writer intact</span><span class="metric-context">45 questions, first version against last</span></div>
+</div>
+
+These numbers look low because the test is strict. It asks how much of the expected evidence survives, not whether the answer sounds reasonable. They describe the research agent's work, up to the message it handed over. We didn't score the writer's own answers.
+
+<p class="takeaway"><b>Takeaway</b> Measure every step between the source and the answer. A score for the final answer tells you that something broke, and not where.</p>
+
+## Failure 1: summaries lose the detail that matters
+
+The first version asked the research agent for a short summary to pass to the writer. Short sounded efficient. It was compression at exactly the point where detail mattered most.
+
+A source might say that a rule applies only to eligible records, per day, after leaving out retries. A fluent summary says *aggregate eligible records*. The gist survives and the conditions don't. The next agent can't tell, because a summary with something missing looks just like a complete one.
+
+<figure class="wide">
+  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/retrieval-is-not-delivery/figures/evidence-record.svg"><picture><source media="(max-width: 700px)" srcset="/writing/retrieval-is-not-delivery/figures/evidence-record-m.svg" width="400" height="736" /><img src="/writing/retrieval-is-not-delivery/figures/evidence-record.svg" alt="Side-by-side comparison: a free-form summary preserving only the gist, versus a structured evidence record preserving verbatim excerpt, source, conditions, interpretation, and open gaps." width="1000" height="520" loading="lazy" decoding="async" /></picture></a>
+  <figcaption><b>Figure 2</b> — Both start from the same sentence. The summary loses the retry rule, and nothing tells the next agent that it’s gone. The evidence record keeps it.</figcaption>
+</figure>
+
+We replaced the summary with a structured evidence record. The message had to carry the finding, the exact words, the source, the conditions, and anything still unresolved, each in its own field. The writer could now tell what the source said from what the research agent made of it.
+
+At first, 22% of the relevant excerpts the agent had read reached its message intact. After the structured record, and the changes around it, 60% did.
+
+<p class="takeaway"><b>Takeaway</b> Pass on the exact words, the source and the conditions, each in its own field.</p>
+
+<details class="more">
+<summary>How we scored this</summary>
 
 Before any of the improvement work, reviewers wrote a reference answer for each question and tagged its hard requirements. An LLM judge then broke each answer into the facts it needed and located supporting passages in the corpus, and we spot-checked its output by hand. Recall is strict: if a question needed four facts and only two reached a given checkpoint (a measurement point along the path, not a saved state), recall there was 50%. At the reading checkpoint we counted facts; at the handoff we counted the supporting excerpts behind them. The two units can diverge either way: at baseline a fact often survived as gist while its supporting detail did not.
 
 The handoff figures were averaged over repeated judging passes, because automated evaluators drift between passes (the fact-level 36% → 46% below comes from a single pass). Repeated passes measure the judge, though, not the run: each version ran once per question. [Your Eval Has a Noise Floor](/writing/your-eval-has-a-noise-floor/), the third post in this series, measures both kinds of movement on a different benchmark.
 
-These are **not answer-accuracy scores**, and the writer's own answer was not scored at all: every number here describes the research agent's work, up to and including the message it handed to the writer. A question could receive a useful answer and still lose points for omitting one required condition, source, or exception.
+Counted end to end, across all the expected excerpts whether read or not, the share that reached the writer rose from 23% to 52%. Counted by facts instead of excerpts, it rose from 36% to 46%. In one judging pass at baseline, about half of what arrived had lost a qualifier or a detail.
 
-<div class="metric-grid">
-  <div><span class="metric-value">22% &rarr; 60%</span><span class="metric-label">read excerpts passed on to the writer</span><span class="metric-context">excerpts the agent had read</span></div>
-  <div><span class="metric-value">23% &rarr; 52%</span><span class="metric-label">expected excerpts delivered to the writer</span><span class="metric-context">all expected excerpts, same message</span></div>
-  <div><span class="metric-value">69% &rarr; 82%</span><span class="metric-label">expected facts fully found while reading</span><span class="metric-context">same scorer at both ends</span></div>
-  <div><span class="metric-value">0 &rarr; 14/45</span><span class="metric-label">questions checked against live data</span><span class="metric-context">live check</span></div>
-</div>
-<p class="metric-note">Fixed 45-question internal evaluation, reference-document evidence. The first two figures describe the same research-to-writer message with different denominators, so they do not chain; the second also credits the few excerpts that reached the handoff without a full read, and averages per question, so at baseline it sits slightly above the first. Baseline versus final version; changes were cumulative.</p>
+<p class="metric-note">Fixed 45-question internal evaluation, reference-document evidence. The 22% to 60% and the 23% to 52% describe the same research-to-writer message with different denominators, so they do not chain; the second also credits the few excerpts that reached the handoff without a full read, and averages per question, so at baseline it sits slightly above the first. Baseline versus final version; changes were cumulative.</p>
 
-The percentages look low because the test asks how much of the expected evidence survives a long workflow, not whether an answer sounds reasonable. That strictness is the point: it converts a vague complaint into a coordinate.
+</details>
 
-## An answer has a supply chain
+## Failure 2: the agent stopped reading too soon
 
-A production agent rarely moves in one step from a source to an answer. It searches, opens documents, takes notes, delegates, compresses intermediate results, verifies selected facts, and finally writes. Every step is a boundary where information can be dropped, rounded, or reinterpreted.
+Our internal knowledge was one long reference document: an overview, operating rules, metric definitions, a glossary. The evidence for a single question was often spread over several of those sections. The agent would read one that looked right, and stop.
 
-That makes agent reliability an information-flow problem. The useful unit of measurement is not *was the document retrieved?* It is *did the exact evidence the final answer needed survive the whole path?*
+Putting the whole document into the prompt was one option. We didn't test it, and the research gives little reason to expect it to help: models [use the middle of a long input less well](https://arxiv.org/abs/2307.03172).
 
-<figure class="wide">
-  <iframe src="/writing/retrieval-is-not-delivery/figures/evidence-path.html" title="Interactive diagram: the checkpoints between a source and an answer, each with what it measures, its before-and-after number where one was measured, and what a miss means" loading="lazy" class="fig-evidence-path"></iframe>
-  <figcaption><b>Figure 1</b> — Four measured checkpoints between a source and the writer, then the answer, which this evaluation did not score. Select one to see what it measures, its before-and-after number, and what a miss there means. Each number has its own denominator, so they do not chain.</figcaption>
-</figure>
+Instead, we gave the agent a map of the document. Before finishing, it checked which sections it hadn't read, and followed each important term from section to section. Over those revisions, the share of expected facts it fully found rose from 69% to 82%. Several had been missed every time before, sitting in the glossary.
 
-None of this is new in kind. Anthropic's account of its [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) routes subagent output to a filesystem to minimise a game of telephone between stages, and Cognition [argues](https://cognition.com/blog/dont-build-multi-agents) for sharing full agent traces rather than individual messages. [RAGAS](https://arxiv.org/abs/2309.15217) and [ARES](https://arxiv.org/abs/2311.09476) already score retrieval separately from generation. The [MAST failure taxonomy](https://arxiv.org/abs/2503.13657) groups multi-agent failures into system design issues, inter-agent misalignment and task verification, and argues that failure is *"not merely a function of challenges in the underlying model."* And Anthropic's [context-engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) recommends that sub-agents return *"a condensed, distilled summary"* of their work, which is the compression this post is about. What has been missing is a measurement of what that compression costs, and of what a structured record recovers.
+## Failure 3: it kept trying sources that were empty
 
-## Failure 1: summaries are a lossy codec
+The agent could search several document collections, but not every team had every collection. We showed it the full list anyway. It spent real turns on sources that couldn't return anything, and then had to decide what an empty result meant.
 
-The first version asked the research agent for a concise summary to pass to the answer writer. Concision sounded like efficiency. It was compression applied at exactly the point where fidelity mattered most.
+In the logs this looked like poor search. It was a poor menu. **A tool that can't work shouldn't be competing for the agent's attention.**
 
-A source might say that a rule applies only to eligible records, at a daily aggregation level, after excluding retries. A fluent summary returns *aggregate eligible records*. The gist survives. The daily grain, the exclusion and the source location do not, and the downstream agent cannot tell that anything is missing. A lossy summary and a complete one look identical on arrival.
+We worked out what was searchable for each team before the agent started, and hid the rest. Attempts to search unavailable sources fell from 75 to 0. So did the one search in seven that had been coming back empty.
 
-<figure class="wide">
-  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/retrieval-is-not-delivery/figures/evidence-record.svg"><img src="/writing/retrieval-is-not-delivery/figures/evidence-record.svg" alt="Side-by-side comparison: a free-form summary preserving only the gist, versus a structured evidence record preserving verbatim excerpt, source, conditions, interpretation, and open gaps." width="1000" height="520" loading="lazy" decoding="async" /></a>
-  <figcaption><b>Figure 2</b> — A summary preserves the gist. A structured evidence record also preserves the exact wording, where it came from, the conditions attached to it, and what remains unresolved.</figcaption>
-</figure>
+## Failure 4: the document was out of date
 
-We replaced the free-form summary with a structured evidence record. The handoff message had to carry the finding, a verbatim excerpt, the source and location, the conditions that applied, and any unresolved gap, each in its own field. The receiving agent could now distinguish what a source said from what the research agent concluded about it.
+A well-cited answer can still be wrong, because documents describe what was intended and live systems show what is true now.
 
-At baseline, 22% of the relevant excerpts the research agent had actually read reached the message it sent onward intact, and in one judging pass about half arrived with a qualifier or detail missing, which is the failure this section describes. After the structured record and the changes around it, 60% arrived intact. That gap is the distance between what one agent found and what the system could use. Counted end to end, across all expected excerpts whether read or not, the share in the handoff rose from 23% to 52%; counted by facts instead of excerpts, from 36% to 46%. At baseline, facts got through more often than the excerpts supporting them: the gist survived and the detail did not.
+So we made checking the live system its own step. In the final version, 14 of the 45 questions set off a check, mostly those about numbers or anything that changes. One check found that the field needed to join two tables didn't exist. Another found that a table the documentation relied on had stopped receiving data. In both cases the right answer was to say so.
 
-## Failure 2: more context is not more attention
+<p class="takeaway"><b>Takeaway</b> Give the agent a map of what it hasn't read, hide what doesn't work, and check anything that can change.</p>
 
-The internal knowledge was organised as a long reference document: a system overview, operating rules, metric definitions, a glossary. Evidence for a single question was often spread across several of those sections. Reading one plausible-looking section produced a convincing feeling of completion.
+## What got worse
 
-We did not test loading the whole document into a larger prompt, and the literature gives little reason to expect it to help: [Lost in the Middle](https://arxiv.org/abs/2307.03172) showed that accuracy falls when the relevant passage sits in the middle of a long input rather than at its start or end. Anthropic's guide to [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) makes the operational version of the point: context is a finite budget, and additional tokens dilute the high-signal evidence an agent actually needs.
+Following each fact step by step also stopped us from declaring victory early. The rate at which search returned the exact document we expected fell from 40% to 14%. The agent got better at using the reference document, while search in the other collections got worse. Little evidence from those collections ever reached the writer: about 6% at first and 10% at the end. We never fixed that.
 
-The fix was to give the agent a map of the document. Before concluding, it checked which sections it had not read, and followed each important term across sections rather than stopping at the first definition. Over the revisions that added these, expected facts fully found rose from 69% to 82%, including several that had consistently been missed in the glossary.
-
-## Failure 3: unavailable sources still cost you
-
-The agent could search several prepared document collections, but not every collection existed for every team. The system exposed the full menu regardless. The agent spent real turns calling sources that could not return anything, interpreting empty responses, and deciding whether an empty result meant *nothing found* or *try again differently*.
-
-In aggregate logs this looked like a search-quality problem. It was an interface problem. **A tool that cannot work should not be competing for the agent's attention.**
-
-We added an inventory of what was actually searchable for each team, computed before the agent started. Missing and empty sources disappeared from the menu. Attempts to search unavailable sources fell from 75 to 0 across the evaluation, and the one search call in seven (14%) that had been returning nothing fell to zero as well.
-
-## Failure 4: retrieved evidence can still be wrong
-
-A well-cited answer can be confidently out of date. Documents describe intended behaviour; live systems show current state. They are not interchangeable.
-
-So we made live verification an explicit stage rather than an emergent behaviour. In the final version, 14 of the 45 questions triggered checks against the live warehouse; live checks were reserved for time-sensitive and quantitative questions, so 14 is not a coverage rate. One check found that the field needed to join two tables did not exist. Another found that a table the documentation relied on had stopped receiving data, so it could not support a current number. In both cases the correct output was to state the gap plainly instead of constructing a confident answer over a broken assumption.
-
-## Measure the path, not only the answer
-
-A final-answer score is still necessary: it tells you whether the system helped, and not what to fix. So we followed each expected fact from the first search to the message the writer received.
-
-<div class="table-scroll">
-
-| Step | Question | What a miss usually means |
-|---|---|---|
-| Search | Did the agent open a source containing the expected fact? | The search missed the right source |
-| Read | Did it capture the fact from that source? | Overlooked, or misread |
-| Pass on | Did the complete evidence reach the answer writer? | The summary removed a detail that mattered |
-| Check live | Was a time-sensitive fact verified against the live system? | The answer may rest on stale documentation |
-| Answer (not scored here) | Did the final response include the required support? | Lost earlier, or dropped during writing |
-
-</div>
-
-The checkpoint view also stopped us from declaring victory early. The clearest regression: the rate at which indexed search returned the exact document the ground truth expected fell from 40% to 14% (the baseline figure comes from replaying the logged queries). The workflow got better at using evidence from the reference document while indexed search got worse at returning the specific documents the answers needed. Evidence from the indexed collections fared badly throughout: about 6% of it reached the handoff at baseline, and about 10% at the end. The headline figures cover the reference document only. That search regression was real, and it stayed unresolved.
-
-Every improvement needs a paired measure of what might degrade. A broader search finds more relevant material while returning the exact target less often. A structured message preserves excerpts while still omitting an unexplored source. One aggregate number hides both trades.
+So pair every improvement with a measure of what it might damage. A single overall number would have hidden this one.
 
 ## A checklist for agent builders
 
-1. **Track each fact from source to answer.** Record what the agent opened, what it extracted, what it passed on, what it cited, and what it verified. Without this you are debugging by intuition.
-2. **Structure the messages between agents.** Keep verbatim evidence, interpretation, source location, conditions, and open questions in separate fields. Prose merges them, and merged fields cannot be audited.
-3. **Treat context as a budget.** Load high-signal evidence when it is needed, keep pointers to the rest, and record explicitly what has not been checked.
-4. **Show the agent only tools that work.** Remove empty, unavailable, and unauthorised sources before the agent starts choosing.
-5. **Prefer the most direct source.** Documents are good for policy and orientation. Live systems are better for current fields, counts, and state.
-6. **Allow honest gaps.** *The sources disagree* and *these tables cannot be joined* are valid outputs. A system forced to always answer will eventually invent the bridge.
-7. **Track what got worse.** Keep wrong-answer rate, exact-match rate, empty searches, cost, and latency beside your coverage number, so one gain cannot fund a loss somewhere else without anyone seeing it.
+1. **Track each fact from source to answer.** Record what the agent opened, what it took from it, what it passed on and what it checked.
+2. **Structure the messages between agents.** Keep exact words, interpretation, source, conditions and open questions in separate fields.
+3. **Load what's needed now.** Keep pointers to the rest, and record what hasn't been read.
+4. **Show the agent only tools that work.**
+5. **Use the most direct source.** Documents are good for rules and background. Live systems are better for current fields and counts.
+6. **Allow honest gaps.** *The sources disagree* and *these tables can't be joined* are good answers. A system that must always answer will eventually invent one.
+7. **Track what got worse**, along with cost and speed.
 
 ## What this does not prove
 
-This was one internal system, evaluated on 45 questions drawn from five underlying tasks. Each version ran once per question; the repeated scoring passes re-judged the same outputs and say nothing about run-to-run variance, so by the standard of [the noise-floor post](/writing/your-eval-has-a-noise-floor/) these are single-run comparisons. The changes were cumulative and not ablated, so each before-and-after is baseline against final, not the effect of the fix described beside it. The handoff gains are large next to the run-to-run floor measured in that post, on a different benchmark; the reading gain is smaller and provisional. The ground truth was built by an LLM judge from human-written reference answers and checked by hand only in samples. We tracked latency only for the last two versions and cost not at all, though item 7 tells you to track both. The question mix, the available sources, and the workflow design all shaped these numbers, and I would not use them to predict what your pipeline will do.
+This was one internal system, tested on 45 questions drawn from five tasks. Each version ran once per question, so by the standard of [a later post in this series](/writing/your-eval-has-a-noise-floor/), these are single-run comparisons. The gain in passing evidence on is large next to the noise measured there, on a different benchmark. The gain in reading is smaller, and provisional.
 
-The conclusion I would defend is narrower and, I think, more useful: **an answer has an evidence supply chain, and a final-answer score cannot see it.** Better retrieval is worth having, but it cannot recover a fact that gets compressed away three steps later. If the path between source and answer is invisible, a team will keep repairing the first component it happens to be able to see, which is usually search, and often not the whole problem.
+The changes also piled up, and we didn't test them one at a time. So each before-and-after compares the first version with the last. It isn't the effect of the one fix described beside it. An AI judge built the list of expected evidence from answers written by people, and we checked only samples of it by hand. We didn't track cost, though item 7 tells you to.
 
-<div class="claim">The model does not need to remember everything. The system needs to preserve the right things.</div>
+What I'd defend is narrower: **a final-answer score can't see where the evidence got lost.** Better search can't bring back a fact that was cut three steps later. In the example I opened with, the retry rule had been found and read, and then left out of a one-line summary.
+
+<details class="more">
+<summary>Related work</summary>
+
+None of this is new in kind. Anthropic's account of its [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) routes subagent output to a filesystem to minimise a game of telephone between stages, and Cognition [argues](https://cognition.com/blog/dont-build-multi-agents) for sharing full agent traces rather than individual messages. [RAGAS](https://arxiv.org/abs/2309.15217) and [ARES](https://arxiv.org/abs/2311.09476) already score retrieval separately from generation. The [MAST failure taxonomy](https://arxiv.org/abs/2503.13657) groups multi-agent failures into system design issues, inter-agent misalignment and task verification, and argues that failure is *"not merely a function of challenges in the underlying model."* And Anthropic's [context-engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) recommends that sub-agents return *"a condensed, distilled summary"* of their work, which is the compression this post is about. What has been missing is a measurement of what that compression costs, and of what a structured record recovers.
+
+</details>

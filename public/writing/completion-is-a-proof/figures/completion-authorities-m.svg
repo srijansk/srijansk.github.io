@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 612" width="400" height="612" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Who can vouch for what</title><desc id="desc">The session runtime vouches that the process is dead and its output complete. The workspace service vouches that the files are saved. The close step reports success only once it holds both receipts.</desc>
+<rect width="400" height="612" fill="#FFFFFF"/>
+<rect x="16" y="14" width="368" height="148" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="42" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Session runtime</text>
+<text x="32" y="68" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >•  nothing it started is still running</text>
+<text x="32" y="90" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >•  the output ends at byte N</text>
+<rect x="28" y="120" width="344" height="30" rx="3" fill="#FDF0EA" stroke="none" stroke-width="1" />
+<text x="38" y="140" font-size="14.5" fill="#B93A0A" font-weight="400" text-anchor="start" >can’t see: whether the files were saved</text>
+<rect x="16" y="174" width="368" height="148" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="202" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Workspace service</text>
+<text x="32" y="228" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >•  which changes were saved</text>
+<text x="32" y="250" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >•  which snapshot holds them</text>
+<rect x="28" y="280" width="344" height="30" rx="3" fill="#FDF0EA" stroke="none" stroke-width="1" />
+<text x="38" y="300" font-size="14.5" fill="#B93A0A" font-weight="400" text-anchor="start" >can’t see: whether anything is still running</text>
+<line x1="200" y1="322" x2="200" y2="369" stroke="#2443D6" stroke-width="1.6" />
+<path d="M200 376 l-5 -9 h10 z" fill="#2443D6"/>
+<text x="212" y="354" font-size="15" fill="#2443D6" font-weight="600" text-anchor="start" >two receipts</text>
+<rect x="16" y="376" width="368" height="150" rx="4" fill="#F3F5FE" stroke="#2443D6" stroke-width="1.4" />
+<text x="32" y="404" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Close step</text>
+<text x="32" y="430" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >1.  let nothing new start</text>
+<text x="32" y="452" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >2.  finish or stop every session</text>
+<text x="32" y="474" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >3.  scan the files one last time</text>
+<text x="32" y="496" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >4.  save the snapshot, then read it back</text>
+<line x1="200" y1="526" x2="200" y2="553" stroke="#2443D6" stroke-width="1.6" />
+<path d="M200 560 l-5 -9 h10 z" fill="#2443D6"/>
+<rect x="76" y="560" width="248" height="38" rx="4" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="200" y="585" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle" >report success, release machine</text>
+</svg>

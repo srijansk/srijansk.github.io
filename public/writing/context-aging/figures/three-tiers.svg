@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590" role="img"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 28 724 532" width="1000" height="735" role="img"
      aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
   <title id="title">Three memory tiers and the four moves between the top two</title>
-  <desc id="desc">Three stacked bands. Working context at the top: what the model reasons over now, small, expensive, aging. Task memory in the middle: durable, structured, each row with provenance — the findings ledger, evidence records, workspace, already-read set. Long-term memory at the bottom: the reference document and its index, which outlive the task. Four moves between the top two tiers: note at observation with the value, review by reading back before drafting, draft from the tier, and a gate in code that checks noted entries against the text before a section closes. A right-hand column lists which published systems keep which tier.</desc>
+  <desc id="desc">Three stacked bands. Working context at the top: what the model reasons over now, small, expensive, aging. Task memory in the middle: durable, structured, each row with provenance — the findings ledger, evidence records, workspace, files already read. Long-term memory at the bottom: the reference document and its index, which outlive the task. Four moves between the top two tiers: note at observation with the value, review by reading back before drafting, draft from the list, and a gate in code that checks noted entries against the text before a section closes.</desc>
   <style>
     .kicker { font-size: 11.75px; fill: #62646C; letter-spacing: .11em; text-transform: uppercase; }
     .h { font-size: 15.25px; fill: #111113; font-weight: 600; }  .sub { font-size: 12.9px; fill: #62646C; }
@@ -13,7 +13,7 @@
   <g transform="translate(40,0)">
   <rect x="30" y="48" width="660" height="108" rx="3" fill="#F7F7F8" stroke="#DCDCE0" stroke-opacity="1"/>
   <text class="h" x="46" y="72">Working context</text>
-  <text class="sub" x="46" y="89">what the model reasons over now · small · expensive · aging</text>
+  <text class="sub" x="46" y="89">what the model is reading now: small, expensive, and it fades</text>
   <text class="rule" x="46" y="144">Rule: what this step needs to decide, plus the constraints that would make it wrong if forgotten.</text>
   <rect x="46" y="100" width="145" height="20" rx="10" fill="#FFFFFF" stroke="#DCDCE0"/>
   <text class="chip" x="118" y="114" text-anchor="middle">current section</text>
@@ -23,8 +23,8 @@
   <text class="chip" x="375" y="114" text-anchor="middle">constraints</text>
   <rect x="30" y="256" width="660" height="118" rx="3" fill="rgba(36,67,214,0.05)" stroke="#2443D6" stroke-opacity="0.5"/>
   <text class="h" x="46" y="280">Task memory</text>
-  <text class="sub" x="46" y="297">durable · structured · every row carries where it came from</text>
-  <text class="rule" x="46" y="362">Rule: everything else, with provenance — so it can come back as a citation, not a memory.</text>
+  <text class="sub" x="46" y="297">a list of facts, each with where it came from</text>
+  <text class="rule" x="46" y="362">Rule: everything else, with its source, so it can be looked up again.</text>
   <rect x="46" y="308" width="145" height="20" rx="10" fill="#FFFFFF" stroke="#DCDCE0"/>
   <text class="chip" x="118" y="322" text-anchor="middle">findings ledger</text>
   <rect x="199.0" y="308" width="153" height="20" rx="10" fill="#FFFFFF" stroke="#DCDCE0"/>
@@ -32,7 +32,7 @@
   <rect x="360.2" y="308" width="96" height="20" rx="10" fill="#FFFFFF" stroke="#DCDCE0"/>
   <text class="chip" x="408" y="322" text-anchor="middle">workspace</text>
   <rect x="464.0" y="308" width="153" height="20" rx="10" fill="#FFFFFF" stroke="#DCDCE0"/>
-  <text class="chip" x="541" y="322" text-anchor="middle">already-read set</text>
+  <text class="chip" x="541" y="322" text-anchor="middle">files already read</text>
   <rect x="30" y="440" width="660" height="100" rx="3" fill="#F7F7F8" stroke="#DCDCE0" stroke-opacity="1"/>
   <text class="h" x="46" y="464">Long-term memory</text>
   <text class="sub" x="46" y="481">outlives the task</text>
@@ -44,7 +44,7 @@
   <line x1="95" y1="156" x2="95" y2="248" stroke="#2443D6" stroke-width="1.25"/>
   <path d="M95 256 l -5 -8 l 10 0 z" fill="#2443D6"/>
   <text class="arrow" x="105" y="204.0" style="fill:#2443D6">note</text>
-  <text class="arrowsub" x="105" y="220.0">at observation, with the value</text>
+  <text class="arrowsub" x="105" y="220.0">when seen, with its value</text>
   <line x1="285" y1="256" x2="285" y2="164" stroke="#2443D6" stroke-width="1.25"/>
   <path d="M285 156 l -5 8 l 10 0 z" fill="#2443D6"/>
   <text class="arrow" x="295" y="204.0" style="fill:#2443D6">review</text>
@@ -52,38 +52,18 @@
   <line x1="445" y1="256" x2="445" y2="164" stroke="#2443D6" stroke-width="1.25"/>
   <path d="M445 156 l -5 8 l 10 0 z" fill="#2443D6"/>
   <text class="arrow" x="455" y="204.0" style="fill:#2443D6">draft</text>
-  <text class="arrowsub" x="455" y="220.0">from the tier</text>
+  <text class="arrowsub" x="455" y="220.0">from the list</text>
   <rect x="547" y="186" width="156" height="28" rx="3" fill="#FFFFFF" stroke="#2443D6" stroke-width="1.25"/>
-  <text class="arrow" x="625" y="204" text-anchor="middle" style="fill:#2443D6">gate · code, not model</text>
-  <text class="arrowsub" x="625" y="232" text-anchor="middle">noted entries in the text</text>
-  <text class="arrowsub" x="625" y="246" text-anchor="middle">before a section closes?</text>
+  <text class="arrow" x="625" y="204" text-anchor="middle" style="fill:#2443D6">check, in code</text>
+  <text class="arrowsub" x="625" y="232" text-anchor="middle">did every noted fact</text>
+  <text class="arrowsub" x="625" y="246" text-anchor="middle">reach the text?</text>
   <line x1="300" y1="374" x2="300" y2="432" stroke="#62646C" stroke-width="1.25"/>
   <path d="M300 440 l -5 -8 l 10 0 z" fill="#62646C"/>
-  <text class="arrow" x="310" y="405.0" style="fill:#62646C">commit</text>
-  <text class="arrowsub" x="310" y="421.0">small, replay-safe</text>
+  <text class="arrow" x="310" y="405.0" style="fill:#62646C">finish</text>
+  <text class="arrowsub" x="310" y="421.0">the section is done</text>
   <line x1="540" y1="440" x2="540" y2="382" stroke="#62646C" stroke-width="1.25" stroke-dasharray="5 4"/>
   <path d="M540 374 l -5 8 l 10 0 z" fill="#62646C"/>
   <text class="arrow" x="550" y="405.0" style="fill:#62646C">retrieve</text>
-  <text class="arrowsub" x="550" y="421.0">ranked; recency is one feature</text>
-  <text class="kicker" x="745" y="62">Who keeps which tier</text>
-  <text class="fname" x="745" y="88">MemGPT</text>
-  <text class="fwhat" x="745" y="103">paging between a small main</text>
-  <text class="fwhat" x="745" y="117">context and an external store</text>
-  <text class="fname" x="745" y="150">Manus</text>
-  <text class="fwhat" x="745" y="165">the file system as the store;</text>
-  <text class="fwhat" x="745" y="179">drop the page, keep the URL</text>
-  <text class="fname" x="745" y="212">Anthropic</text>
-  <text class="fwhat" x="745" y="227">notes outside the window; the</text>
-  <text class="fwhat" x="745" y="241">plan saved before it is needed</text>
-  <text class="fname" x="745" y="274">Zep / Graphiti</text>
-  <text class="fwhat" x="745" y="289">two clocks per fact — recorded</text>
-  <text class="fwhat" x="745" y="303">vs true; supersede, don’t</text>
-  <text class="fwhat" x="745" y="317">delete</text>
-  <text class="fname" x="745" y="350">RaMem</text>
-  <text class="fwhat" x="745" y="365">a tier without provenance</text>
-  <text class="fwhat" x="745" y="379">collapses into ambiguity</text>
-  <text class="fname" x="745" y="412">Generative Agents</text>
-  <text class="fwhat" x="745" y="427">recency + importance +</text>
-  <text class="fwhat" x="745" y="441">relevance to bring facts back</text>
+  <text class="arrowsub" x="550" y="421.0">whatever fits the next task</text>
   </g>
 </svg>

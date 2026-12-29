@@ -74,7 +74,7 @@
   </g>
 
   <rect x="496" y="434" width="378" height="34" rx="2" fill="rgba(36,67,214,0.07)" stroke="rgba(36,67,214,0.28)"/>
-  <text class="note" x="508" y="455" fill="#2443D6">Interpretation is separable from what the source actually said.</text>
+  <text class="note" x="508" y="455" fill="#2443D6">What the source said is kept apart from the reading of it.</text>
 
   <!-- ── footer ───────────────────────────────────────────────── -->
   <line x1="30" y1="500" x2="890" y2="500" stroke="#EBEBEE"/>

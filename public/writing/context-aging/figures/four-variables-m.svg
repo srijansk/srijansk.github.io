@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Four ways a context fails</title><desc id="desc">Four rows of cells. How much: every cell is used less reliably as the window fills. Where: cells are strong at both ends and faint in the middle. What: one cell is wrong. When: an early cell is bright, but its influence fades before the present.</desc>
+<rect width="400" height="520" fill="#FFFFFF"/>
+<text x="16" y="26" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >How much</text>
+<text x="16" y="47" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Everything is used less well as it fills up</text>
+<rect x="16" y="58" width="368" height="44" rx="4" fill="none" stroke="#9A9BA1" stroke-width="1.4" />
+<rect x="23.0" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="52.8" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="82.6" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="112.4" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="142.2" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="172.0" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="201.8" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="231.6" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="261.4" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="291.2" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="321.0" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<rect x="350.8" y="67" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".28"/>
+<text x="16" y="150" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Where</text>
+<text x="16" y="171" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >The middle gets overlooked</text>
+<rect x="16" y="182" width="368" height="44" rx="4" fill="none" stroke="#9A9BA1" stroke-width="1.4" />
+<rect x="23.0" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.62"/>
+<rect x="52.8" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.53"/>
+<rect x="82.6" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.44"/>
+<rect x="112.4" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.35"/>
+<rect x="142.2" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="172.0" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.17"/>
+<rect x="201.8" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.17"/>
+<rect x="231.6" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="261.4" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.35"/>
+<rect x="291.2" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.44"/>
+<rect x="321.0" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.53"/>
+<rect x="350.8" y="191" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity="0.62"/>
+<text x="16" y="274" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >What</text>
+<text x="16" y="295" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >One wrong item gets reused</text>
+<rect x="16" y="306" width="368" height="44" rx="4" fill="none" stroke="#9A9BA1" stroke-width="1.4" />
+<rect x="23.0" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="52.8" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="82.6" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="112.4" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="142.2" y="315" width="26" height="26" rx="2" fill="#B93A0A" stroke="none" stroke-width="1" />
+<path d="M150.2 323 l10 10 m0 -10 l-10 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="172.0" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="201.8" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="231.6" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="261.4" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="291.2" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="321.0" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<rect x="350.8" y="315" width="26" height="26" rx="2" fill="#111113" stroke="none" stroke-width="1" opacity=".5"/>
+<text x="16" y="398" font-size="17" fill="#2443D6" font-weight="650" text-anchor="start" >When</text>
+<text x="16" y="419" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >An early fact, still there, stops counting</text>
+<rect x="16" y="430" width="368" height="44" rx="4" fill="none" stroke="#2443D6" stroke-width="1.4" />
+<rect x="23.0" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<rect x="52.8" y="439" width="26" height="26" rx="2" fill="#2443D6" stroke="none" stroke-width="1" />
+<rect x="82.6" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="85.6" y1="452" x2="105.6" y2="452" stroke="#2443D6" stroke-width="5.0" stroke-linecap="round" opacity="1.00"/>
+<rect x="112.4" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="115.4" y1="452" x2="135.4" y2="452" stroke="#2443D6" stroke-width="4.5" stroke-linecap="round" opacity="0.83"/>
+<rect x="142.2" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="145.2" y1="452" x2="165.2" y2="452" stroke="#2443D6" stroke-width="4.0" stroke-linecap="round" opacity="0.66"/>
+<rect x="172.0" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="175.0" y1="452" x2="195.0" y2="452" stroke="#2443D6" stroke-width="3.5" stroke-linecap="round" opacity="0.49"/>
+<rect x="201.8" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="204.8" y1="452" x2="224.8" y2="452" stroke="#2443D6" stroke-width="3.0" stroke-linecap="round" opacity="0.32"/>
+<rect x="231.6" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<line x1="234.6" y1="452" x2="254.6" y2="452" stroke="#2443D6" stroke-width="2.5" stroke-linecap="round" opacity="0.15"/>
+<rect x="261.4" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<rect x="291.2" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<rect x="321.0" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<rect x="350.8" y="439" width="26" height="26" rx="2" fill="none" stroke="#B9BBC3" stroke-width="1.2" />
+<text x="384" y="492" font-size="14" fill="#62646C" font-weight="400" text-anchor="end" >now</text>
+</svg>

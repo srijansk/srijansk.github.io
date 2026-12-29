@@ -3,8 +3,8 @@ title: "Context Aging: What an Agent Forgets While It Is Still Running"
 publication: "Srijan Saket"
 date: 2026-09-14
 teaser: "An agent can lose a fact it is still holding: read in its first minute, never truncated, missing from what it writes twenty minutes later. A working name for that, what we built against it, and a null result."
-dek: "An agent can lose a fact it is still holding: read in its first minute, never truncated, missing from the section it drafts twenty minutes later. What we saw from both ends of one system, what we built against it, and why the first end-to-end result was a null."
-excerpt: "An agent read a two-step rule in its first minute and drafted it, more than twenty minutes later, as one step. Nothing had been truncated. I call the turn-indexed form of that loss context aging: a working lens rather than a new variable, because neither the published measurements nor ours can yet separate it from length. Susnato Dhar and I built a ledger the agent writes at the moment of observation, reads back before drafting, and is checked against in code before it may close a section. The check fired. The score did not move. This post covers why, and the experiment that would settle the rest."
+dek: "An agent can lose a fact it is still holding: read in its first minute, never truncated, missing from the section it drafts twenty minutes later. What we saw, what we built against it, and why the score still did not move."
+excerpt: "An agent read a two-step rule in its first minute and drafted it, more than twenty minutes later, as one step. Nothing had been truncated. Susnato Dhar and I built a list the agent writes as it finds things, reads back before drafting, and is checked against in code before it may close a section. The check fired. The score did not move. This post covers what we built, what happened, and the experiment that would settle the rest."
 tags: [agents, context-engineering, memory]
 coauthors: ["Susnato Dhar"]
 series: "Context as a ranking problem"
@@ -16,68 +16,56 @@ featured: true
 draft: false
 ---
 
-The agent opened the file in its first minute. The rule it needed had two steps: drop every candidate scoring below a cutoff, then keep the top five. More than twenty minutes and nearly four hundred tool calls later it drafted the section that described that rule, and the rule had become "keep the top five." Later in the run it rewrote the same section, and still did not open the file again. A second rule in the same run lost one of its two branches the same way.
+The agent opened the file in its first minute. The rule it needed had two steps: drop every candidate scoring below a cutoff, then keep the top five. More than twenty minutes and nearly four hundred tool calls later, it drafted the section that described that rule. The rule had become "keep the top five." Later in the run it rewrote the same section, and still did not open the file again.
 
-The details are changed here; the sequence is what the trace showed. Nothing had been truncated. Every read in that run had finished by about the five-minute mark, and the file was still in the history the model was reading from, verbatim. It had stopped shaping what the agent wrote.
+The details are changed here, but the sequence is what the trace showed. Nothing had been cut. The file was still in the history the model was reading from, word for word. It had stopped shaping what the agent wrote.
 
-<div class="claim">An observation can still be in an agent's context and no longer change what the agent writes. That gap is the failure this post is about.</div>
+<div class="claim">An agent can still be holding a fact that no longer changes what it writes. That gap is the failure this post is about.</div>
 
-Susnato Dhar and I have seen information lost after it was found at both ends of one system, the agent that reads a reference document and the agent that writes it. On the reading side, an agent consumes a long reference document to answer questions, and the loss we measured was at a handoff between two agents. On the writing side, an agent produces that document over runs of hundreds of turns in a single continuous conversation, and the loss is inside that one conversation. That second loss is this post's subject: what we instrumented, what we built, what the first end-to-end tests showed, and what nobody, including us, has yet separated.
+Susnato Dhar and I ran into this with an agent that writes long reference documents, in single conversations that run for hundreds of turns. We built something to stop it. The agent used it, our check caught missing facts, and the score didn't move. I think that result is as useful as the fix, so both are here.
 
-## Three fixes that don't fix it
+## Why the obvious fixes don't fix it
 
-The instinct on seeing that section is one of three.
+**A bigger window.** The rule was already in the window. More room keeps more material in, and the research below suggests that more material makes early facts weaker.
 
-**A bigger window.** The rule was already in the window; nothing had been cut. A bigger window keeps more material in, and the measurements below suggest that more material makes early facts weaker, not stronger.
+**A better model.** I haven't replayed these runs on a stronger model, so I can't rule it out. But [Laban and colleagues](https://arxiv.org/abs/2505.06120) saw facts from the middle turns of a conversation get lost in all fifteen models they tested. It was more muted in the stronger ones.
 
-**A better model.** I have not replayed these runs on a stronger model, so I cannot rule this out. [Laban and colleagues](https://arxiv.org/abs/2505.06120) saw the loss in middle turns described below in all fifteen models they tested, more muted in the stronger ones, though they give no per-model numbers and report multi-turn unreliability as very high regardless of capability. A better model may shrink this; I would not bet on it removing it.
+**Better search.** Search had found the file. The loss came afterwards.
 
-**Better retrieval.** Search found the file. The loss came after it, and on the reading side we [measured the same shape](/writing/retrieval-is-not-delivery/): most of the loss came after the evidence had been found.
+## Three known failures, and a fourth way to look
 
-## Rot, position, poison, and age
+There are good names for three ways a context goes wrong. **How much:** models get [less reliable](https://www.trychroma.com/research/context-rot) as the window fills. **Where:** facts in the [middle](https://arxiv.org/abs/2307.03172) of a long input get used less. **What:** a [wrong or conflicting](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) item gets picked up and repeated.
 
-The literature has good names for three ways a context fails.
-
-**How much.** Chroma's [Context Rot](https://www.trychroma.com/research/context-rot) study ran 18 models and found that *"models do not use their context uniformly; instead, their performance grows increasingly unreliable as input length grows."* [NoLiMa](https://arxiv.org/abs/2502.05167) sharpened it: once the needle has to be inferred rather than matched, 11 of 13 models fall below half their short-context score by 32K tokens. The variable is length.
-
-**Where.** [Lost in the Middle](https://arxiv.org/abs/2307.03172): performance is often highest when the relevant information sits at the beginning or end of the input and *"significantly degrades when models must access relevant information in the middle."* The variable is position.
-
-**What.** Drew Breunig's [taxonomy](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) of poisoning, distraction, confusion and clash is mostly about content: a hallucination that gets referenced, superfluous material that shapes the answer, new information that conflicts with other information in the context. The variable is contamination.
-
-The rule in the opening was correct, and nothing had been cut. The context was long, which matters. What the three names do not foreground is time: the number of turns between seeing a fact and needing it. Agent loops count in turns, so I call the turn-indexed form of these effects **context aging**.
-
-It is a lens, not a fourth variable I can isolate. The closest published measurements all find that an early fact can lose its effect while it is still inside the window, and none of them separates age from length. Laban and colleagues measured [the conversational version](https://arxiv.org/abs/2505.06120): when a task arrives in pieces over several turns, models *"make assumptions in early turns and prematurely attempt to generate final solutions, on which they overly rely,"* with an average drop of 39% against the same task given at once. In their summarisation task, eighth-turn summaries drew 20% of their citations from documents introduced in turn eight and 8% each from documents introduced in turns two and three, and they name the effect *loss-in-middle-turns*. Our rule was read early but not first, which is where their models looked least.
-
-The closest study to the opening is a [2026 paper](https://arxiv.org/abs/2604.20911) of 4,416 trials across 12 models. On its headline model, compliance with an early formatting prohibition fell from 73% at turn 5 to 33% at turn 16 while the instruction was still in the window. Its author attributes the decay to accumulated tokens diluting attention: token volume, not turn depth, was the significant predictor, and the paper presents itself as extending lost-in-the-middle to the retention of behavioural constraints. So it shows early material losing force without being cut, not age acting apart from length.
+None of these quite describes our rule. It was correct, and it was there. What stood out was time: how many turns passed between seeing the fact and needing it. I call that **context aging**.
 
 <figure class="wide">
-  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/context-aging/figures/four-variables.svg"><img src="/writing/context-aging/figures/four-variables.svg" alt="Four rows, each a strip of context cells inside the same frame. How much: every cell is used less reliably as the window fills. Where: cells are strong at both ends and faint in the middle. What: one cell is marked wrong. When: an early cell is bright, but the line of its influence fades before the strip reaches the present." width="1000" height="490" loading="lazy" decoding="async" /></a>
-  <figcaption><b>Figure 1</b> — Four lenses on one window. Rot is how much, lost-in-the-middle is where, poisoning is what. Aging is when: the turns between seeing a fact and needing it. In every measurement I know of, aging grows together with length, so treat it as the lens an agent loop can act on rather than as a separate cause.</figcaption>
+  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/context-aging/figures/four-variables.svg"><picture><source media="(max-width: 700px)" srcset="/writing/context-aging/figures/four-variables-m.svg" width="400" height="520" /><img src="/writing/context-aging/figures/four-variables.svg" alt="Four rows, each a strip of context cells. How much: every cell is used less reliably as the window fills. Where: cells are strong at both ends and faint in the middle. What: one cell is marked wrong. When: an early cell is bright, but its influence fades before the strip reaches the present." width="1000" height="490" loading="lazy" decoding="async" /></picture></a>
+  <figcaption><b>Figure 1</b> — Each strip is the same context window, and darker means better used. The bottom row is this post’s subject: an early fact that is correct and still there, and fades anyway.</figcaption>
 </figure>
 
-Why use the name at all, then? Because it points at something a loop can act on. You cannot make a long run short without losing the work it did, but you can control when a fact comes back. Manus rewrites a to-do file so that the agent is [*"reciting its objectives into the end of the context"*](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), explicitly to avoid lost-in-the-middle. What follows is that move made systematic for evidence: write the value down when it is seen, bring it back right before it is used, and check in code that it arrived. It does not depend on which mechanism is right: if the cause is length, the value returns at the end of the window; if it is turns, it returns fresh.
+It's a way of looking, and I can't show that it's a separate cause. Conversations get longer as they get older, and no published measurement I know of pulls the two apart. In the [closest one](https://arxiv.org/abs/2604.20911), models followed an early formatting rule 73% of the time at turn 5 and 33% at turn 16. The author puts that down to the number of tokens, not the number of turns.
 
-Two mechanisms are on offer, both inside the window: dilution, where every later token takes a share of what Anthropic's [context-engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) calls a finite "attention budget", which is a story about length; and anchoring, Laban's early assumptions that later turns fail to revise, which would explain drafting from an early gist of a rule rather than from the rule. The experiment that would separate them holds token count and position fixed and varies only the turns since an observation; a second version holds turns fixed and varies how similar the intervening material is. I have not run either.
+I still find the name useful, because it points at something you can do. You can't make a long run short without losing the work. You can choose when a fact comes back.
 
-## What we instrumented
+<p class="takeaway"><b>Takeaway</b> Ask when the agent last saw a fact, as well as whether it has seen it.</p>
 
-On the writing side, the traces said three things. First, the writer works in two phases. A trace audit of five runs found no reads at all after the first draft: the writer explores, then drafts from what it has. Our harness forces a first draft when a run has spent too much of its budget without one, and withholds the exploration tools until that draft lands; in the run from the opening it had to. Once the first section was drafted the tools came back, and the writer never read again. The section from the opening was rewritten more than half an hour after that file was last read.
+## What the traces showed
 
-Second, timing decides whether a prompt is obeyed. A draft-time nudge to open the files imported by the ones a draft cites fired ten times in one run and was followed zero times, because every draft came after the last read. In another run, a gate that forced reads before the first draft was obeyed: it named four files, and the agent read all four.
+**The agent read first and wrote later.** In five runs we audited, it never read a file again after its first draft. In the run from the opening, it rewrote the section more than half an hour after it had last read that file.
 
-Third, the agent will go back when it has room. In a focused replay with an ample budget, it re-read its cited source before fixing a section three times out of three, whether or not it was told to. In full runs, budget pressure is part of why it does not.
+**Reminders came too late.** A prompt to go back and open the relevant files fired ten times in one run, while the agent was drafting, and was followed zero times. In another run, we made it read before the first draft. It was told to read four files, and it read all four.
 
-Under all three sat a structural fact. The writer had nowhere to put an observation except the conversation: no notes, no saved results, no findings list between exploring and writing. Whatever it saw either became a sentence at once or stayed in the history and aged. In one diagnosed run, several of the claims it got wrong were facts it had read and then drafted without their specifics; about as many were never retrieved at all.
+**It had nowhere to put a fact.** There were no notes and no saved findings. Whatever the agent saw either became a sentence at once or stayed in the conversation and aged.
 
-Not everything that looks like forgetting is. One early pipeline repeated the same query 247 times in a row after the harness resumed it past its own final answer, and the run from the opening spent the quarter of an hour before its first draft making 326 citation calls for values it already had. Both are a loop with nothing to tell it that it has stopped learning anything (in the second, the harness's cap on requests before a first draft is what ended it), so check the harness before blaming memory.
+Not everything that looks like forgetting is, though. One early pipeline repeated the same query 247 times in a row, because our own code kept resuming it after it had finished. Check the code around the model before you blame its memory.
 
-## The handoff to your own past
+<p class="takeaway"><b>Takeaway</b> A reminder during drafting was ignored. A requirement before drafting was obeyed.</p>
 
-[The earlier post](/writing/retrieval-is-not-delivery/) was about the boundary between two agents: a fluent summary kept the gist and dropped the conditions, and a structured evidence record, with the changes around it, took the share of read excerpts that reached the writer from 22% to 60%. This section is about the boundary between an agent and its own past, and it behaves the same way. A summary is a lossy codec. So is a long conversation.
+## What we built: a list of facts
 
-The writer had two ways to hold an observation: draft a sentence from it immediately, or leave it in the conversation. Anything in the second category aged. The fix has three parts.
+We gave the agent a ledger, which is just a list of facts it writes down as it finds them. It has three parts.
 
-**A note, at observation time, with the value.** A tool appends one row to a findings ledger the moment a document-worthy fact is seen: the finding, its source, and the value that matters, whether a constant, a date or a threshold. For the rule from the opening, the row is roughly this:
+**Write it down when you see it, with the value.** Each row holds the finding, where it came from, and the number, date or threshold that matters. For the rule in the opening, it would look roughly like this:
 
 ```text
 finding    candidate selection has two steps, not one
@@ -87,72 +75,76 @@ noted_at   minute 1
 status     not yet drafted
 ```
 
-**A read-back before drafting.** The prompt tells the writer to page through the ledger before it drafts each section, so a section is written against everything learned rather than against whatever is still vivid. This is Manus's recitation move, applied to evidence instead of goals.
+**Read it back before you write.** The agent goes through the ledger before drafting each section. Manus does something similar when its agent keeps rewriting a to-do file, to [recite its goals](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) back into the end of the context.
 
-**A gate, in code, between collected and done.** When the writer closes a section, the harness checks the ledger against the whole drafted text. A fresh note gets one section's grace, since it may belong to the next section; at the final close, everything outstanding counts. If an entry is missing, the close is refused once, with the list, and a second attempt passes, so the gate cannot trap the writer in a loop. At final verification, a deterministic pass compares the numbers in the ledger with the document and returns any still missing as a revision directive. The check is coarse, and I should say how coarse: an entry counts as encoded if any one of its distinctive tokens, a long number or an identifier, appears anywhere in the text, and an entry with neither, like the example row above, is not checked at all. A stricter mode that requires the noted value itself exists and is off by default.
+**Check it in code.** When the agent tries to close a section, our code compares the ledger with the text. If a noted fact is missing, it refuses once and lists what's missing. The second attempt passes, so the agent can't get stuck.
 
-The ledger lives on the harness side, on the run's state, not in the conversation. It survives compaction, it [survives a crash](/writing/completion-is-a-proof/), and it is written out with the run. That placement is the point of the design: it turns *collected but never encoded* into something code refuses at the moment, rather than something an evaluation finds two weeks later.
-
-<figure class="wide">
-  <iframe src="/writing/context-aging/figures/run-replay.html" title="Interactive: scrub through a 40-turn schematic run and watch observations age; toggle the ledger to see them reinstated before drafting" loading="lazy" class="fig-run-replay"></iframe>
-  <figcaption><b>Figure 2</b> — Scrub the run. Without a ledger, each observation's effect fades with the turns since it was made, and later sections are drafted from whatever is still vivid. With one, noted values are read back before drafting and checked before a section closes. The decay curve is a schematic, and the ledger arm is perfect by construction; the measured result is in the next section.</figcaption>
-</figure>
-
-## What the first measurements showed
-
-The ledger and its read-back are Susnato's first implementation; my part was the validation and the changes after it, among them paging the ledger back before each section, batching notes and the stricter value check. The first two end-to-end runs used a different benchmark from the reading side, a 60-claim rubric over long-form documents, and bundled the ledger with other changes.
-
-The binding worked, by its own measure. Both runs used the ledger heavily, the gate refused to close sections dozens of times, and noted entries passed its token check. Recall did not rise. What got noted followed the emphasis of the rest of the bundle and crowded out breadth: the runs leaned on one kind of source, cited far fewer of the others, and left two kinds uncited altogether. The two runs were also one claim apart, at the time the tightest pair on that benchmark. Pairing the ledger with an explicit floor for each kind of source removed the displacement in the next pair of runs, and the score still did not move beyond the noise. A later configuration that added two more required checks and a larger citation budget was followed almost to the letter, 11 of 12 compliance checks across three runs, and the mean stayed inside the noise.
-
-So the ledger is measured to bind, and not yet measured to help. My working reading is that noting competes with exploring for attention, not just for calls: batching several notes into one call removed most of their cost and did not help. A writer told to write things down writes down what it is pointed at, and looks at less of everything else. A gate can tell you that a value's name or number reached the text. It cannot tell you that the condition around it survived, or that it was the right value to be looking for. The controlled comparison, the ledger alone against the same configuration without it at three or more repeats, is still owed, and after [measuring the noise floor](/writing/your-eval-has-a-noise-floor/) I will not quote a delta before it exists.
-
-## Compaction without a destination
-
-Long runs approach provider limits, and the naive response, summarising the transcript, is the lossy handoff applied to the agent's own memory. The people who have shipped this say so. Anthropic: [*"the art of compaction lies in the selection of what to keep versus what to discard."*](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) [ACE](https://arxiv.org/abs/2510.04618) names two ways context adaptation fails: *brevity bias*, which drops domain insight for concise summaries, and *context collapse*, where *"iterative rewriting erodes details over time"*; its remedy is structured, incremental updates instead of rewrites. A [2026 paper](https://arxiv.org/abs/2606.11213) replaces summary-based compaction with a deterministic, LLM-free policy that sheds, first, *"action episodes whose effects are already persisted,"* and one of its sessions ran 89 sequential tasks across 80 million tokens with no measurable loss against isolated runs.
-
-Shed only what is already persisted: that is the rule. Our compaction instructions name where a fact must already live before it can go: keep the run's progress and its open threads, keep anything not yet written to the ledger or a draft, and drop raw material that already is. Manus states the same rule for web pages: [*"the content of a web page can be dropped from the context as long as the URL is preserved."*](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
-
-Compaction is only safe if there is somewhere for facts to go other than the summary. Design the durable tier first; then *drop the file contents* becomes a safe instruction by construction, for everything the tier holds.
-
-After compaction wipes the history, the agent cannot know it has read a file before. The cheapest primitive we built is an already-read cache: a second read of the same file returns a pointer instead of the bytes. It has a cost I should own. A pointer that says *you have read this* assumes the reading is still effective, which is exactly the assumption aging breaks; in the opening, re-opening the file is the fix the trace points to. The version I would build now returns a pointer only for what the tier already holds, with that source's ledger rows attached, and lets the agent re-read a cited span whenever it is about to draft from it.
-
-## Three tiers, and the rule between them
-
-What these failures share is a confusion about which tier a fact lives in.
+The check is coarse. It looks for a distinctive number or name from each row, and a row with neither, like the one above, isn't checked at all. A stricter mode checks the value itself, and it's off by default.
 
 <figure class="wide">
-  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/context-aging/figures/three-tiers.svg"><img src="/writing/context-aging/figures/three-tiers.svg" alt="Three stacked tiers. Working context: small, expensive, aging, what the current step needs. Task memory: durable, structured, with provenance: the ledger, evidence records, the workspace, the already-read set. Long-term memory: the reference document and its index, which outlive the task. Arrows between the top two tiers: note at observation, review before drafting, draft from the tier, and a gate in code before a section closes." width="1000" height="590" loading="lazy" decoding="async" /></a>
-  <figcaption><b>Figure 3</b> — Working context is what the model reasons over now: small, expensive, and aging. Task memory is durable and structured, and every row carries where it came from. Long-term memory outlives the task. The four moves between the top two tiers are the design: note, review, draft, gate.</figcaption>
+  <iframe src="/writing/context-aging/figures/run-replay.html" title="Interactive: a 40-turn run in which four facts fade. Switch the ledger on to see them read back before each section is written" loading="lazy" class="fig-run-replay"></iframe>
+  <figcaption><b>Figure 2</b> — The three sections need 10 facts between them. Without the ledger, only 2 get into the draft. With it, all 10 do. This shows the idea and assumes the ledger works perfectly. The real result is next.</figcaption>
 </figure>
 
-The rule for what stays in working context: what the current step needs to decide, plus the constraints that would make the step wrong if forgotten. Everything else goes to the durable tier with provenance attached, so that it can come back as a citation rather than as a memory.
+The ledger lives in our code, outside the conversation. So it survives when the conversation is shortened, and it [survives a crash](/writing/completion-is-a-proof/).
 
-The field converged on the tiers before it converged on the rule; the right-hand column of Figure 3 lists who keeps which: [MemGPT](https://arxiv.org/abs/2310.08560) pages between a small main context and an external store, Manus makes the file system the store, and Anthropic's research agent [saves its plan to memory before it starts](https://www.anthropic.com/engineering/multi-agent-research-system). [Zep](https://arxiv.org/abs/2501.13956) gives the store two clocks, when a fact was recorded and when it was true, which is what lets a tier answer *what was the rule in March* without lying. And [RaMem](https://arxiv.org/abs/2606.22844) names what happens to a tier without provenance: *context collapse* (ACE's term for a related erosion), memories that have lost the conditions needed to judge whether they are evidence for this query at all. A durable tier does not fade the way a conversation does. It ages into ambiguity instead.
+## The check fired and the score didn't move
 
-Which brings this post back to the series it belongs to. Once the facts are in a tier, deciding what to bring back into working context is a ranking problem. The [Generative Agents](https://arxiv.org/abs/2304.03442) work scored every memory by recency, importance and relevance and summed them. Recency is one feature of three, not the score. A durable tier without a ranker is just a bigger haystack; [the previous post](/writing/agent-context-is-a-recommendation-problem/) is about what the ranker should look like.
+The ledger was Susnato's first implementation. My part was testing it and the changes that followed. We scored the documents on 60 claims they should contain.
+
+The agent used the ledger heavily, and the check refused to close sections dozens of times. Yet the first two runs found no more of the 60 claims than before. The agent noted what our instructions emphasised and looked at less of everything else. It leaned on one kind of source, and left two kinds uncited altogether.
+
+We then set a minimum for each kind of source. That fixed the lopsided reading, and the score still didn't move beyond the noise. A later version, with more checks and a bigger budget, passed 11 of 12 compliance checks across three runs. The average stayed inside the noise too.
+
+My working explanation is that noting competes with exploring for attention. An agent told to write things down writes down what it's pointed at. The check can tell you a number reached the text. It can't tell you that the condition around it survived, or that it was the right number to look for.
+
+We still owe the clean comparison: the ledger alone, against the same set-up without it, at least three times each. After [measuring how much our scores move by chance](/writing/your-eval-has-a-noise-floor/), I won't quote a gain before that exists.
+
+<p class="takeaway"><b>Takeaway</b> The ledger changed what the agent did. We haven't shown that it made the document better.</p>
+
+## Give facts somewhere to live
+
+A long run eventually has to shorten its own history, and a summary loses detail in the same way. One rule makes this safe: drop only what is already saved somewhere else. That means deciding where facts live before you need the space.
+
+<figure class="wide">
+  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/context-aging/figures/three-tiers.svg"><picture><source media="(max-width: 700px)" srcset="/writing/context-aging/figures/three-tiers-m.svg" width="400" height="626" /><img src="/writing/context-aging/figures/three-tiers.svg" alt="Three stacked boxes. Working context: what the model is reading now. Task memory: a durable list of facts with their sources. Long-term memory: the reference document and its index. Arrows between the top two: note a fact when it is seen, read it back before drafting, draft from it, and a check in code before a section closes." width="1000" height="735" loading="lazy" decoding="async" /></picture></a>
+  <figcaption><b>Figure 3</b> — Follow the blue arrows. A fact goes down into the list when it’s seen, and comes back up just before it’s needed. The code checks that it arrived.</figcaption>
+</figure>
+
+Keep in the conversation only what the current step needs, plus anything that would make the step wrong if forgotten. Put everything else in the list, with its source.
+
+One mistake we made is worth avoiding. To save tokens, a second read of the same file returned a note saying "you have read this". That assumes the first reading still counts, which is exactly what aging breaks. I'd now return the saved facts from that file with the note, and always let the agent open it again.
+
+Once facts live in a list, something has to choose which ones to bring back. That's a ranking problem, and [the previous post](/writing/agent-context-is-a-recommendation-problem/) is about it.
 
 ## A checklist
 
-What we would build again, with the caveat that none of it has yet moved a score.
+We'd build this again, with the caveat that none of it has yet moved a score.
 
-1. **Externalise at observation time, with the value.** The number, the date, the threshold and the source, in a row, the moment it is seen.
-2. **Draft from the tier, not from recall.** Read the ledger back before writing each section.
-3. **Make the check forcing, put it before the step, and make it check the value.** Advice delivered while drafting was ignored; a requirement before drafting was obeyed.
-4. **Write compaction instructions that name the tier.** Keep what is not yet noted or drafted. Drop what is.
-5. **Return a pointer only for what the tier holds.** Attach that source's ledger rows, and let the agent re-read a cited span on demand.
-6. **Measure survival, not similarity.** The question is not whether the fact was retrieved. It is whether the value the agent saw in minute one is in the thing it shipped.
-7. **Score the outcome, not the compliance.** A gate that is obeyed every time can leave the score where it was. Look for what the new work displaced.
+1. **Write facts down when they're seen**, with the value and the source.
+2. **Draft from the list**, not from memory.
+3. **Make the check a requirement, before the step.** Advice during drafting was ignored.
+4. **Shorten the history only after saving.** Drop what is on the list, and keep what isn't.
+5. **Let the agent read a file again** whenever it's about to write from it.
+6. **Score the outcome as well as the compliance.** A check that is obeyed every time can leave the score where it was. Look for what the new work pushed out.
 
 ## What this does not prove
 
-All numbers in this post are self-measured: one internal evaluation of 45 questions on the reading side, a handful of diagnosed writing runs, and two- and three-run comparisons on a 60-claim benchmark, all on one model family.
+The numbers are our own: a handful of writing runs we traced by hand, and comparisons of two or three runs on one benchmark, all with one family of models.
 
-Aging here is a lens, not a separated cause. The experiment described above is the one that would pull it apart from length. I would like someone to run it, and would be glad to be told that aging is rot with a clock on it.
+Someone could separate age from length. Hold the number of tokens and the position fixed, and vary only the turns since the fact was seen. I haven't run that. I'd like someone to, and I'd be glad to be told that aging is only length with a clock on it.
 
-The ledger is measured to bind and not to help. The first two runs bundled it with other changes on a different benchmark; the configuration with more checks raised compliance without moving the mean; neither is the controlled comparison, which is still owed at three or more repeats. A related lesson makes me cautious: a coverage gate that forced bounded reads before the first draft fixed the coverage symptom in every run of that experiment, and end-to-end scores did not move, because the bottleneck had shifted to drafting.
+The ledger isn't free. In one run, notes took about a third of the request budget. It can also make a mistake last longer, because a wrong fact on the list gets read back every time. And saved memory doesn't always beat a full transcript: in [one study](https://arxiv.org/abs/2603.04814), the full transcript recalled more on all three benchmarks. If your run fits in the window and ends before anything fades, keep the transcript.
 
-The ledger is not free either. Notes cost calls: in one run they took about a third of the request budget. *Document-worthy, with a value that matters* is a judgment the model still has to make, and I have not measured how often it gets that judgment wrong in either direction.
+<details class="more">
+<summary>Related work</summary>
 
-External memory is not free of loss; it moves the loss to the write. In Mem0's [own paper](https://arxiv.org/abs/2504.19413) the memory system scores 66.9 against 72.9 for the full transcript on the same benchmark, winning on latency and tokens rather than accuracy, and a [2026 cost-performance study](https://arxiv.org/abs/2603.04814) finds long context beats fact memory on recall on all three benchmarks it tests, by 33 to 35 points on two and by 7 on the third. The case for a durable tier is long runs and survival through compaction, not accuracy in the small. If your run fits in the window and ends before anything ages, keep the transcript.
+- **Length.** [Chroma's Context Rot](https://www.trychroma.com/research/context-rot) tested 18 models. In [NoLiMa](https://arxiv.org/abs/2502.05167), 11 of 13 models fell below half their short-context score by 32K tokens when the fact had to be inferred.
+- **Long conversations.** [Laban and colleagues](https://arxiv.org/abs/2505.06120) found an average drop of 39% when a task arrives in pieces. By the eighth turn, summaries drew 20% of their citations from documents introduced in that turn, and 8% each from those introduced in turns two and three. They call it loss-in-middle-turns, and suggest that models rely too much on early assumptions.
+- **Attention as a budget.** Anthropic's [guide to context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) treats attention as finite. Its advice on shortening a history is to choose carefully what to keep.
+- **Shortening safely.** [ACE](https://arxiv.org/abs/2510.04618) names what goes wrong when a summary is rewritten again and again. A [2026 paper](https://arxiv.org/abs/2606.11213) drops only actions whose effects are already saved, and ran 89 tasks in one session across 80 million tokens with no measurable loss. Manus drops a web page's content and keeps its address.
+- **Where facts live.** [MemGPT](https://arxiv.org/abs/2310.08560) moves facts between a small main context and an outside store. Anthropic's [research agent](https://www.anthropic.com/engineering/multi-agent-research-system) saves its plan before it starts. [Zep](https://arxiv.org/abs/2501.13956) records both when a fact was saved and when it was true. [RaMem](https://arxiv.org/abs/2606.22844) shows what happens when memories lose the conditions that made them true.
+- **What to bring back.** [Generative Agents](https://arxiv.org/abs/2304.03442) scored each memory on recency, importance and relevance.
+- **Memory against transcripts.** In [Mem0's own paper](https://arxiv.org/abs/2504.19413), the memory system scored 66.9 against 72.9 for the full transcript, and won on speed and tokens.
 
-And a wrong fact in the tier is a wrong fact with provenance. A ledger makes poisoning more durable, not less. The gate checks, coarsely, that noted entries were *used*; it does not check that they were *right*.
+</details>
