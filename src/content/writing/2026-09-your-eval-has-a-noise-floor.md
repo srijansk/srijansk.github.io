@@ -4,7 +4,7 @@ publication: "Srijan Saket"
 date: 2026-09-05
 teaser: "Before you can tell whether a change helped, you have to know how much your benchmark moves when nothing changes at all. Usually nobody has measured that."
 dek: "Before you can say a change helped, you need to know how far your benchmark moves when nothing changes at all. Almost nobody measures that first, and it is cheap next to what it saves you."
-excerpt: "One configuration, run four times with nothing changed, scored 33, 27, 17 and 25 claims out of sixty. Re-judging a byte-identical artifact under the same protocol moved its score by four. With a run-to-run standard deviation of about six claims, a single-run improvement had to be about three times that size before it meant anything. Here is how to find your own floor, what it costs, and why more judge passes will not save you."
+excerpt: "One configuration, run four times with nothing changed, scored 33, 27, 17 and 25 claims out of sixty. Re-judging a byte-identical artifact under the same protocol moved its score by four. On that benchmark, one run against one run told us nothing unless the gap was about 18 claims. Here is how to find your own floor, what it costs, and why scoring the same output again will not save you."
 tags: [evaluation, benchmarks, agents]
 series: "Evidence-carrying systems"
 seriesOrder: 3
@@ -17,79 +17,108 @@ draft: false
 
 A configuration scored 33 claims out of sixty. I ran it again, unchanged: 27. Twice more: 17 and 25.
 
-Same code, corpus, prompt, model and reasoning effort; the only difference was that I had run it again. Sixteen claims separated the best run from the worst, on a rubric where people were reporting three-claim improvements to me as wins.
+The code, corpus, prompt, model and reasoning effort were all the same. The only difference was that I had run it again. Sixteen claims separated the best run from the worst, on a benchmark where people were reporting three-claim improvements to me as wins.
 
 <div class="claim">If a change moves the score less than an unchanged re-run does, a single run cannot tell you the change did anything.</div>
 
-That is an obvious statement and an easy one to violate, because the machinery that would catch it (repeats, re-judges, a stated floor) costs real money and produces no new capability. It is the experiment that tells you your other experiments were wrong. Nobody is excited to run it.
+That sounds obvious, and it's easy to ignore. Checking costs real money and gives you no new feature. It's the experiment that tells you your other experiments were wrong, so nobody is excited to run it.
 
-In [Retrieval Is Not Delivery](/writing/retrieval-is-not-delivery/), averaging repeated judging passes was the first version of this discipline, and it measured only the judge. This post measures both kinds of movement on a different benchmark, a 60-claim rubric over long-form documents: what the numbers turned out to be, what measuring them cost, and the protocol I would now insist on before believing any single-run comparison of agents that produce long-form output.
+This post covers what I measured, what it cost, and the steps I'd now insist on before believing that one version of an agent beats another. The benchmark asks an agent to write a long technical document, and an AI judge checks it for 60 claims. I built the benchmark, and my team built the system and the judge, so read my numbers with that in mind.
 
-## Two sources of movement, measured separately
+## Two things move your score
 
-Long-form agent output is usually scored by an LLM judge against a rubric: a set of claims the artifact should contain, checked one at a time. That gives you two sources of variance, one nested inside the other, and they need separating before either can be reasoned about.
+**The judge.** Give it the same document twice and it may score it differently. To measure this, freeze one output and score it again.
 
-**Judge variance** is how much the score moves when the artifact is fixed and only the scoring changes. To measure it, take one output, freeze it, and score it again. Not a similar artifact: the *same bytes*.
+**The run.** Give the agent the same task twice and it writes a different document. To measure this, run the same version again and score both outputs in the same way.
 
-**Run variance** is how much the score moves when the configuration is fixed and only the generation changes. To measure it, run the identical config again and score both outputs under whatever judging protocol you have already settled.
-
-These get conflated constantly, and the conflation is expensive: if you attribute judge noise to run instability you will go tune sampling parameters that were never the problem, and the reverse sends you buying judge passes for a problem that is mostly generation. Variances add, not standard deviations. Here judging was roughly a tenth to a sixth of the run-to-run variance, so more judge passes cannot rescue a small single-run difference; only more runs can.
-
-None of this is new statistics. Evan Miller's [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) gives the formulas (resampled answers, paired differences, clustered standard errors, power analysis), and [Card et al.](https://arxiv.org/abs/2010.06595) showed how often NLP comparisons are underpowered. What changes for long-form agent output is the unit: one run produces one artifact scored on every claim at once, so claims rise and fall together, and the run, not the claim, is what you replicate. Beneath both sits a third source, which claims made it into the rubric at all; at sixty claims, that alone is worth about four claims of standard error.
+People mix these up, and it's expensive. If you blame the agent for the judge's noise, you'll tune settings that were never the problem. If you blame the judge for the agent's noise, you'll pay for more scoring that can't help.
 
 <div class="metric-grid">
-  <div><span class="metric-value">4 / 60</span><span class="metric-label">re-judge drift</span><span class="metric-context">identical bytes, same 3-pass protocol; largest of three checks</span></div>
-  <div><span class="metric-value">&asymp;6.4 / 60</span><span class="metric-label">run-to-run standard deviation</span><span class="metric-context">pooled over replicated configs; individual configs ~1–11</span></div>
-  <div><span class="metric-value">5</span><span class="metric-label">judge passes per artifact</span><span class="metric-context">majority per claim, adopted after these measurements</span></div>
-  <div><span class="metric-value">n &ge; 3</span><span class="metric-label">repeats before attributing a change</span><span class="metric-context">a minimum: it detects only ~15-claim gaps</span></div>
+  <div><span class="metric-value">4 of 60</span><span class="metric-label">same document, scored twice</span><span class="metric-context">the largest gap in three checks</span></div>
+  <div><span class="metric-value">6.4 of 60</span><span class="metric-label">same version, run again</span><span class="metric-context">typical spread between runs (standard deviation)</span></div>
+  <div><span class="metric-value">18 of 60</span><span class="metric-label">gap you need with one run each</span><span class="metric-context">before it’s probably real</span></div>
 </div>
-<p class="metric-note">Measured on a 60-claim rubric over long-form technical artifacts. Your numbers will differ; the method is what transfers.</p>
 
-A conflict of interest first: I built the benchmark, and my team built the system and the judge harness. Re-judging a byte-identical artifact with the same three-pass majority protocol moved its strict score by four claims in sixty; two more identical-text re-judges moved three and one. Run to run, scores had a pooled standard deviation of about 6.4 claims across the configurations I replicated, and individual configurations ranged from about 1 to 11. That is the typical size of the noise, not a bar to clear: two single runs differ with a standard deviation of about 9 claims, so on this corpus a single-run difference had to exceed roughly 18 claims to mean anything at the usual 95% level. A lot of the differences people were reporting to me were under six.
+On my benchmark the run mattered far more. The judge accounted for roughly a tenth to a sixth of the variance between runs. So scoring the same output more times can't rescue a small gap. Only more runs can.
+
+A spread of 6.4 is the typical size of the noise. The gap between two single runs is noisier still, because both of them move. On this benchmark that gap had to pass about 18 claims to mean anything. A lot of the differences people were reporting to me were under six.
 
 <figure class="wide">
   <iframe src="/writing/your-eval-has-a-noise-floor/figures/noise-floor.html" title="Interactive chart: an observed difference between two configurations compared against the 95% noise band for one, three or ten runs per configuration" loading="lazy" class="fig-noise-floor"></iframe>
-  <figcaption><b>Figure 1</b> — Drag the observed difference, and choose how many runs each configuration got. The band is the 95% range for the difference between two configurations that are actually identical, given a run-to-run standard deviation of 6.4 claims. It narrows with repeats, not with hope.</figcaption>
+  <figcaption><b>Figure 1</b> — Drag the slider past the orange band and the gap is probably real. With more runs the band shrinks, so smaller gaps start to count. It’s worked out from the spread I measured: 6.4 claims, on a 60-claim benchmark.</figcaption>
 </figure>
 
-## What the floor costs
+<p class="takeaway"><b>Takeaway</b> Run the same version again before you compare it with anything. If you can afford only one extra thing, make it another run and not another scoring pass.</p>
 
-The uncomfortable part is the arithmetic. Three generation repeats per configuration and two configurations to compare is six artifacts; five judge passes on each is thirty judging passes, all to make one honest claim about one change. On expensive models and long artifacts, that can be most of what you have to spend on the experiment. And three runs per configuration is a minimum, not a guarantee: at a run-to-run standard deviation of 6.4, it detects only gaps of about 15 claims with 80% power. Detecting a 6-claim gap reliably takes about 18 runs per configuration.
+## What it costs
 
-There are three ways to pay it, in descending order of how much I like them:
+Say you compare two versions, run each three times, and score each output five times. That's six documents and thirty scoring passes, to make one honest claim about one change. On expensive models that can be most of your budget.
 
-**Shrink the comparison, not the protocol.** Test fewer levers properly rather than many levers badly. A ranked list of six candidate changes, of which you can afford to evaluate two honestly, is more useful than six numbers you cannot defend.
+Three runs is also a minimum. On my numbers, it reliably finds only gaps of about 15 claims. Finding a 6-claim gap would take about 18 runs of each version.
 
-**Measure the smaller half once; keep paying for the bigger one.** Judging is not free (five passes over a long artifact can cost about as much as generating it), but its variance is the smaller share, so a judge-variance estimate can be reused for everything scored the same way. Measure it on artifacts across your score range: judges flip most on claims an artifact half-satisfies, so judge noise depends on the artifact as well as the rubric. Re-derive it when the rubric or the judge model changes, and treat a judge-model upgrade as a rubric change, because it is one.
+There are three ways to afford it, and I like them in this order.
 
-**Pre-register the expectation.** Before running, write down what you expect and what would falsify it. It costs nothing, and while it does not shrink the noise, it stops you choosing the comparison after you have seen it, which is how most fishing expeditions turn into findings. Keep a ledger of every run, including the ones that went against you. The ledger is the thing that makes the eventual positive result believable, to a reader and more importantly to you in three months.
+**Test fewer things.** Two changes tested properly are worth more than six numbers you can't defend.
 
-## Decomposition changes what you are measuring
+**Measure the judge once.** Its share of the noise is small, so one estimate can cover everything you score the same way. Measure it on good, middling and bad outputs, because judges change their minds most on claims that are half met. Do it again whenever the scoring guide or the judge model changes.
 
-There is a second measurement problem, and I think it is where much of the judge noise comes from.
+**Write down what you expect before you run.** It's free. It doesn't shrink the noise, but it stops you from picking the comparison after you've seen it. Keep a list of every run, including the ones that went against you.
 
-A rubric claim like *the nightly job excludes retried events before aggregating, and this changed in the second era of the pipeline* is not one assertion. It is three or four. Scored whole, it is all-or-nothing: an artifact that gets the exclusion right and the era wrong scores identically to one that gets neither. That is a lossy instrument: it compresses the difference between near-complete and absent, and a judge deciding whether a compound requirement is "present" will sometimes round up.
+<p class="takeaway"><b>Takeaway</b> Three runs of each version is where honest comparison starts. If you can't afford that, test fewer changes.</p>
 
-When I traced the identical-bytes re-judge, all four flips went from correct to partial: the judge applied the same requirements more strictly the second time, and one of the four was the first pass crediting something the artifact did not contain. Across all three identical-text re-judges, the same few compound claims kept flipping; one flipped in all three. Nine in ten of the rubric's requirements turned out to be multi-clause sentences. An artifact that satisfies two clauses of three has no stable verdict for any judge; more passes average over the ambiguity instead of resolving it. Decomposition makes the question well-posed. I have not yet measured how much it shrinks the band.
+## Why the judge changes its mind
 
-Decomposing each claim into atomic assertions and scoring those changes both the resolution and the number. Sixty claims became several hundred atomic assertions in my case, and the reported numbers moved substantially, not because any system got better, but because the ruler changed. Which way they move depends on the aggregation rule. Credit the fraction of assertions met and near-complete work gains; require every assertion and scores fall hard. My re-score sat in between, with the judge still giving one verdict per claim against the atomic list: scores fell for 12 of 14 artifacts, by up to 8 claims, and I changed the number of judge passes at the same time.
+Take a claim like *the nightly job excludes retried events before aggregating, and this changed in the second era of the pipeline*. It's really three or four claims in one. A document that gets the exclusion right and the era wrong scores the same as one that gets neither. A judge asked whether that claim is "present" will sometimes round up.
+
+When I looked at the document that lost four claims on a second scoring, all four had gone from correct to partial. The judge had been stricter about the same requirements. Across all three checks, the same few compound claims kept flipping.
 
 <figure class="wide">
-  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg"><img src="/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg" alt="Diagram: one compound rubric claim decomposed into four atomic assertions, three of them met, scored three ways: whole claim 0%, fraction of assertions met 75%, all assertions required 0%." width="1000" height="440" loading="lazy" decoding="async" /></a>
-  <figcaption><b>Figure 2</b> — The same output, three rulers. Whole-claim scoring cannot tell <i>almost complete</i> from <i>entirely absent</i>, and a judge may round it either way. Counting the fraction of assertions met keeps that distinction; requiring every assertion scores the claim as missing, but from four answerable questions instead of one ambiguous one.</figcaption>
+  <a class="fig-zoom" href="/writing/zoom.html?f=/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg"><picture><source media="(max-width: 700px)" srcset="/writing/your-eval-has-a-noise-floor/figures/claim-decomposition-m.svg" width="400" height="580" /><img src="/writing/your-eval-has-a-noise-floor/figures/claim-decomposition.svg" alt="Diagram: one compound rubric claim decomposed into four atomic assertions, three of them met, scored three ways: whole claim 0%, fraction of assertions met 75%, all assertions required 0%." width="1000" height="440" loading="lazy" decoding="async" /></picture></a>
+  <figcaption><b>Figure 2</b> — The same document earns 0% or 75%, depending on how you count. Scored whole, almost right looks the same as completely missing.</figcaption>
 </figure>
 
-The rule this implies: **a score is only comparable to another score computed under the same claim-set version.** Version your rubric, ship the changelog with the results, and never compare across versions without saying so. Re-scoring old artifacts under a new rubric is cheap. Silently mixing rubric versions is how a benchmark stops meaning anything.
+Splitting each claim into single facts gives the judge a question it can answer. It also changes the score, although no system got better. In my case scores fell for 12 of 14 documents, by up to 8 claims, and I had changed the number of scoring passes at the same time. I haven't yet measured how much splitting shrinks the noise.
 
-## Volume is not quality, and compliance is not score
+So **a score can be compared only with another score from the same version of the scoring guide.** Give the guide a version number, and publish what changed.
 
-Two more instrument traps, both of which I walked into.
+<p class="takeaway"><b>Takeaway</b> Ask the judge one question at a time, and never compare scores across versions of the guide.</p>
 
-**Volume is not quality.** The number of assertions an artifact makes, as opposed to the number of rubric claims it satisfies, correlates with length, with formatting conventions, with how aggressively the writer splits sentences, and with a dozen other things that have nothing to do with whether the artifact is any good. If you optimise it, you will get more assertions. You will not get a better artifact.
+## Two numbers that look like progress
 
-**Compliance is not score.** Building an artifact that obeys every instruction is a different achievement from building one that contains the right knowledge. I have watched a configuration obey new instructions almost perfectly, eleven of twelve compliance checks passing, and score no better than the configuration it was meant to improve; another obeyed its precision rules and landed a few claims lower, inside the noise. My working reading is that attention behaves as if it were conserved: add a requirement and something else gets less of it. Your eval should be able to see which.
+**More isn't better.** The number of facts a document states goes up with its length and formatting. If you optimise for it, you'll get more facts, and not a better document.
 
-## Guard against the leak you will not notice
+**Obeying isn't scoring.** I've watched a version pass eleven of twelve instruction checks and score no better than the one it was meant to improve. My working explanation is that attention is limited: add a requirement, and something else gets less of it.
+
+## The steps
+
+1. **Score a few frozen outputs again**, good and bad ones, several times each. That's your judge's noise.
+2. **Split compound claims** into single facts, and say how you count them.
+3. **Run each version at least three times**, and publish the spread as well as the average.
+4. **Compare the gap with the band.** If the gap falls inside it, report it as "too close to call", not as a small win.
+5. **Version the scoring guide**, and never compare across versions without saying so.
+6. **Write down what you expect, and log every run**, especially the ones that went against you.
+
+Most of this is dull, and all of it is cheaper than spending six months building on a three-claim improvement that was only luck.
+
+<details class="more">
+<summary>The same steps, with the statistics</summary>
+
+1. **Measure judge variance first.** Re-score several frozen artifacts spanning your score range, several times each, and report per-claim agreement and the spread of the total. One re-score is one draw.
+2. **Decompose compound claims** into atomic assertions, and say which ruler and which aggregation rule produced the number.
+3. **Judge with several passes, take the majority, and state the tie rule.** Four verdict classes can tie at any count. Majority voting removes some of the judge's randomness and none of its bias, and it moves the expected score, so the number of passes belongs in the rubric version too.
+4. **Repeat generation at n ≥ 3** on unchanged configurations, and publish the spread, not only the mean. A standard deviation from three runs is itself uncertain by a factor of several.
+5. **Compare with an interval, not a threshold.** State your floor as a standard deviation, with its n. Report the difference in means with a 95% interval over runs (half-width about 2.8σ/√n: here about 18 claims at n = 1, 10 at n = 3, and 6 only at n ≈ 10). If the interval spans zero, report it as *inside the noise*, not as a small win. These assume σ comes from many earlier runs, your stated floor; if σ comes only from the runs being compared, use a t-multiplier, and at n = 3 the half-width is about 14.5.
+6. **Version the rubric.** Ship the changelog. Never compare across versions silently.
+7. **Check automatically for leaked answers**, over every string the model sees, against the whole answer key, and keep people who have read the key away from prompts and seeds.
+8. **Pre-register expectations and log every run**, especially the ones that went against you.
+
+
+Evan Miller's [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) gives the formulas, and [Card et al.](https://arxiv.org/abs/2010.06595) showed how often comparisons in language research are too small to detect what they claim. What changes for long documents is the unit. One run is scored on every claim at once, so claims rise and fall together, and the thing to repeat is the run. Which claims made it into the guide is a third source of noise. At sixty claims, that alone is worth about four claims of standard error.
+
+</details>
+
+<details class="more">
+<summary>If you build both the system and the benchmark</summary>
 
 If you build both the system and the benchmark, the failure mode is not that you cheat. It is that you drift.
 
@@ -101,23 +130,12 @@ For the mechanical part, two properties matter. Discover the surface automatical
 
 State the conflict of interest plainly, too. If you designed the benchmark and ran every system on it, say so in the first paragraph of the results, not in a footnote. A reader who discovers it themselves will discount everything else.
 
-## The protocol
-
-1. **Measure judge variance first.** Re-score several frozen artifacts spanning your score range, several times each, and report per-claim agreement and the spread of the total. One re-score is one draw.
-2. **Decompose compound claims** into atomic assertions, and say which ruler and which aggregation rule produced the number.
-3. **Judge with several passes, take the majority, and state the tie rule.** Four verdict classes can tie at any count. Majority voting removes some of the judge's randomness and none of its bias, and it moves the expected score, so the number of passes belongs in the rubric version too.
-4. **Repeat generation at n ≥ 3** on unchanged configurations, and publish the spread, not only the mean. A standard deviation from three runs is itself uncertain by a factor of several.
-5. **Compare with an interval, not a threshold.** State your floor as a standard deviation, with its n. Report the difference in means with a 95% interval over runs (half-width about 2.8σ/√n: here about 18 claims at n = 1, 10 at n = 3, and 6 only at n ≈ 10). If the interval spans zero, report it as *inside the noise*, not as a small win. These assume σ comes from many earlier runs, your stated floor; if σ comes only from the runs being compared, use a t-multiplier, and at n = 3 the half-width is about 14.5.
-6. **Version the rubric.** Ship the changelog. Never compare across versions silently.
-7. **Gate the verbatim leak mechanically**, over every model-facing string, against the whole gold set, and keep people who have read the gold away from prompts and seeds.
-8. **Pre-register expectations and log every run**, especially the ones that went against you.
-
-Most of this is unglamorous, and all of it is cheaper than the alternative, which is building six months of work on a three-claim improvement that was weather.
+</details>
 
 ## What this does not prove
 
-These numbers came from one benchmark family, one rubric style, one judge model, and one class of artifact: long-form technical documents scored by claim recall. A 4-claim re-judge drift and a 6.4-claim run-to-run standard deviation on a 60-claim rubric are my numbers, not yours. A deterministic scorer removes the judge band but not the run-to-run floor, which here was mostly generation. A shorter rubric shrinks both in claims but not in percentage points; a more objective task shrinks both; a fuzzier one grows both.
+These numbers come from one kind of benchmark, one judge model and one kind of output: long technical documents, scored on 60 claims. Yours will differ. If a script does your scoring, you lose the judge's noise and keep the noise between runs, which was most of it here.
 
-I also cannot tell you the floor is stationary, and on my own data it is not: on one benchmark and one model, configuration-level standard deviations ranged from about 1 to 11 claims, so the floor is a property of the system as much as of the benchmark. Measure it for the configurations you are comparing. I measured it on a handful of configurations over a few weeks; a different model, a longer artifact, or a corpus with more ambiguous claims could move it, and I have not tested any of those systematically.
+The noise isn't even constant on my own data. From one configuration to the next, the spread ranged from about 1 to 11 claims. I measured a handful of versions over a few weeks, so measure it for the ones you're comparing.
 
-What I would defend is the ordering. **Measure the movement before you measure the improvement.** It is the experiment that tells you whether the others were worth running, and the reason it usually goes unrun is not that it is hard. It is that its most likely finding is that you have been fooling yourself.
+What I'd defend is the order. **Measure the movement before you measure the improvement.** The next time someone shows you a three-claim win, ask what the score did when nothing changed.

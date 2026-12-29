@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 736" width="400" height="736" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">A summary against an evidence record</title><desc id="desc">The source says daily active is computed over eligible records, per calendar day, after retried events are excluded. The summary keeps only “aggregate eligible records by day”. The evidence record keeps the finding, exact words, source, conditions and open gap.</desc>
+<rect width="400" height="736" fill="#FFFFFF"/>
+<rect x="16" y="14" width="368" height="108" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1" />
+<text x="32" y="40" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >What the source says</text>
+<text x="32" y="63" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Daily active is computed over eligible</text>
+<text x="32" y="83" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >records only, aggregated per calendar day,</text>
+<text x="32" y="103" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >after retried events are excluded.”</text>
+<line x1="200" y1="122" x2="200" y2="147" stroke="#62646C" stroke-width="1.6" />
+<path d="M200 154 l-5 -9 h10 z" fill="#62646C"/>
+<rect x="16" y="154" width="368" height="172" rx="4" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1.4" />
+<text x="32" y="182" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Passed on as a summary</text>
+<text x="32" y="208" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >“aggregate eligible records by day”</text>
+<text x="32" y="238" font-size="15" fill="#B93A0A" font-weight="650" text-anchor="start" >Lost:</text>
+<text x="74" y="238" font-size="15" fill="#B93A0A" font-weight="400" text-anchor="start" >the retry exclusion</text>
+<text x="74" y="258" font-size="15" fill="#B93A0A" font-weight="400" text-anchor="start" >where it came from</text>
+<text x="74" y="278" font-size="15" fill="#B93A0A" font-weight="400" text-anchor="start" >the exact words</text>
+<text x="32" y="310" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >The next agent can’t tell anything is missing.</text>
+<text x="200" y="352" font-size="15" fill="#62646C" font-weight="400" text-anchor="middle" >or</text>
+<rect x="16" y="364" width="368" height="356" rx="4" fill="#F3F5FE" stroke="#2443D6" stroke-width="1.4" />
+<text x="32" y="392" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Passed on as an evidence record</text>
+<text x="32" y="420" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >Finding</text>
+<text x="32" y="441" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >Daily active excludes retried events.</text>
+<text x="32" y="480" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >Exact words</text>
+<text x="32" y="501" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >“…after retried events are excluded.”</text>
+<text x="32" y="540" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >Source</text>
+<text x="32" y="561" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >ops-runbook.md, section 4.2</text>
+<text x="32" y="600" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >Conditions</text>
+<text x="32" y="621" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >eligible records only; per calendar day</text>
+<text x="32" y="660" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >Open gap</text>
+<text x="32" y="681" font-size="15.5" fill="#111113" font-weight="400" text-anchor="start" >not yet checked against the live table</text>
+</svg>

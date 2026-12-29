@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 660" width="400" height="660" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">What each way of working costs</title><desc id="desc">Three ways of working, averaged over two models. Wrong answers, per 100 questions: just ask 11, read and correct 6, same questions, later 4. Your minutes, per 100 questions, estimated: just ask none, read and correct 22 to 33, same questions, later none. The agent’s tokens, just asking = 1: just ask 1×, read and correct 2×, same questions, later 0.9×.</desc>
+<rect width="400" height="660" fill="#FFFFFF"/>
+<text x="16" y="30" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Wrong answers</text>
+<text x="16" y="51" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions</text>
+<text x="16" y="81" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Just ask</text>
+<rect x="16" y="88" width="250.00000000000003" height="18" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="274.0" y="103" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >11</text>
+<text x="16" y="133" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Read and correct</text>
+<rect x="16" y="140" width="125.00000000000001" height="18" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="149.0" y="155" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >6</text>
+<rect x="8" y="168" width="384" height="50" rx="5" fill="#F3F5FE" stroke="none" stroke-width="1" />
+<text x="16" y="185" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >Same questions, later</text>
+<rect x="16" y="192" width="89.28571428571429" height="18" rx="2" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="113.28571428571429" y="207" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >4</text>
+<text x="16" y="244" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >Your minutes</text>
+<text x="16" y="265" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions, estimated</text>
+<text x="16" y="295" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Just ask</text>
+<text x="16" y="317" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<text x="16" y="347" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Read and correct</text>
+<rect x="16" y="354" width="250.0" height="18" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="274.0" y="369" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >22 to 33</text>
+<rect x="8" y="382" width="384" height="50" rx="5" fill="#F3F5FE" stroke="none" stroke-width="1" />
+<text x="16" y="399" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >Same questions, later</text>
+<text x="16" y="421" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<text x="16" y="458" font-size="18" fill="#111113" font-weight="650" text-anchor="start" >The agent’s tokens</text>
+<text x="16" y="479" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >just asking = 1</text>
+<text x="16" y="509" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Just ask</text>
+<rect x="16" y="516" width="125.0" height="18" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="149.0" y="531" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >1×</text>
+<text x="16" y="561" font-size="15" fill="#111113" font-weight="400" text-anchor="start" >Read and correct</text>
+<rect x="16" y="568" width="250.0" height="18" rx="2" fill="#A9ACB6" stroke="none" stroke-width="1" />
+<text x="274.0" y="583" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >2×</text>
+<rect x="8" y="596" width="384" height="50" rx="5" fill="#F3F5FE" stroke="none" stroke-width="1" />
+<text x="16" y="613" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >Same questions, later</text>
+<rect x="16" y="620" width="112.5" height="18" rx="2" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="136.5" y="635" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >0.9×</text>
+</svg>

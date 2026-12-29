@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">Correct Your Agent Once</title>
+  <!--
+    PLATE GRAMMAR: see retrieval-is-not-delivery/plate.svg for the shared
+    frame, strokes, dot radii and colours. g.ink is set by
+    scripts/align-plates.py; do not hand-tune it.
+
+    THIS PLATE: part 1's grid with the gap filled in, and the answer kept
+    where the next agent will find it.
+  -->
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+
+  <g class="ink" transform="translate(1,64)">
+    <g fill="#111113" opacity=".34">
+      <circle cx="190.0" cy="270" r="11"/>
+      <circle cx="258.4" cy="270" r="11"/>
+      <circle cx="326.8" cy="270" r="11"/>
+      <circle cx="395.2" cy="270" r="11"/>
+      <circle cx="463.6" cy="270" r="11"/>
+      <circle cx="532.0" cy="270" r="11"/>
+      <circle cx="600.4" cy="270" r="11"/>
+      <circle cx="668.8" cy="270" r="11"/>
+      <circle cx="805.6" cy="270" r="11"/>
+      <circle cx="874.0" cy="270" r="11"/>
+      <circle cx="942.4" cy="270" r="11"/>
+      <circle cx="1010.8" cy="270" r="11"/>
+      <circle cx="190.0" cy="336" r="11"/>
+      <circle cx="258.4" cy="336" r="11"/>
+      <circle cx="326.8" cy="336" r="11"/>
+      <circle cx="395.2" cy="336" r="11"/>
+      <circle cx="463.6" cy="336" r="11"/>
+      <circle cx="532.0" cy="336" r="11"/>
+      <circle cx="600.4" cy="336" r="11"/>
+      <circle cx="668.8" cy="336" r="11"/>
+      <circle cx="737.2" cy="336" r="11"/>
+      <circle cx="805.6" cy="336" r="11"/>
+      <circle cx="874.0" cy="336" r="11"/>
+      <circle cx="942.4" cy="336" r="11"/>
+      <circle cx="1010.8" cy="336" r="11"/>
+      <circle cx="190.0" cy="402" r="11"/>
+      <circle cx="258.4" cy="402" r="11"/>
+      <circle cx="326.8" cy="402" r="11"/>
+      <circle cx="395.2" cy="402" r="11"/>
+      <circle cx="463.6" cy="402" r="11"/>
+      <circle cx="532.0" cy="402" r="11"/>
+      <circle cx="600.4" cy="402" r="11"/>
+      <circle cx="668.8" cy="402" r="11"/>
+      <circle cx="737.2" cy="402" r="11"/>
+      <circle cx="805.6" cy="402" r="11"/>
+      <circle cx="874.0" cy="402" r="11"/>
+      <circle cx="942.4" cy="402" r="11"/>
+      <circle cx="1010.8" cy="402" r="11"/>
+      <circle cx="190.0" cy="468" r="11"/>
+      <circle cx="258.4" cy="468" r="11"/>
+      <circle cx="326.8" cy="468" r="11"/>
+      <circle cx="395.2" cy="468" r="11"/>
+      <circle cx="463.6" cy="468" r="11"/>
+      <circle cx="532.0" cy="468" r="11"/>
+      <circle cx="600.4" cy="468" r="11"/>
+      <circle cx="668.8" cy="468" r="11"/>
+      <circle cx="737.2" cy="468" r="11"/>
+      <circle cx="805.6" cy="468" r="11"/>
+      <circle cx="874.0" cy="468" r="11"/>
+      <circle cx="942.4" cy="468" r="11"/>
+      <circle cx="1010.8" cy="468" r="11"/>
+    </g>
+    <circle cx="737.2" cy="270" r="22" fill="#2443D6"/>
+    <path d="M645.2 24 h184 a22 22 0 0 1 22 22 v92 a22 22 0 0 1 -22 22 h-66 l-26 38 l-26 -38 h-66 a22 22 0 0 1 -22 -22 v-92 a22 22 0 0 1 22 -22 z" fill="#2443D6"/>
+    <path d="M702 92 l24 24 l46 -50" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

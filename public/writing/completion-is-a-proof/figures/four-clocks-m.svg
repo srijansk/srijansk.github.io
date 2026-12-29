@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" width="400" height="452" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Four things that finish at different times</title><desc id="desc">The connection closes first, then the process ends, then its output is fully read, then the files are saved. Between the first and the last, the run looks finished and is not.</desc>
+<rect width="400" height="452" fill="#FFFFFF"/>
+<line x1="326" y1="42" x2="326" y2="350" stroke="#2443D6" stroke-width="1.6" />
+<text x="326" y="30" font-size="15.5" fill="#2443D6" font-weight="650" text-anchor="middle" >safe to finish</text>
+<text x="16" y="72" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Connection</text>
+<text x="114" y="72" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >did the stream return?</text>
+<rect x="142" y="77" width="184" height="30" rx="0" fill="#FBE3D9" stroke="none" stroke-width="1" />
+<rect x="16" y="82" width="126" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="326" y="82" width="58" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="16" y="82" width="126" height="20" rx="3" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="16" y="142" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Process</text>
+<text x="84" y="142" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >can it still run?</text>
+<rect x="142" y="147" width="184" height="30" rx="0" fill="#FBE3D9" stroke="none" stroke-width="1" />
+<rect x="16" y="152" width="126" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="326" y="152" width="58" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="16" y="152" width="206" height="20" rx="3" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="16" y="212" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Output</text>
+<text x="76" y="212" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >read to the last byte?</text>
+<rect x="142" y="217" width="184" height="30" rx="0" fill="#FBE3D9" stroke="none" stroke-width="1" />
+<rect x="16" y="222" width="126" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="326" y="222" width="58" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="16" y="222" width="254" height="20" rx="3" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="16" y="282" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Files</text>
+<text x="62" y="282" font-size="14.5" fill="#2C2D32" font-weight="400" text-anchor="start" >saved and checked?</text>
+<rect x="142" y="287" width="184" height="30" rx="0" fill="#FBE3D9" stroke="none" stroke-width="1" />
+<rect x="16" y="292" width="126" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="326" y="292" width="58" height="20" rx="3" fill="#F1F1F3" stroke="none" stroke-width="1" />
+<rect x="16" y="292" width="310" height="20" rx="3" fill="#2443D6" stroke="none" stroke-width="1" />
+<text x="16" y="382" font-size="16" fill="#B93A0A" font-weight="650" text-anchor="start" >Looks finished, and isn’t.</text>
+<text x="16" y="405" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Retry in the shaded part and the work runs twice.</text>
+<text x="16" y="425" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Shut down there and files are lost.</text>
+</svg>

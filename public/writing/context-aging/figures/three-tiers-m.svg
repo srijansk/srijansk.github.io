@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 626" width="400" height="626" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Three places a fact can live</title><desc id="desc">Working context: what the model is reading now. Task memory: a durable list with sources. Long-term memory: the finished document. Facts are noted down when seen, read back before drafting, and checked by code before a section closes.</desc>
+<rect width="400" height="626" fill="#FFFFFF"/>
+<rect x="16" y="14" width="368" height="106" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1.4" />
+<text x="32" y="43" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Working context</text>
+<text x="32" y="66" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >What the model is reading right now</text>
+<text x="32" y="90" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >small, expensive, fades</text>
+<line x1="46" y1="120" x2="46" y2="229" stroke="#2443D6" stroke-width="1.6" />
+<path d="M46 236 l-5 -9 h10 z" fill="#2443D6"/>
+<text x="60" y="152" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >Note</text>
+<text x="60" y="172" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >each fact when</text>
+<text x="60" y="192" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >it is seen</text>
+<line x1="196" y1="236" x2="196" y2="127" stroke="#2443D6" stroke-width="1.6" />
+<path d="M196 120 l-5 9 h10 z" fill="#2443D6"/>
+<text x="210" y="152" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >Read back</text>
+<text x="210" y="172" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >before drafting</text>
+<text x="210" y="192" font-size="15" fill="#2443D6" font-weight="400" text-anchor="start" >each section</text>
+<rect x="16" y="236" width="368" height="126" rx="4" fill="#F3F5FE" stroke="#2443D6" stroke-width="1.4" />
+<text x="32" y="265" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Task memory</text>
+<text x="32" y="288" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >A list of facts, each with its value</text>
+<text x="32" y="308" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >and where it came from</text>
+<text x="32" y="332" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >outlives the conversation</text>
+<rect x="16" y="378" width="368" height="62" rx="4" fill="#FFFFFF" stroke="#2443D6" stroke-width="1.4" />
+<text x="32" y="403" font-size="15.5" fill="#2443D6" font-weight="650" text-anchor="start" >Check, in code</text>
+<text x="32" y="425" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Did every noted fact reach the text?</text>
+<line x1="200" y1="440" x2="200" y2="485" stroke="#62646C" stroke-width="1.6" />
+<path d="M200 492 l-5 -9 h10 z" fill="#62646C"/>
+<rect x="16" y="492" width="368" height="106" rx="4" fill="#F7F7F8" stroke="#DCDCE0" stroke-width="1.4" />
+<text x="32" y="521" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Long-term memory</text>
+<text x="32" y="544" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >The finished document and its index</text>
+<text x="32" y="568" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >outlives the task</text>
+</svg>

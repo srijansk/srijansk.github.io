@@ -71,7 +71,7 @@
   <rect x="846" y="266" width="38" height="28" rx="2" fill="#111113" opacity=".55"/>
   <rect x="889" y="266" width="38" height="28" rx="2" fill="#111113" opacity=".55"/>
   <text class="var varA" x="70" y="360">When</text>
-  <text class="cite" x="70" y="377">Laban 2025 · Li 2024 · this post</text>
+  <text class="cite" x="70" y="377">Laban 2025 · this post</text>
   <text class="note noteA" x="70" y="395">early, correct, still in the window</text>
   <rect x="322" y="342" width="613" height="52" rx="4" fill="none" stroke="#2443D6" stroke-width="1.5" opacity=".6"/>
   <rect x="330" y="354" width="38" height="28" rx="2" fill="none" stroke="#111113" stroke-width="1.25" opacity=".40"/>
@@ -98,6 +98,6 @@
   <line x1="908.0" y1="388" x2="908.0" y2="400" stroke="#111113" stroke-width="2" stroke-linecap="round" opacity=".6"/>
   <text class="tick" x="908.0" y="414" text-anchor="middle">now</text>
   <line x1="70" y1="450" x2="890" y2="450" stroke="#EBEBEE"/>
-  <text class="cite" x="70" y="472">Rows one and four grow together in every measurement I know of. The fourth is the lens an agent loop can act on: when a fact comes back.</text>
+  <text class="cite" x="70" y="472">The fourth is the one an agent can act on, by choosing when a fact comes back.</text>
   </g>
 </svg>

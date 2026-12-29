@@ -7,13 +7,9 @@
 <link rel="stylesheet" href="../../_figure.css" />
 <style>
   .toggle { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
-  .toggle-label { font-size: 11px; color: var(--muted); }
-  .seg { display: flex; border: 1px solid var(--hairline-strong); border-radius: 3px; overflow: hidden; }
-  .seg button { padding: 6px 14px; font-size: 12px; color: var(--muted); background: var(--bg); font-variant-numeric: tabular-nums; transition: background 120ms, color 120ms; }
-  .seg button + button { border-left: 1px solid var(--hairline-strong); }
-  .seg button[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; font-weight: 600; }
+  .toggle-label { font-size: 14px; color: var(--muted); }
 
-  .scale { position: relative; height: 76px; margin: 14px 0 0; }
+  .scale { position: relative; height: 80px; margin: 14px 0 0; }
 
   .band {
     position: absolute;
@@ -56,40 +52,40 @@
   .tick {
     position: absolute;
     top: 58px;
-    font-size: 10px;
+    font-size: 13px;
     color: var(--muted);
     transform: translateX(-50%);
     font-variant-numeric: tabular-nums;
   }
 
-  .band-label { font-size: 11px; color: var(--warn); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .band-label { font-size: 14px; color: var(--warn); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
 
   .controls { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-  .controls label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .controls label { font-size: 14px; color: var(--muted); white-space: nowrap; }
   input[type=range] { flex: 1; min-width: 0; accent-color: #2443D6; }
 
   .readout {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
     color: var(--text);
     font-variant-numeric: tabular-nums;
     min-width: 96px;
     text-align: right;
   }
-  .readout small { font-size: 11px; font-weight: 400; color: var(--muted); display: block; }
+  .readout small { font-size: 13px; font-weight: 400; color: var(--muted); display: block; }
 
   .verdict {
     margin-top: 16px;
     border-top: 1px solid var(--hairline-strong);
     padding-top: 12px;
-    min-height: 62px;
+    min-height: 84px;
   }
   .verdict-h {
-    font-size: 13px;
+    font-size: 17px;
     font-weight: 600;
     margin: 0 0 4px;
   }
-  .verdict-b { font-size: 12px; color: var(--soft); margin: 0; }
+  .verdict-b { font-size: 14.5px; color: var(--soft); margin: 0; }
   .bad  .verdict-h { color: var(--warn); }
   .good .verdict-h { color: var(--accent); }
 
@@ -102,10 +98,10 @@
 </head>
 <body>
 
-<p class="fig-kicker">An observed difference, against what moves on its own</p>
+<p class="fig-try"><b>Try this</b> Your new version scored 5 claims higher. Is that real? Drag the score, then change how many times you ran each version.</p>
 
 <div class="toggle">
-  <span class="toggle-label" id="nLabel">Runs per configuration</span>
+  <span class="toggle-label" id="nLabel">Runs of each version</span>
   <div class="seg" role="group" aria-labelledby="nLabel">
     <button data-n="1" aria-pressed="true">1</button>
     <button data-n="3" aria-pressed="false">3</button>
@@ -123,7 +119,7 @@
 <p class="band-label" id="bandLabel"></p>
 
 <div class="controls">
-  <label for="delta">Observed difference between two configurations</label>
+  <label for="delta">How much higher it scored</label>
   <input type="range" id="delta" min="0" max="20" step="1" value="5"
          aria-describedby="verdictText" />
   <span class="readout">+<span id="val">5</span> / 60<small id="pts">+8.3 points</small></span>
@@ -134,7 +130,7 @@
   <p class="verdict-b" id="verdictText"></p>
 </div>
 
-<p class="fig-hint">Band half-width: 1.96 &times; 6.4 &times; &radic;(2/n) claims, taking &sigma; = 6.4 as known. Judging noise sits inside it and is the smaller part; the rest is generation.</p>
+<p class="fig-hint">The orange band is 1.96 &times; 6.4 &times; &radic;(2/runs) claims, where 6.4 is the run-to-run standard deviation I measured on a 60-claim benchmark. Yours will differ.</p>
 
 <script>
   var MAX = 20, SD = 6.4, n = 1;
@@ -162,18 +158,18 @@
     document.getElementById('band').style.width = pctOf(h) + '%';
     document.getElementById('edge').style.left = pctOf(h) + '%';
     document.getElementById('bandLabel').textContent =
-      'Noise band at ' + n + (n === 1 ? ' run' : ' runs') + ' each: ±' + h.toFixed(1) + ' claims';
+      'Orange: gaps of up to ' + h.toFixed(0) + ' claims that two identical versions can show by chance';
 
     var box = document.getElementById('verdict');
     var H = document.getElementById('verdictH'), T = document.getElementById('verdictText');
     if (v <= h) {
       box.className = 'verdict bad';
-      H.textContent = 'Inside the noise at ' + n + (n === 1 ? ' run' : ' runs') + ' each';
-      T.textContent = 'Identical configurations, run this many times each, differ by at least this much more than one time in twenty. More judge passes will not fix it; most of the movement here is generation. Run both configurations again.';
+      H.textContent = 'Too close to call';
+      T.textContent = 'Two identical versions can easily differ by this much. Scoring the same outputs again won’t settle it. Run both versions more times.';
     } else {
       box.className = 'verdict good';
-      H.textContent = 'Distinguishable at ' + n + (n === 1 ? ' run' : ' runs') + ' each (95%)';
-      T.textContent = 'Fewer than one comparison in twenty between identical configurations differs this much. That is evidence, not proof: publish the spread with the mean, and check that the effect survives a fresh set of runs.';
+      H.textContent = 'Probably real';
+      T.textContent = 'Two identical versions would differ by this much less than one time in twenty. Check that it holds in a fresh set of runs.';
     }
   }
 

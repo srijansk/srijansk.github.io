@@ -956,20 +956,20 @@ strong { font-weight: 600; color: var(--text); }
   width: 100%;
 }
 
-.fig-evidence-path { height: 545px; }
-.fig-noise-floor   { height: 415px; }
-.fig-two-views     { height: 665px; }
+.fig-evidence-path { height: 725px; }
+.fig-noise-floor   { height: 685px; }
+.fig-two-views     { height: 906px; }
 
 @container (min-width: 480px) {
-  .fig-evidence-path { height: 490px; }
-  .fig-noise-floor   { height: 365px; }
-  .fig-two-views     { height: 585px; }
+  .fig-evidence-path { height: 589px; }
+  .fig-noise-floor   { height: 575px; }
+  .fig-two-views     { height: 786px; }
 }
 
 @container (min-width: 800px) {
-  .fig-evidence-path { height: 340px; }
-  .fig-noise-floor   { height: 345px; }
-  .fig-two-views     { height: 370px; }
+  .fig-evidence-path { height: 379px; }
+  .fig-noise-floor   { height: 512px; }
+  .fig-two-views     { height: 450px; }
 }
 
 /* Static diagrams are drawn on a 1000-unit canvas; on a phone their labels
@@ -1093,6 +1093,31 @@ strong { font-weight: 600; color: var(--text); }
   font-weight: 650;
   color: var(--accent);
   margin-right: 0.35em;
+}
+
+/* Detail for the reader who wants it: test numbers, related work. */
+.prose details.more {
+  margin: 2rem 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.prose details.more summary {
+  font-family: var(--font-heading);
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.prose details.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.prose details.more > ul, .prose details.more > ol, .prose details.more > p:not(.metric-note) { font-size: 0.9em; }
+.prose details.more .metric-note { margin-top: 0.9rem; padding-top: 0; border-top: 0; font-size: 0.82rem; }
+
+/* An inlined figure can't switch source the way <picture> does. */
+.prose figure .fig-phone { display: none; }
+@media (max-width: 700px) {
+  .prose figure .fig-phone { display: block; }
+  .prose figure .fig-desk { display: none; }
 }
 
 /* ===== Series nav ===== */
@@ -1311,10 +1336,9 @@ strong { font-weight: 600; color: var(--text); }
  * state — with-ledger, turn 40: 335px→908 · 500px→807 · 700px→620 · 852px→602.
  * The draft boxes stack below 600px, so this figure breaks at 640 rather than
  * at the shared 480/800 steps. */
-.fig-run-replay { height: 930px; }
-@container (min-width: 480px) { .fig-run-replay { height: 830px; } }
-@container (min-width: 640px) { .fig-run-replay { height: 660px; } }
-@container (min-width: 800px) { .fig-run-replay { height: 630px; } }
+.fig-run-replay { height: 1009px; }
+@container (min-width: 480px) { .fig-run-replay { height: 845px; } }
+@container (min-width: 640px) { .fig-run-replay { height: 542px; } }
 
 /* ===== Post pages: one reading column =====
  * Identity pages keep the sidebar. A post is for reading: a one-line top
