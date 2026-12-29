@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 424" width="1000" height="424" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">What each way of working costs</title><desc id="desc">Three ways of working, compared on wrong answers, your minutes and the agent’s tokens. Wrong answers for Claude Sonnet: just ask 12.5, read and correct 6.6, same questions, later 5.4. Wrong answers for Claude Opus: just ask 10.0, read and correct 4.6, same questions, later 2.6. Your minutes for Claude Sonnet: just ask 0, read and correct 22, same questions, later 0. Your minutes for Claude Opus: just ask 0, read and correct 33, same questions, later 0. The agent’s tokens for Claude Sonnet: just ask 1×, read and correct 2.1×, same questions, later 0.95×. The agent’s tokens for Claude Opus: just ask 1×, read and correct 1.9×, same questions, later 0.84×.</desc>
+<rect width="1000" height="424" fill="#FFFFFF"/>
+<rect x="20" y="316" width="960" height="92" rx="6" fill="rgba(36,67,214,0.05)" stroke="none" />
+<rect x="40" y="32" width="16" height="16" rx="3" fill="#2443D6" stroke="none" />
+<text x="64" y="45" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Claude Sonnet</text>
+<rect x="40" y="58" width="16" height="16" rx="3" fill="#111113" stroke="none" />
+<text x="64" y="71" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Claude Opus</text>
+<text x="40" y="156" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Just ask</text>
+<text x="40" y="179" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >The agent answers, and that’s it</text>
+<text x="40" y="254" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Read and correct</text>
+<text x="40" y="277" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >It says what it did, you reply once</text>
+<text x="40" y="352" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Same questions, later</text>
+<text x="40" y="375" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >Corrections on file, nobody replies</text>
+<text x="330" y="44" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Wrong answers</text>
+<text x="330" y="66" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions</text>
+<line x1="330.0" y1="88.0" x2="330.0" y2="408.0" stroke="#B9BBC3" stroke-width="1.25" />
+<path d="M330 136 h139.0 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-139.0 z" fill="#2443D6"/>
+<text x="481.0" y="151.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >12.5</text>
+<path d="M330 161 h109.9 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-109.9 z" fill="#111113"/>
+<text x="451.93716337522443" y="176.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >10.0</text>
+<path d="M330 234 h71.4 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-71.4 z" fill="#2443D6"/>
+<text x="413.4416517055655" y="249.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >6.6</text>
+<path d="M330 259 h48.8 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-48.8 z" fill="#111113"/>
+<text x="390.75224416517057" y="274.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >4.6</text>
+<path d="M330 332 h57.7 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-57.7 z" fill="#2443D6"/>
+<text x="399.6750448833034" y="347.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >5.4</text>
+<path d="M330 357 h26.3 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-26.3 z" fill="#111113"/>
+<text x="368.3177737881508" y="372.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >2.6</text>
+<text x="552" y="44" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Your minutes</text>
+<text x="552" y="66" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >per 100 questions, estimated</text>
+<line x1="552.0" y1="88.0" x2="552.0" y2="408.0" stroke="#B9BBC3" stroke-width="1.25" />
+<text x="561" y="164" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<path d="M552 234 h91.9 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-91.9 z" fill="#2443D6"/>
+<text x="655.9469150707134" y="249.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >22</text>
+<path d="M552 259 h139.0 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-139.0 z" fill="#111113"/>
+<text x="703.0" y="274.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >33</text>
+<text x="561" y="360" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >none</text>
+<text x="774" y="44" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >The agent’s tokens</text>
+<text x="774" y="66" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >just asking = 1</text>
+<line x1="774.0" y1="88.0" x2="774.0" y2="408.0" stroke="#B9BBC3" stroke-width="1.25" />
+<path d="M774 136 h63.4 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-63.4 z" fill="#2443D6"/>
+<text x="849.3828302124018" y="151.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >1×</text>
+<path d="M774 161 h63.4 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-63.4 z" fill="#111113"/>
+<text x="849.3828302124018" y="176.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >1×</text>
+<path d="M774 234 h139.0 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-139.0 z" fill="#2443D6"/>
+<text x="925.0" y="249.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >2.1×</text>
+<path d="M774 259 h121.5 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-121.5 z" fill="#111113"/>
+<text x="907.4933673048356" y="274.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >1.9×</text>
+<path d="M774 332 h60.2 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-60.2 z" fill="#2443D6"/>
+<text x="846.1593926046698" y="347.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >0.95×</text>
+<path d="M774 357 h52.5 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-52.5 z" fill="#111113"/>
+<text x="838.4913609028688" y="372.5" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >0.84×</text>
+</svg>

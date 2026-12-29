@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 352" width="1000" height="352" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Wrong answers per 100 questions</title><desc id="desc">Wrong answers per 100 questions. Claude Sonnet: 13.5 on the first answer, 6.6 after one short reply, 5.2 with a full note on every question. Claude Opus: 11.3 on the first answer, 4.6 after one short reply, 2.6 with a full note on every question.</desc>
+<rect width="1000" height="352" fill="#FFFFFF"/>
+<text x="40" y="40" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Wrong answers per 100 questions</text>
+<text x="40" y="78" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Claude Sonnet</text>
+<text x="304" y="111" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="end" >First answer</text>
+<rect x="320" y="94" width="541.6" height="24" rx="3" fill="#B9BBC3" stroke="none" />
+<text x="873.6104363472783" y="112" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >13.5</text>
+<text x="304" y="145" font-size="15.5" fill="#111113" font-weight="600" text-anchor="end" >After one short reply</text>
+<rect x="320" y="128" width="262.7" height="24" rx="3" fill="#2443D6" stroke="none" />
+<text x="594.7080521817362" y="146" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >6.6</text>
+<text x="634.7080521817362" y="145" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >51% fewer</text>
+<text x="304" y="179" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="end" >With a full note on every question</text>
+<rect x="320" y="162" width="206.0" height="24" rx="3" fill="#B9BBC3" stroke="none" />
+<text x="538.0278902384164" y="180" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >5.2</text>
+<text x="40" y="216" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Claude Opus</text>
+<text x="304" y="249" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="end" >First answer</text>
+<rect x="320" y="232" width="453.4" height="24" rx="3" fill="#B9BBC3" stroke="none" />
+<text x="785.4412955465586" y="250" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >11.3</text>
+<text x="304" y="283" font-size="15.5" fill="#111113" font-weight="600" text-anchor="end" >After one short reply</text>
+<rect x="320" y="266" width="182.6" height="24" rx="3" fill="#2443D6" stroke="none" />
+<text x="514.6360773729192" y="284" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >4.6</text>
+<text x="554.6360773729192" y="283" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >60% fewer</text>
+<text x="304" y="317" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="end" >With a full note on every question</text>
+<rect x="320" y="300" width="103.5" height="24" rx="3" fill="#B9BBC3" stroke="none" />
+<text x="435.4637876743136" y="318" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >2.6</text>
+</svg>

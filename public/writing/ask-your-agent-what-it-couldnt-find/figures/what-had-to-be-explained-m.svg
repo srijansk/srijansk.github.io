@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 836" width="400" height="836" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">What people had to add</title><desc id="desc">What 31 corrected questions were about, with an example from the test and one from work. Who or what counts: 12. In the test: Does a driver who finishes a lap behind count as finishing? At work: Is someone on a free trial a customer? Which measure a word means: 8. In the test: “Strongest”: the best overall rating, or the best strength score? At work: “Revenue”: booked, billed or paid? How to do the sum: 6. In the test: “Average monthly consumption”: per customer, or for the whole group? At work: “Churn”: as a share of which customers? Where the line is: 3. In the test: “Older than 55”: from the 55th birthday, or from the 56th? At work: “At risk”: from what point on? Which date: 2. In the test: “The 2010 season”: the one that started that year, or ended? At work: “This year”: calendar or fiscal?</desc>
+<rect width="400" height="836" fill="#FFFFFF"/>
+<text x="16" y="30" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >What had to be explained</text>
+<text x="16" y="52" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >One square per question</text>
+<line x1="16.0" y1="70.0" x2="384.0" y2="70.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="16" y="98" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Who or what counts</text>
+<rect x="16" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="40" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="64" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="88" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="112" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="136" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="160" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="184" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="208" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="232" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="256" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="280" y="110" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<text x="16" y="152" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Test</text>
+<text x="16" y="196" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Work</text>
+<text x="62" y="152" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Does a driver who finishes</text>
+<text x="62" y="172" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >a lap behind count as finishing?</text>
+<text x="62" y="196" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Is someone on a free trial a customer?</text>
+<line x1="16.0" y1="223.0" x2="384.0" y2="223.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="16" y="251" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Which measure a word means</text>
+<rect x="16" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="40" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="64" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="88" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="112" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="136" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="160" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="184" y="263" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<text x="16" y="305" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Test</text>
+<text x="16" y="349" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Work</text>
+<text x="62" y="305" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Strongest”: the best overall rating,</text>
+<text x="62" y="325" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >or the best strength score?</text>
+<text x="62" y="349" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Revenue”: booked, billed or paid?</text>
+<line x1="16.0" y1="376.0" x2="384.0" y2="376.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="16" y="404" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >How to do the sum</text>
+<rect x="16" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="40" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="64" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="88" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="112" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="136" y="416" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<text x="16" y="458" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Test</text>
+<text x="16" y="502" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Work</text>
+<text x="62" y="458" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Average monthly consumption”:</text>
+<text x="62" y="478" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >per customer, or for the whole group?</text>
+<text x="62" y="502" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Churn”: as a share of which customers?</text>
+<line x1="16.0" y1="529.0" x2="384.0" y2="529.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="16" y="557" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Where the line is</text>
+<rect x="16" y="569" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="40" y="569" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="64" y="569" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<text x="16" y="611" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Test</text>
+<text x="16" y="655" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Work</text>
+<text x="62" y="611" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“Older than 55”: from the</text>
+<text x="62" y="631" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >55th birthday, or from the 56th?</text>
+<text x="62" y="655" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“At risk”: from what point on?</text>
+<line x1="16.0" y1="682.0" x2="384.0" y2="682.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="16" y="710" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Which date</text>
+<rect x="16" y="722" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<rect x="40" y="722" width="18" height="18" rx="3" fill="#2443D6" stroke="none" />
+<text x="16" y="764" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Test</text>
+<text x="16" y="808" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >Work</text>
+<text x="62" y="764" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“The 2010 season”: the one that</text>
+<text x="62" y="784" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >started that year, or ended?</text>
+<text x="62" y="808" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >“This year”: calendar or fiscal?</text>
+</svg>
