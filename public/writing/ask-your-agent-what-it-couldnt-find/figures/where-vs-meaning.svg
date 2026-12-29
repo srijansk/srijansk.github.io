@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Accuracy by kind of help, on questions the data could and could not settle</title><desc id="desc">Share of questions answered correctly. Questions the data could not settle: question only Sonnet 14 and Opus 17 of 39, plus where Sonnet 20 and Opus 23 of 39, plus the note Sonnet 33 and Opus 34 of 39, plus both Sonnet 35 and Opus 34 of 39. Questions the data could settle: question only Sonnet 105 and Opus 107 of 117, plus where Sonnet 109 and Opus 109 of 117, plus the note Sonnet 112 and Opus 115 of 117, plus both Sonnet 113 and Opus 112 of 117.</desc>
+<rect width="1000" height="500" fill="#FFFFFF"/>
+<circle cx="46.0" cy="32.0" r="7" fill="#2443D6" />
+<text x="60" y="37" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Claude Sonnet</text>
+<path d="M188 24 l8 8 l-8 8 l-8 -8 z" fill="#111113"/>
+<text x="204" y="37" font-size="15" fill="#2C2D32" font-weight="400" text-anchor="start" >Claude Opus</text>
+<text x="960" y="37" font-size="14" fill="#62646C" font-weight="400" text-anchor="end" >Share answered correctly. Thin line: margin of error (95%)</text>
+<text x="190" y="82" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >39 questions the data couldn’t settle</text>
+<text x="190" y="104" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >as two models judged it</text>
+<line x1="190.0" y1="122.0" x2="190.0" y2="446.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="190" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >0%</text>
+<line x1="277.5" y1="122.0" x2="277.5" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="277.5" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >25%</text>
+<line x1="365.0" y1="122.0" x2="365.0" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="365.0" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >50%</text>
+<line x1="452.5" y1="122.0" x2="452.5" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="452.5" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >75%</text>
+<line x1="540.0" y1="122.0" x2="540.0" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="540" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >100%</text>
+<text x="40" y="167" font-size="16" fill="#111113" font-weight="400" text-anchor="start" >Question only</text>
+<line x1="269.6" y1="149.0" x2="370.5" y2="149.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="315.6" cy="149.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="378.5374788535868" y="154" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >36%</text>
+<line x1="292.6" y1="175.0" x2="396.6" y2="175.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M342.6 166 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="404.58601783917265" y="180" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >44%</text>
+<text x="40" y="245" font-size="16" fill="#111113" font-weight="400" text-anchor="start" >+ where to look</text>
+<line x1="316.7" y1="227.0" x2="421.5" y2="227.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="369.5" cy="227.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="429.4727492590342" y="232" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >51%</text>
+<line x1="342.0" y1="253.0" x2="445.2" y2="253.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M396.4 244 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="453.2231869760983" y="258" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >59%</text>
+<text x="40" y="323" font-size="16" fill="#111113" font-weight="400" text-anchor="start" >+ asker’s note</text>
+<line x1="435.9" y1="305.0" x2="514.6" y2="305.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="486.2" cy="305.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="427.9458054699299" y="310" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >85%</text>
+<line x1="446.5" y1="331.0" x2="520.4" y2="331.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M495.1 322 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="438.5288283682933" y="336" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >87%</text>
+<text x="40" y="401" font-size="16" fill="#111113" font-weight="400" text-anchor="start" >+ both</text>
+<line x1="457.5" y1="383.0" x2="525.8" y2="383.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="504.1" cy="383.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="449.4729445421431" y="388" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >90%</text>
+<line x1="446.5" y1="409.0" x2="520.4" y2="409.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M495.1 400 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="438.5288283682933" y="414" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >87%</text>
+<text x="610" y="82" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >117 questions the data could settle</text>
+<text x="610" y="104" font-size="14" fill="#62646C" font-weight="400" text-anchor="start" >a random sample of the rest</text>
+<line x1="610.0" y1="122.0" x2="610.0" y2="446.0" stroke="#DCDCE0" stroke-width="1.25" />
+<text x="610" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >0%</text>
+<line x1="697.5" y1="122.0" x2="697.5" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="697.5" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >25%</text>
+<line x1="785.0" y1="122.0" x2="785.0" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="785.0" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >50%</text>
+<line x1="872.5" y1="122.0" x2="872.5" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="872.5" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >75%</text>
+<line x1="960.0" y1="122.0" x2="960.0" y2="446.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="960" y="468" font-size="13.5" fill="#62646C" font-weight="400" text-anchor="middle" >100%</text>
+<line x1="900.2" y1="149.0" x2="939.1" y2="149.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="924.1" cy="149.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="892.2380436069195" y="154" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >90%</text>
+<line x1="907.4" y1="175.0" x2="943.5" y2="175.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M930.1 166 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="899.4267378528411" y="180" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >91%</text>
+<line x1="914.8" y1="227.0" x2="947.7" y2="227.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="936.1" cy="227.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="906.799662644368" y="232" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >93%</text>
+<line x1="914.8" y1="253.0" x2="947.7" y2="253.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M936.1 244 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="906.799662644368" y="258" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >93%</text>
+<line x1="926.3" y1="305.0" x2="953.6" y2="305.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="945.0" cy="305.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="918.3461783335256" y="310" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >96%</text>
+<line x1="938.9" y1="331.0" x2="958.4" y2="331.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M954.0 322 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="930.9330532551281" y="336" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >98%</text>
+<line x1="930.4" y1="383.0" x2="955.3" y2="383.0" stroke="#2443D6" stroke-width="1.5" opacity=".38"/>
+<circle cx="948.0" cy="383.0" r="7.5" fill="#2443D6" stroke="#fff" stroke-width="2"/>
+<text x="922.383308428332" y="388" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >97%</text>
+<line x1="926.3" y1="409.0" x2="953.6" y2="409.0" stroke="#111113" stroke-width="1.5" opacity=".38"/>
+<path d="M945.0 400 l9 9 l-9 9 l-9 -9 z" fill="#111113" stroke="#fff" stroke-width="2"/>
+<text x="918.3461783335256" y="414" font-size="15" fill="#111113" font-weight="600" text-anchor="end" >96%</text>
+</svg>

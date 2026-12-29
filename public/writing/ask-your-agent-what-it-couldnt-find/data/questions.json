@@ -1,0 +1,3811 @@
+[
+ {
+  "id": "28",
+  "database": "california_schools",
+  "question": "Consider the average difference between K-12 enrollment and 15-17 enrollment of schools that are locally funded, list the names and DOC type of schools which has a difference above this average.",
+  "askers_note": "Difference between K-12 enrollment and 15-17 enrollment can be computed by \"Enrollment (K-12)\" - \"Enrollment (Ages 5-17)\"",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "Enrollment (Ages 5-17)",
+    "Enrollment (K-12)"
+   ],
+   "schools": [
+    "CDSCode",
+    "DOCType",
+    "FundingType",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT T2.School, T2.DOCType FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.\"Enrollment (K-12)\" - T1.\"Enrollment (Ages 5-17)\") > (SELECT AVG(T3.\"Enrollment (K-12)\" - T3.\"Enrollment (Ages 5-17)\") FROM frpm AS T3 INNER JOIN schools AS T4 ON T3.CDSCode = T4.CDSCode WHERE T4.FundingType = 'Locally funded')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Only Ages 5-17 column fits; subtraction is obvious.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Enrollment columns are evident; 15-17 is an evident typo for 5-17"
+ },
+ {
+  "id": "77",
+  "database": "california_schools",
+  "question": "Which schools served a grade span of Kindergarten to 9th grade in the county of Los Angeles and what is its Percent (%) Eligible FRPM (Ages 5-17)?",
+  "askers_note": "Percent (%) Eligible FRPM (Ages 5-17) can be acquired by \"FRPM Count (Ages 5-17)\" / \"Enrollment (Ages 5-17)\" * 100",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "Enrollment (Ages 5-17)",
+    "FRPM Count (Ages 5-17)"
+   ],
+   "schools": [
+    "CDSCode",
+    "County",
+    "GSserved",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT T2.School, T1.\"FRPM Count (Ages 5-17)\" * 100 / T1.\"Enrollment (Ages 5-17)\" FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Los Angeles' AND T2.GSserved = 'K-9'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and calculation clear from question and docs.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Percent is a column and simple ratio"
+ },
+ {
+  "id": "82",
+  "database": "california_schools",
+  "question": "What is the grade span offered in the school with the highest longitude?",
+  "askers_note": "the highest longitude refers to the school with the maximum absolute longitude value.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "schools": [
+    "GSoffered",
+    "Longitude",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT GSoffered FROM schools WHERE school is not null ORDER BY ABS(longitude) DESC LIMIT 1",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Using absolute longitude reverses the plain reading of highest.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Absolute longitude contradicts plain maximum; gives a different school"
+ },
+ {
+  "id": "72",
+  "database": "california_schools",
+  "question": "How many students from the ages of 5 to 17 are enrolled at State Special School schools in Fremont for the 2014-2015 academic year?",
+  "askers_note": "State Special School means EdOpsCode = 'SSS'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "Academic Year",
+    "CDSCode",
+    "Enrollment (Ages 5-17)"
+   ],
+   "schools": [
+    "CDSCode",
+    "City",
+    "EdOpsCode",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT SUM(T1.\"Enrollment (Ages 5-17)\") \nFROM frpm AS T1 \nINNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode\nWHERE T2.EdOpsCode = 'SSS' AND T2.City = 'Fremont' AND T1.\"Academic Year\" BETWEEN 2014 AND 2015 AND T2.school is not NULL",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "All candidate special-school codes give the same schools.",
+  "opus_said": "FINDABLE",
+  "opus_why": "SSS documented; DOC and SOC codes give same schools"
+ },
+ {
+  "id": "62",
+  "database": "california_schools",
+  "question": "What is the total number of non-chartered schools in the county of Los Angeles with a percent (%) of eligible free meals for K-12 that is less than 0.18%?",
+  "askers_note": "non-chartered schools refer to schools whose Charter = 0; percent of eligible free rate for K-12 = \"Free Meal Count (K-12)\" * 100 / \"Enrollment (K-12)\"",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "Enrollment (K-12)",
+    "Free Meal Count (K-12)"
+   ],
+   "schools": [
+    "CDSCode",
+    "Charter",
+    "County",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T2.School) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Los Angeles' AND T2.Charter = 0 AND CAST(T1.\"Free Meal Count (K-12)\" AS REAL) * 100 / T1.\"Enrollment (K-12)\" < 0.18",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Charter code documented; standard percentage.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Charter code documented; percent scaling is standard"
+ },
+ {
+  "id": "79",
+  "database": "california_schools",
+  "question": "Between San Diego and Santa Barbara, which county offers the most number of schools that does not offer physical building? Indicate the amount.",
+  "askers_note": "'Does not offer physical building' means Virtual = F in the database.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "schools": [
+    "County",
+    "Virtual"
+   ]
+  },
+  "reference_sql": "SELECT County, COUNT(Virtual) FROM schools WHERE (County = 'San Diego' OR County = 'Santa Barbara') AND Virtual = 'F' GROUP BY County ORDER BY COUNT(Virtual) DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and calculation clear from question and docs.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs define F as having no physical building"
+ },
+ {
+  "id": "11",
+  "database": "california_schools",
+  "question": "Please list the codes of the schools with a total enrollment of over 500.",
+  "askers_note": "Total enrollment can be represented by \"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\"",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "Enrollment (Ages 5-17)",
+    "Enrollment (K-12)"
+   ],
+   "schools": [
+    "CDSCode",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT T2.CDSCode\nFROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode \nWHERE T2.\"Enrollment (K-12)\" + T2.\"Enrollment (Ages 5-17)\" > 500\nAND School is  not NULL",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Adding overlapping age and K-12 enrollments is an unguessable formula.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Summing two overlapping enrollment columns is not documented; either column plausible"
+ },
+ {
+  "id": "25",
+  "database": "california_schools",
+  "question": "Name schools in Riverside which the average of average math score for SAT is greater than 400, along with the funding type of these schools?",
+  "askers_note": "Average of average math = sum(average math scores) / count(schools), in Riverside refers to \"District Name\" LIKE 'Riverside%'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "AvgScrMath",
+    "cds",
+    "rtype",
+    "sname"
+   ],
+   "schools": [
+    "CDSCode",
+    "District",
+    "FundingType"
+   ]
+  },
+  "reference_sql": "SELECT s.`sname`,\n       sc.`FundingType`\nFROM satscores AS s\nJOIN schools  AS sc\n  ON s.`cds` = sc.`CDSCode`\nWHERE sc.`District` LIKE 'Riverside%'   AND s.rtype = 'S'\nGROUP BY s.`sname`, sc.`FundingType`\nHAVING AVG(s.`AvgScrMath`) > 400;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Riverside could mean county, city or district; note picks district.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Riverside as district name rather than county changes the schools"
+ },
+ {
+  "id": "45",
+  "database": "california_schools",
+  "question": "What is the average writing score of each of the schools managed by Ricci Ulrich? List the schools and the corresponding average writing scores.",
+  "askers_note": "Usually, administrators manage the school stuff.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "AvgScrWrite",
+    "cds"
+   ],
+   "schools": [
+    "AdmFName1",
+    "AdmLName1",
+    "CDSCode",
+    "School"
+   ]
+  },
+  "reference_sql": "SELECT T2.School, T1.AvgScrWrite FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.AdmFName1 = 'Ricci' AND T2.AdmLName1 = 'Ulrich'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and codes are clear from documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Administrator name columns documented"
+ },
+ {
+  "id": "23",
+  "database": "california_schools",
+  "question": "List the names of schools with more than 30 difference in enrollements between K-12 and ages 5-17? Please also give the full street adress of the schools.",
+  "askers_note": "Diffrence in enrollement = \"Enrollment (K-12)\" - \"Enrollment (Ages 5-17)\", school name = \"School\"",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "Enrollment (Ages 5-17)",
+    "Enrollment (K-12)"
+   ],
+   "schools": [
+    "CDSCode",
+    "School",
+    "Street"
+   ]
+  },
+  "reference_sql": "SELECT T1.School, T1.Street FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.\"Enrollment (K-12)\" - T2.\"Enrollment (Ages 5-17)\" > 30 AND T1.School is not NULL",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns are named; difference direction is natural.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Plain difference of two named columns; never negative beyond 30"
+ },
+ {
+  "id": "39",
+  "database": "california_schools",
+  "question": "What is the average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980?",
+  "askers_note": "between 1/1/1980 and 12/31/1980 means the year = 1980",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "NumTstTakr",
+    "cds"
+   ],
+   "schools": [
+    "CDSCode",
+    "County",
+    "OpenDate"
+   ]
+  },
+  "reference_sql": "SELECT AVG(T1.NumTstTakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE strftime('%Y', T2.OpenDate) = '1980' AND T2.County = 'Fresno'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and codes are clear from documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Date range already fixed by the question"
+ },
+ {
+  "id": "26",
+  "database": "california_schools",
+  "question": "State the names and full communication address of high schools in Monterey which has more than 800 free or reduced price meals for ages 5-17?",
+  "askers_note": "Full communication address should include Street, City, State and zip code if any.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "frpm": [
+    "CDSCode",
+    "FRPM Count (Ages 5-17)",
+    "School Name",
+    "School Type"
+   ],
+   "schools": [
+    "CDSCode",
+    "City",
+    "County",
+    "School",
+    "State",
+    "Street",
+    "Zip"
+   ]
+  },
+  "reference_sql": "SELECT T1.\"School Name\", T2.Street, T2.City, T2.State, T2.Zip\nFROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode \nWHERE T2.County = 'Monterey' AND T1.\"FRPM Count (Ages 5-17)\" > 800 AND T1.\"School Type\" = 'High Schools (Public)' AND T2.School is not NULL",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and codes are clear from documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Full address components are common knowledge"
+ },
+ {
+  "id": "41",
+  "database": "california_schools",
+  "question": "List the names of virtual schools that are among the top 5 in their respective counties based on average reading scores.",
+  "askers_note": "Exclusively virtual refers to Virtual = 'F'; respective counties means PARTITION BY County; name refers to schools.School",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "AvgScrRead",
+    "cds",
+    "cname",
+    "rtype"
+   ],
+   "schools": [
+    "CDSCode",
+    "School",
+    "Virtual"
+   ]
+  },
+  "reference_sql": "WITH ranked AS (\n  SELECT s.`School`,\n         s.`Virtual`,\n         sc.`cname`,\n         RANK() OVER (PARTITION BY sc.`cname` ORDER BY sc.`AvgScrRead` DESC) AS rnk\n  FROM `schools` s\n  JOIN `satscores` sc ON s.`CDSCode` = sc.`cds`\n  WHERE sc.`AvgScrRead` IS NOT NULL AND rtype = 'S'\n)\nSELECT DISTINCT `School`\nFROM ranked\nWHERE `Virtual` = 'F'\n  AND rnk <= 5;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Virtual code F documented; rest follows question.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Virtual has F and P values; note picks exclusively virtual only"
+ },
+ {
+  "id": "40",
+  "database": "california_schools",
+  "question": "What is the telephone number for the school with the lowest average score in reading in Fresno Unified?",
+  "askers_note": "Fresno Unified is a name of district;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "AvgScrRead",
+    "cds",
+    "rtype"
+   ],
+   "schools": [
+    "CDSCode",
+    "District",
+    "Phone"
+   ]
+  },
+  "reference_sql": "SELECT T2.Phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.District = 'Fresno Unified' AND T1.AvgScrRead IS NOT NULL AND rtype = 'S'  ORDER BY T1.AvgScrRead ASC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and codes are clear from documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Fresno Unified visible as a district name"
+ },
+ {
+  "id": "17",
+  "database": "california_schools",
+  "question": "Rank schools by their average score in Writing where the score is greater than 499, showing their charter numbers, average score, and rank.",
+  "askers_note": "Valid charter number means the number is not null",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "satscores": [
+    "AvgScrWrite",
+    "cds",
+    "rtype"
+   ],
+   "schools": [
+    "CDSCode",
+    "CharterNum"
+   ]
+  },
+  "reference_sql": "SELECT CharterNum, AvgScrWrite, \nRANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank \nFROM schools AS T1  INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds \nWHERE T2.AvgScrWrite > 499 AND CharterNum is not null AND rtype = 'S'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and calculation clear from question and docs.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Dropping null charter numbers removes most rows; question never says so"
+ },
+ {
+  "id": "468",
+  "database": "card_games",
+  "question": "What is the Simplified Chinese translation of the name of the set \"Eighth Edition\"?",
+  "askers_note": "Eighth Edition is the name of card set which refers to name = 'Eighth Edition'; Simplified Chinese refers to language = 'Chinese Simplified'; translation of the name refers to translation",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "set_translations": [
+    "language",
+    "setCode",
+    "translation"
+   ],
+   "sets": [
+    "code",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT T2.translation FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.code WHERE T1.name = 'Eighth Edition' AND T2.language = 'Chinese Simplified'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct translation lookup"
+ },
+ {
+  "id": "341",
+  "database": "card_games",
+  "question": "What are the borderless card ids available without powerful foils?",
+  "askers_note": "borderless' refers to borderColor; powerful foils refers to cardKingdomFoilId paired with cardKingdomId are not null",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "borderColor",
+    "cardKingdomFoilId",
+    "cardKingdomId",
+    "id"
+   ]
+  },
+  "reference_sql": "SELECT id FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Powerful foil rule is in the column documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs define powerful foils through the two Card Kingdom ids"
+ },
+ {
+  "id": "407",
+  "database": "card_games",
+  "question": "Lists all types of cards in German.",
+  "askers_note": "German refer to language; all types refer to the subtypes, supertypes; subtypes is not null AND supertypes is not null",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "subtypes",
+    "supertypes",
+    "uuid"
+   ],
+   "foreign_data": [
+    "language",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT T1.subtypes, T1.supertypes FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.language = 'German' AND T1.subtypes IS NOT NULL AND T1.supertypes IS NOT NULL",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Picks subtypes/supertypes over plausible German foreign_data.type column.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "All types with both non-null is an unstated filter"
+ },
+ {
+  "id": "416",
+  "database": "card_games",
+  "question": "What percentage of cards without power are in French?",
+  "askers_note": "in French refers to language = 'French'; cards without power refers to power IS NULL OR power = '*'; percentage = DIVIDE(COUNT(language = 'French' and power is NULL or power = '*'), COUNT( power is NULL or power = '*'))*100",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "id",
+    "power",
+    "uuid"
+   ],
+   "foreign_data": [
+    "language",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.language = 'French' THEN T1.id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T1.id) FROM cards AS T1 LEFT JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.power IS NULL OR T1.power = '*'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Docs say null or * means unknown power.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Counting '*' as without power is not obvious"
+ },
+ {
+  "id": "345",
+  "database": "card_games",
+  "question": "For artifact type of cards that do not have multiple faces on the same card, state its legalities status for vintage play format.",
+  "askers_note": "Artifact type of cards refers to types = 'Artifact'; card does not have multiple faces on the same card refers to side is NULL'; vintage play format refers to format = 'vintage';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "side",
+    "type",
+    "uuid"
+   ],
+   "legalities": [
+    "format",
+    "status",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.type = 'Artifact' AND T2.format = 'vintage' AND T1.side IS NULL",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Columns and empty side meaning are documented.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Exact 'Artifact' versus including artifact creatures changes results"
+ },
+ {
+  "id": "528",
+  "database": "card_games",
+  "question": "List the names of all the cards in the set Hour of Devastation and find the formats in which these cards are legal.",
+  "askers_note": "the set Hour of Devastation refers to set.name = 'Hour of Devastation'; names of all the cards in the set refers to cards.name; legal cards refers to status = 'Legal'; the formats refers to format",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "name",
+    "setCode",
+    "uuid"
+   ],
+   "legalities": [
+    "format",
+    "status",
+    "uuid"
+   ],
+   "sets": [
+    "code",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.name , CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setCode IN ( SELECT code FROM sets WHERE name = 'Hour of Devastation' )",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct set, format and Legal status mapping"
+ },
+ {
+  "id": "408",
+  "database": "card_games",
+  "question": "How many unknown power cards contain info about the triggered ability",
+  "askers_note": "unknown power cards refers to power is null or power = '*'; contain info about the triggered ability refers to ruling contains 'triggered ability'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "id",
+    "power",
+    "uuid"
+   ],
+   "rulings": [
+    "text",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT Count(DISTINCT T1.id) FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power = '*') AND T2.text LIKE '%triggered ability%'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Could be card text, keywords or rulings; note picks rulings"
+ },
+ {
+  "id": "391",
+  "database": "card_games",
+  "question": "Among the Artifact cards, which are black color and comes with foreign languague translation?",
+  "askers_note": "Artifact card refers to originalType = 'Artifact'; black color refers to colors = 'B'; foreign language refers to language in foreign_data",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "colors",
+    "name",
+    "originalType",
+    "uuid"
+   ],
+   "foreign_data": [
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.originalType = 'Artifact' AND T1.colors = 'B'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Choosing originalType over types for artifact cards is not guessable.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Exact originalType versus types/type column changes the cards returned"
+ },
+ {
+  "id": "377",
+  "database": "card_games",
+  "question": "How many cards with original type of \"Summon - Angel\" have subtype other than \"Angel\"?",
+  "askers_note": "subtype other than Angel refers to subtypes != 'Angel';",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "cards": [
+    "id",
+    "originalType",
+    "subtypes"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(id) FROM cards WHERE originalType = 'Summon - Angel' AND subtypes != 'Angel'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Literal comparison on subtypes column"
+ },
+ {
+  "id": "358",
+  "database": "card_games",
+  "question": "What is the border color of card \"Ancestor's Chosen\"?",
+  "askers_note": "name of card = 'Ancestor''s Chosen' ;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "borderColor",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct name and borderColor lookup"
+ },
+ {
+  "id": "440",
+  "database": "card_games",
+  "question": "Which foreign language used by \"A Pedra Fellwar\"?",
+  "askers_note": "\"A Pedra Fellwar\" refers to name = 'A Pedra Fellwar'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "foreign_data": [
+    "language",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT language FROM foreign_data WHERE name = 'A Pedra Fellwar'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to documented columns and visible values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Name lookup in foreign_data gives language"
+ },
+ {
+  "id": "352",
+  "database": "card_games",
+  "question": "Calculate the percentage of the cards availabe in Chinese Simplified.",
+  "askers_note": "Chinese Simplified' is the language; percentage = Divide(Sum(id where language = 'Chinese Simplified'), Count(id)) *100",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "id",
+    "uuid"
+   ],
+   "foreign_data": [
+    "language",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.language = 'Chinese Simplified' THEN T1.id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T1.id) FROM cards AS T1 LEFT JOIN foreign_data AS T2 ON T1.uuid = T2.uuid",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Language value in data; standard percentage"
+ },
+ {
+  "id": "349",
+  "database": "card_games",
+  "question": "Name the card with the most ruling information and its artist. Also state if the card is a promotional printing.",
+  "askers_note": "with the most ruling information refers to Max(count(rulings.uuid)); the card is the promotional printing refers to isPromo = 1;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "artist",
+    "isPromo",
+    "name",
+    "uuid"
+   ],
+   "rulings": [
+    "id",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT c.name, c.artist, c.isPromo FROM cards c INNER JOIN (SELECT uuid FROM rulings GROUP BY uuid HAVING COUNT(id) = ( SELECT MAX(ruling_count) FROM ( SELECT COUNT(id) as ruling_count FROM rulings GROUP BY uuid ) ) ) AS max_rulings ON c.uuid = max_rulings.uuid;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Count of rulings and isPromo are evident"
+ },
+ {
+  "id": "466",
+  "database": "card_games",
+  "question": "Among the cards in the set \"Hauptset Zehnte Edition\", how many of them are designed by Adam Rex?",
+  "askers_note": "card set \"Hauptset Zehnte Edition\" refers to translation = 'Hauptset Zehnte Edition'; designed by Adam refers to artist = 'Adam Rex'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "artist",
+    "id",
+    "setCode"
+   ],
+   "set_translations": [
+    "setCode",
+    "translation"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition' AND T1.artist = 'Adam Rex'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to clearly named, documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Translation and artist columns are plain"
+ },
+ {
+  "id": "422",
+  "database": "card_games",
+  "question": "What is the language of the card with the multiverse number 149934?",
+  "askers_note": "multiverse number 149934 refers to multiverseid = 149934;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "foreign_data": [
+    "language",
+    "multiverseid"
+   ]
+  },
+  "reference_sql": "SELECT language FROM foreign_data WHERE multiverseid = 149934",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to documented columns and visible values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "multiverseid column named directly"
+ },
+ {
+  "id": "530",
+  "database": "card_games",
+  "question": "List all the frame styles and cards Allen Williams worked on and add a YES/NO if the card is banned.",
+  "askers_note": "frame styles refers to frameVersion; cards Allen Williams worked on refers to artist = 'Allen Williams'; banned cards refers to status = 'Banned'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "cards": [
+    "artist",
+    "frameVersion",
+    "name",
+    "uuid"
+   ],
+   "legalities": [
+    "status",
+    "uuid"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T1.frameVersion, T1.name, IIF(T2.status = 'Banned', 'YES', 'NO') FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.artist = 'Allen Williams'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Maps words to documented columns and visible values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "frameVersion documented as frame style; artist and status clear"
+ },
+ {
+  "id": "557",
+  "database": "codebase_community",
+  "question": "Among posts that have an owner and a score greater than 5, what is the percentage of them being owned by an elder user?",
+  "askers_note": "score of over 5 refers to Score > 5; elder user refers to Age > 65; percentage = Divide (Count(Id where Age>65), Count(Id)) * 100; have an owner refers to post.OwnerUserId in table users",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "posts": [
+    "Id",
+    "OwnerUserId",
+    "Score"
+   ],
+   "users": [
+    "Age",
+    "Id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(IIF(T2.Age > 65, 1, 0)) AS REAL) * 100 / COUNT(T1.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Elder age range documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Elder documented as over 65"
+ },
+ {
+  "id": "704",
+  "database": "codebase_community",
+  "question": "What is the excerpt post ID and wiki post ID of the tag named sample?",
+  "askers_note": "tag named sample refers to TagName = 'sample';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "tags": [
+    "ExcerptPostId",
+    "TagName",
+    "WikiPostId"
+   ]
+  },
+  "reference_sql": "SELECT ExcerptPostId, WikiPostId FROM tags WHERE TagName = 'sample'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data make the mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "TagName and post ID columns documented"
+ },
+ {
+  "id": "694",
+  "database": "codebase_community",
+  "question": "Provide the text of the latest 10 comments to the post with the title 'Analysing wind data with R' and the display name of the user who left it.",
+  "askers_note": "the latest comment refers to MAX(CreationDate);",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "comments": [
+    "CreationDate",
+    "PostId",
+    "Text",
+    "UserId"
+   ],
+   "posts": [
+    "Id",
+    "Title"
+   ],
+   "users": [
+    "DisplayName",
+    "Id"
+   ]
+  },
+  "reference_sql": "SELECT c.Text, u.DisplayName\nFROM comments c JOIN posts p ON c.PostId = p.Id LEFT JOIN users u ON c.UserId = u.Id \nWHERE p.Title = 'Analysing wind data with R' ORDER BY c.CreationDate DESC LIMIT 10;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Latest means newest CreationDate"
+ },
+ {
+  "id": "572",
+  "database": "codebase_community",
+  "question": "How many views did the post titled 'Integration of Weka and/or RapidMiner into Informatica PowerCenter/Developer' get?",
+  "askers_note": "\"Integration of Weka and/or RapidMiner into Informatica PowerCenter/Developer\" is the Title of post; views refers to ViewCount",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "posts": [
+    "Title",
+    "ViewCount"
+   ]
+  },
+  "reference_sql": "SELECT ViewCount FROM posts WHERE Title = 'Integration of Weka and/or RapidMiner into Informatica PowerCenter/Developer'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "ViewCount and title are plain"
+ },
+ {
+  "id": "687",
+  "database": "codebase_community",
+  "question": "How many comments were added to the post with the highest score?",
+  "askers_note": "the highest score refers to MAX(Score);",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "comments": [
+    "Id",
+    "PostId"
+   ],
+   "posts": [
+    "Id",
+    "Score"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T2.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.PostId GROUP BY T1.Id ORDER BY T1.Score DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data make the mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Highest Score is direct"
+ },
+ {
+  "id": "581",
+  "database": "codebase_community",
+  "question": "Who is the owner of the post titled 'Open source tools for visualizing multi-dimensional data?'",
+  "askers_note": "'Open source tools for visualizing multi-dimensional data?' is the Title of Post; owner refers to DisplayName;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "posts": [
+    "OwnerUserId",
+    "Title"
+   ],
+   "users": [
+    "DisplayName",
+    "Id"
+   ]
+  },
+  "reference_sql": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Open source tools for visualizing multi-dimensional data?'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Title to owner display name"
+ },
+ {
+  "id": "586",
+  "database": "codebase_community",
+  "question": "Which user added a bounty amount of 50 to the post title mentioning variance?",
+  "askers_note": "bounty amount of 50 refers to BountyAmount = 50; user refers to DisplayName; title mentioning variance refers to Title include 'variance'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "posts": [
+    "Id",
+    "Title"
+   ],
+   "users": [
+    "DisplayName",
+    "Id"
+   ],
+   "votes": [
+    "BountyAmount",
+    "PostId",
+    "UserId"
+   ]
+  },
+  "reference_sql": "SELECT T3.DisplayName FROM posts AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.PostId INNER JOIN users AS T3 ON T3.Id = T2.UserId WHERE T2.BountyAmount = 50 AND T1.Title LIKE '%variance%'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data make the mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "BountyAmount and Title columns clear"
+ },
+ {
+  "id": "604",
+  "database": "codebase_community",
+  "question": "What is the average of the up votes and the average user age for users creating more than 10 posts?",
+  "askers_note": "creating more than 10 post refers to Count (UserId) > 10; average of the up votes = Divide (Sum(UpVotes), Count (UserId)); average age = Divide (Sum(Age), Count(UserId))",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "posts": [
+    "OwnerUserId"
+   ],
+   "users": [
+    "Age",
+    "Id",
+    "UpVotes"
+   ]
+  },
+  "reference_sql": "SELECT AVG(T1.UpVotes), AVG(T1.Age) FROM users AS T1 INNER JOIN ( SELECT OwnerUserId, COUNT(*) AS post_count FROM posts GROUP BY OwnerUserId HAVING post_count > 10) AS T2 ON T1.Id = T2.OwnerUserId",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard averages on named columns"
+ },
+ {
+  "id": "672",
+  "database": "codebase_community",
+  "question": "Among the users located in United Kingdom, how many users have at least one post with a favorite amount of 4 or more?",
+  "askers_note": "favorite amount of 4 or more refers to FavoriteCount > = 4; Location LIKE '%United Kingdom%';",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "posts": [
+    "FavoriteCount",
+    "OwnerUserId"
+   ],
+   "users": [
+    "Id",
+    "Location"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT u.Id)\nFROM `users` u\nJOIN `posts` p ON p.`OwnerUserId` = u.`Id`\nWHERE u.`Location` LIKE '%United Kingdom%'\n  AND p.`FavoriteCount` >= 4;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "FavoriteCount explicit; locations visible in data"
+ },
+ {
+  "id": "598",
+  "database": "codebase_community",
+  "question": "What is the percentage difference of student badges given during 2010 and 2011?",
+  "askers_note": "student badges refers to badge's name = 'Student'; during 2010 refers to Year(Date) = 2010; during 2011 refers to Year(Date) = 2011; percentage difference = Subtract (Divide(Count(Name where Year(Date) = 2010), Count (Name)) *100, Divide(Count(Name where Year(Date) = 2011), Count(Name)) * 100)",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "badges": [
+    "Date",
+    "Id",
+    "Name"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(IIF(STRFTIME('%Y', Date) = '2010', 1, 0)) AS REAL) * 100 / COUNT(Id) - CAST(SUM(IIF(STRFTIME('%Y', Date) = '2011', 1, 0)) AS REAL) * 100 / COUNT(Id) FROM badges WHERE Name = 'Student'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Percentage difference formula has several versions; note picks one.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Percentage difference as difference of shares; other formulas equally plausible"
+ },
+ {
+  "id": "678",
+  "database": "codebase_community",
+  "question": "Which post by Harvey Motulsky has the most views? Please give the id and title of this post.",
+  "askers_note": "DisplayName = 'Harvey Motulsky'; the most views refer to MAX(ViewCount);",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "posts": [
+    "Id",
+    "OwnerUserId",
+    "Title",
+    "ViewCount"
+   ],
+   "users": [
+    "DisplayName",
+    "Id"
+   ]
+  },
+  "reference_sql": "SELECT T2.Id, T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'Harvey Motulsky' ORDER BY T2.ViewCount DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data make the mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "ViewCount and DisplayName clear"
+ },
+ {
+  "id": "576",
+  "database": "codebase_community",
+  "question": "Name the user that commented 'thank you user93!'",
+  "askers_note": "\"thank you user93\" is the Text of comment; user refers to DisplayName",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "comments": [
+    "Text",
+    "UserId"
+   ],
+   "users": [
+    "DisplayName",
+    "Id"
+   ]
+  },
+  "reference_sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T2.Text = 'thank you user93!'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Direct column mapping or standard calculation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Comment text to user display name"
+ },
+ {
+  "id": "1515",
+  "database": "debit_card_specializing",
+  "question": "What segment did the customer have at 2012/8/23 21:20:00?",
+  "askers_note": "'2012/8/23' can be represented by '2012-08-23'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "CustomerID",
+    "Segment"
+   ],
+   "transactions_1k": [
+    "CustomerID",
+    "Date",
+    "Time"
+   ]
+  },
+  "reference_sql": "SELECT T2.Segment FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.date = '2012-08-23' AND T1.time = '21:20:00'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Only date formatting is stated"
+ },
+ {
+  "id": "1525",
+  "database": "debit_card_specializing",
+  "question": "What percentage of customers who made at least one transaction on 2012-08-25 used EUR on that date?",
+  "askers_note": "'2012/8/25' can be represented by '2012-08-25'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "CustomerID"
+   ],
+   "transactions_1k": [
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT IIF(T2.Currency = 'EUR', T1.CustomerID, NULL)) AS FLOAT) * 100 / COUNT(DISTINCT T1.CustomerID) FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Date = '2012-08-25'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Only date formatting is stated"
+ },
+ {
+  "id": "1514",
+  "database": "debit_card_specializing",
+  "question": "What kind of currency did the customer paid at 16:25:00 in 2012/8/24?",
+  "askers_note": "'2012/8/24' can be represented by '2012-08-24';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "CustomerID"
+   ],
+   "gasstations": [
+    "GasStationID"
+   ],
+   "transactions_1k": [
+    "CustomerID",
+    "Date",
+    "GasStationID",
+    "Time"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T3.Currency FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID INNER JOIN customers AS T3 ON T1.CustomerID = T3.CustomerID WHERE T1.Date = '2012-08-24' AND T1.Time = '16:25:00'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Only date formatting is stated"
+ },
+ {
+  "id": "1483",
+  "database": "debit_card_specializing",
+  "question": "How much did customer 6 consume in total between August and November 2013?",
+  "askers_note": "Between August And November 2013 refers to Between 201308 And 201311; The first 4 strings of the Date values in the yearmonth table can represent year; The 5th and 6th string of the date can refer to month.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date BETWEEN '201308' AND '201311'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date format, codes and arithmetic visible or standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Date range format visible"
+ },
+ {
+  "id": "1481",
+  "database": "debit_card_specializing",
+  "question": "What is the difference in the annual average consumption of the customers with the least amount of consumption paid in CZK for 2013 between SME and LAM, LAM and KAM, and KAM and SME?",
+  "askers_note": "annual average consumption of customer with the lowest consumption in each segment = total consumption per year / the number of customer with lowest consumption in each segment; Difference in annual average = SME's annual average - LAM's annual average; Difference in annual average = LAM's annual average - KAM's annual average; Year 2013 can be presented as Between 201301 And 201312; The first 4 strings of the Date values in the yearmonth table can represent year.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "CustomerID",
+    "Segment"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "WITH customer_consumption AS (SELECT c.Segment, c.CustomerID, SUM(ym.Consumption) AS TotalConsumption, COUNT(DISTINCT ym.CustomerID) AS CustomerCount FROM customers AS c JOIN yearmonth AS ym ON c.CustomerID = ym.CustomerID WHERE ym.Date BETWEEN '201301' AND '201312' AND c.Currency = 'CZK' GROUP BY c.Segment, c.CustomerID), customer_average_consumption AS (SELECT Segment, TotalConsumption, CAST(TotalConsumption AS REAL) / CustomerCount AS AnnualAverageConsumption FROM customer_consumption), segment_min_consumption AS (SELECT Segment, MIN(TotalConsumption) LeastConsumptionCustomer FROM customer_average_consumption GROUP BY Segment), segment_min_consumption_avg AS (SELECT T1.Segment, T2.AnnualAverageConsumption FROM segment_min_consumption T1 JOIN customer_average_consumption T2 ON T1.Segment = T2.Segment AND T1.LeastConsumptionCustomer = T2.TotalConsumption) SELECT SUM(IIF(Segment = 'SME', AnnualAverageConsumption, 0)) - SUM(IIF(Segment = 'LAM', AnnualAverageConsumption, 0)), SUM(IIF(Segment = 'LAM', AnnualAverageConsumption, 0)) - SUM(IIF(Segment = 'KAM', AnnualAverageConsumption, 0)), SUM(IIF(Segment = 'KAM', AnnualAverageConsumption, 0)) - SUM(IIF(Segment = 'SME', AnnualAverageConsumption, 0)) FROM segment_min_consumption_avg",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Lowest-consumption annual average formula is idiosyncratic and ambiguous.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Convoluted average over minimum-consumption customers has several possible readings"
+ },
+ {
+  "id": "1521",
+  "database": "debit_card_specializing",
+  "question": "For all the transactions happened during 8:00-9:00 in 2012/8/26, how many happened in CZE?",
+  "askers_note": "Czech Republic can be represented as the Country value in the gasstations table is 'CZE'; '2012/8/26' can be represented by '2012-08-26'; during 8:00-9:00 can be represented as Time BETWEEN '08:00:00' AND '09:00:00'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "gasstations": [
+    "Country",
+    "GasStationID"
+   ],
+   "transactions_1k": [
+    "Date",
+    "GasStationID",
+    "Time",
+    "TransactionID"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.TransactionID) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date = '2012-08-26' AND T1.Time BETWEEN '08:00:00' AND '09:00:00' AND T2.Country = 'CZE'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "CZE visible; time range given in question"
+ },
+ {
+  "id": "1501",
+  "database": "debit_card_specializing",
+  "question": "Please list the countries of the gas stations with transactions taken place in August, 2012.",
+  "askers_note": "August 2012 refers to Date like '2012-08-%'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "gasstations": [
+    "Country",
+    "GasStationID"
+   ],
+   "transactions_1k": [
+    "Date",
+    "GasStationID"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.Country FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date LIKE '2012-08-%'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Only date formatting for August 2012"
+ },
+ {
+  "id": "1473",
+  "database": "debit_card_specializing",
+  "question": "What was the average monthly consumption of customers in SME for the year 2013?",
+  "askers_note": "Average Monthly consumption = AVG(SUM(Consumption) by CustomerID) / 12; Year 2013 can be presented as Between 201301 And 201312; The first 4 strings of the Date values in the yearmonth table can represent year.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "CustomerID",
+    "Segment"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT AVG(TotalConsumption) / 12 FROM (SELECT SUM(T2.Consumption) AS TotalConsumption FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE SUBSTR(T2.Date, 1, 4) = '2013' AND T1.Segment = 'SME' GROUP BY T1.CustomerID)",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Average monthly consumption has several versions; note picks one.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Per-customer sum over 12 differs from mean of monthly records"
+ },
+ {
+  "id": "1505",
+  "database": "debit_card_specializing",
+  "question": "Among customers who paid in euros, how many have at least one month with consumption over 1000?",
+  "askers_note": "Pays in euro = Currency = 'EUR'.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "CustomerID"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.CustomerID) FROM yearmonth AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T2.Currency = 'EUR' AND T1.Consumption > 1000.00",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date format, codes and arithmetic visible or standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "EUR currency visible in data"
+ },
+ {
+  "id": "1486",
+  "database": "debit_card_specializing",
+  "question": "How much more SMEs pay in Czech koruna than in euros?",
+  "askers_note": "Amount of more SMEs = Total of SMEs pay using Currency CZK - Total of SMEs pay using Currency EUR",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "Segment"
+   ]
+  },
+  "reference_sql": "SELECT SUM(Currency = 'CZK') - SUM(Currency = 'EUR') FROM customers WHERE Segment = 'SME'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date format, codes and arithmetic visible or standard.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Could be customer count or consumption amount; note decides"
+ },
+ {
+  "id": "1533",
+  "database": "debit_card_specializing",
+  "question": "For all the people who paid more than 29.00 per unit of product id No.5. Give their consumption status in the August of 2012.",
+  "askers_note": "August of 2012 refers to the Date value = '201208' ; Price per unit of product = Price / Amount;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "transactions_1k": [
+    "Amount",
+    "CustomerID",
+    "Price",
+    "ProductID"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT T2.Consumption FROM transactions_1k AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Price / T1.Amount > 29.00 AND T1.ProductID = 5 AND T2.Date = '201208'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Data shows Price is total, so divide by Amount.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Dividing Price by Amount conflicts with documented Price as unit price"
+ },
+ {
+  "id": "1526",
+  "database": "debit_card_specializing",
+  "question": "For the customer who paid 634.8 in 2012/8/25, what was the consumption decrease rate from Year 2012 to 2013?",
+  "askers_note": "'2012/8/24' can be represented by '2012-08-24'; Consumption decrease rate = (consumption_2012 - consumption_2013) / consumption_2012",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "gasstations": [
+    "GasStationID"
+   ],
+   "transactions_1k": [
+    "CustomerID",
+    "Date",
+    "GasStationID",
+    "Price"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(IIF(SUBSTRING(Date, 1, 4) = '2012', Consumption, 0)) - SUM(IIF(SUBSTRING(Date, 1, 4) = '2013', Consumption, 0)) AS FLOAT) / SUM(IIF(SUBSTRING(Date, 1, 4) = '2012', Consumption, 0)) FROM yearmonth WHERE CustomerID = ( SELECT T1.CustomerID FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date = '2012-08-25' AND T1.Price  = 634.8 )",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard decrease rate; date given in question"
+ },
+ {
+  "id": "1529",
+  "database": "debit_card_specializing",
+  "question": "What is the amount spent by customer \"38508\" at the gas stations? How much had the customer spent in August 2012?",
+  "askers_note": "August 2012 refers to the Date value starts with '2012-08'",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "transactions_1k": [
+    "Amount",
+    "CustomerID",
+    "Date",
+    "Price"
+   ]
+  },
+  "reference_sql": "SELECT SUM(Amount * Price) AS total_spent, SUM(CASE WHEN Date LIKE '2012-08%' THEN Amount * Price ELSE 0 END) AS august_2012_spent FROM transactions_1k WHERE CustomerID = 38508",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Transactions dates versus yearmonth consumption for August; different amounts"
+ },
+ {
+  "id": "1531",
+  "database": "debit_card_specializing",
+  "question": "Who is the top spending customer and how much is the average price per single item purchased by this customer? What currency was being used?",
+  "askers_note": "average price per single item = Total(price) / Total(amount)",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "Currency",
+    "CustomerID"
+   ],
+   "transactions_1k": [
+    "Amount",
+    "CustomerID",
+    "Price"
+   ]
+  },
+  "reference_sql": "SELECT c.CustomerID, SUM(t.Price * t.Amount) / SUM(t.Amount) AS average_price_per_item, c.Currency FROM transactions_1k AS t JOIN customers AS c ON t.CustomerID = c.CustomerID WHERE t.CustomerID = ( SELECT CustomerID FROM transactions_1k GROUP BY CustomerID ORDER BY SUM(Amount * Price) DESC LIMIT 1 ) GROUP BY c.CustomerID, c.Currency;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Average price formula ignores documented Amount x Price; must guess.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Documented total is Amount x Price; note divides Price by Amount"
+ },
+ {
+  "id": "1490",
+  "database": "debit_card_specializing",
+  "question": "What percentage of LAM customers consumed more than 46.73 in at least one month?",
+  "askers_note": "Percentage of LAM customer consumed more than 46.73 = (Total no. of LAM customers who consumed more than 46.73 / Total no. of LAM customers) * 100.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "CustomerID",
+    "Segment"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT IIF(T2.Consumption > 46.73, T1.CustomerID, NULL)) AS REAL) * 100 / COUNT(DISTINCT T1.CustomerID) FROM customers AS T1 LEFT JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Segment = 'LAM'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date format, codes and arithmetic visible or standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard percentage of LAM customers"
+ },
+ {
+  "id": "1480",
+  "database": "debit_card_specializing",
+  "question": "What was the gas consumption peak month for SME customers in 2013?",
+  "askers_note": "Year 2013 can be presented as Between 201301 And 201312; The first 4 strings of the Date values in the yearmonth table can represent year; The 5th and 6th string of the date can refer to month.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "customers": [
+    "CustomerID",
+    "Segment"
+   ],
+   "yearmonth": [
+    "Consumption",
+    "CustomerID",
+    "Date"
+   ]
+  },
+  "reference_sql": "SELECT SUBSTR(T2.Date, 5, 2) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE SUBSTR(T2.Date, 1, 4) = '2013' AND T1.Segment = 'SME' GROUP BY SUBSTR(T2.Date, 5, 2) ORDER BY SUM(T2.Consumption) DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Date formats, codes and columns visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "yearmonth date format evident from data"
+ },
+ {
+  "id": "1032",
+  "database": "european_football_2",
+  "question": "Give the name of the league with the highest matches of all time and how many matches were played in the said league.",
+  "askers_note": "league with highest matches of all time refers to MAX(COUNT(league_id));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "League": [
+    "id",
+    "name"
+   ],
+   "Match": [
+    "id",
+    "league_id"
+   ]
+  },
+  "reference_sql": "SELECT l.name, COUNT(m.id) AS match_count FROM League AS l JOIN Match AS m ON l.id = m.league_id GROUP BY l.id, l.name HAVING COUNT(m.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(id) AS match_count FROM Match GROUP BY league_id ) )",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Counting matches per league is direct"
+ },
+ {
+  "id": "1076",
+  "database": "european_football_2",
+  "question": "What is the difference of the average ball control score between Abdou Diallo and Aaron Appindangoye ?",
+  "askers_note": "difference of the average ball control = SUBTRACT(AVG(ball_control WHERE player_name = 'Abdou Diallo'), AVG(ball_control WHERE player_name = 'Aaron Appindangoye')); AVG(ball_control WHERE player_name = 'XX XX') = SUM(CASE WHEN player_name = 'XX XX' THEN ball_control ELSE 0 END) / COUNT(CASE WHEN player_name = 'XX XX' THEN id ELSE NULL END)",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "player_api_id",
+    "player_name"
+   ],
+   "Player_Attributes": [
+    "ball_control",
+    "id",
+    "player_api_id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(CASE WHEN t1.player_name = 'Abdou Diallo' THEN t2.ball_control ELSE 0 END) AS REAL) / COUNT(CASE WHEN t1.player_name = 'Abdou Diallo' THEN t2.id ELSE NULL END) - CAST(SUM(CASE WHEN t1.player_name = 'Aaron Appindangoye' THEN t2.ball_control ELSE 0 END) AS REAL) / COUNT(CASE WHEN t1.player_name = 'Aaron Appindangoye' THEN t2.id ELSE NULL END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Clear columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Difference of plain averages"
+ },
+ {
+  "id": "1079",
+  "database": "european_football_2",
+  "question": "Which player is the tallest?",
+  "askers_note": "tallest player refers to MAX(height);",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "height",
+    "player_name"
+   ]
+  },
+  "reference_sql": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Maximum height is direct"
+ },
+ {
+  "id": "1036",
+  "database": "european_football_2",
+  "question": "List the long name of teams with above-average build-up play passing in 2012.",
+  "askers_note": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Team": [
+    "id",
+    "team_api_id",
+    "team_long_name"
+   ],
+   "Team_Attributes": [
+    "buildUpPlayPassing",
+    "date",
+    "team_api_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.\"date\", 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT CAST(SUM(t2.buildUpPlayPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.\"date\") = '2012')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Clear columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Column named; plain average comparison"
+ },
+ {
+  "id": "1028",
+  "database": "european_football_2",
+  "question": "In Scotland Premier League, which away team won the most during the 2010 season?",
+  "askers_note": "Final result should return the Team.team_long_name; Scotland Premier League refers to League.name = 'Scotland Premier League'; away team refers to away_team_api_id; away team that won the most refers to MAX(SUBTRACT(away_team_goal, home_team_goal) > 0); 2010 season refers to season = '2009/2010'; won the most refers to MAX(COUNT(*));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "League": [
+    "id",
+    "name"
+   ],
+   "Match": [
+    "away_team_api_id",
+    "away_team_goal",
+    "home_team_goal",
+    "league_id",
+    "season"
+   ],
+   "Team": [
+    "team_api_id",
+    "team_long_name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT t.team_long_name FROM Team t JOIN Match m ON t.team_api_id = m.away_team_api_id JOIN League l ON m.league_id = l.id WHERE l.name = 'Scotland Premier League' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY t.team_api_id, t.team_long_name HAVING COUNT(*) = ( SELECT MAX(win_count) FROM ( SELECT COUNT(*) AS win_count FROM Match m2 JOIN League l2 ON m2.league_id = l2.id WHERE l2.name = 'Scotland Premier League' AND m2.season = '2009/2010' AND m2.away_team_goal > m2.home_team_goal GROUP BY m2.away_team_api_id ) );",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'2010 season' could be either of two seasons.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "2010 season could be 2009/2010 or 2010/2011; both exist"
+ },
+ {
+  "id": "1092",
+  "database": "european_football_2",
+  "question": "Give the names of the leagues with the most matches in the 2008/2009 season?",
+  "askers_note": "league that had the most matches in the 2008/2009 season refers to MAX(league_name WHERE season = '2008/2009');",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "League": [
+    "id",
+    "name"
+   ],
+   "Match": [
+    "id",
+    "league_id",
+    "season"
+   ]
+  },
+  "reference_sql": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Counting matches per league is direct"
+ },
+ {
+  "id": "1114",
+  "database": "european_football_2",
+  "question": "What was the average overall rating for Marko Arnautovic from 2007/2/22 to 2016/4/21?",
+  "askers_note": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "player_fifa_api_id",
+    "player_name"
+   ],
+   "Player_Attributes": [
+    "date",
+    "id",
+    "overall_rating",
+    "player_fifa_api_id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.\"date\", 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Clear columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Plain average over stated dates"
+ },
+ {
+  "id": "1037",
+  "database": "european_football_2",
+  "question": "Calculate the percentage of players who prefer the left foot at least once across all available season records and were born between 1987 and 1992.",
+  "askers_note": "players who prefer left foot refers to preferred_foot = 'left'; percentage of players who prefer left foot = DIVIDE(MULTIPLY((SUM(preferred_foot = 'left'), 100)), COUNT(player_fifa_api_id)); born between 1987 and 1992 refers to YEAR(birthday) BETWEEN '1987' AND '1992';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "birthday",
+    "id",
+    "player_api_id"
+   ],
+   "Player_Attributes": [
+    "player_api_id",
+    "preferred_foot"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN t2.preferred_foot = 'left' THEN t1.id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT t1.id) percent FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t1.birthday, 1, 4) BETWEEN '1987' AND '1992'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Formula counts season records, not distinct players; unguessable choice.",
+  "opus_said": "FINDABLE",
+  "opus_why": "preferred_foot and birthday ranges are plain"
+ },
+ {
+  "id": "1113",
+  "database": "european_football_2",
+  "question": "For the team \"Hannover 96\", what was its defence aggression class on 2015/9/10?",
+  "askers_note": "\"Hannover 96\" refers to team_long_name = 'Hannover 96'; on 2015/9/10 refers to date LIKE '2015-09-10%';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Team": [
+    "team_api_id",
+    "team_long_name"
+   ],
+   "Team_Attributes": [
+    "date",
+    "defenceAggressionClass",
+    "team_api_id"
+   ]
+  },
+  "reference_sql": "SELECT t2.defenceAggressionClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Hannover 96' AND t2.\"date\" LIKE '2015-09-10%'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "defenceAggressionClass and date are direct"
+ },
+ {
+  "id": "1080",
+  "database": "european_football_2",
+  "question": "Among players who prefer using their left foot when attacking, how many have at least one record indicating they would stay in their position while the team attacked?",
+  "askers_note": "preferred foot when attacking was the left refers to preferred_foot = 'left'; players who would remain in his position when the team attacked refers to attacking_work_rate = 'low';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player_Attributes": [
+    "attacking_work_rate",
+    "player_api_id",
+    "preferred_foot"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT player_api_id) FROM Player_Attributes WHERE preferred_foot = 'left' AND attacking_work_rate = 'low'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Work rate 'low' meaning is documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs define low attacking rate as remaining in position"
+ },
+ {
+  "id": "1122",
+  "database": "european_football_2",
+  "question": "State the name of the most strongest player.",
+  "askers_note": "strongest players refers to player has MAX(overall_rating)",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "player_api_id",
+    "player_name"
+   ],
+   "Player_Attributes": [
+    "overall_rating",
+    "player_api_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'Strongest' could be strength column; note picks overall_rating.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Strength column or overall_rating; note picks overall"
+ },
+ {
+  "id": "1146",
+  "database": "european_football_2",
+  "question": "Please provide the full name of the away team that scored the most goals in one match.",
+  "askers_note": "full name refers to team_long_name; away team refers to away_team_api_id; scored the most goals refers to MAX(away_team_goal)",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Match": [
+    "away_team_api_id",
+    "away_team_goal"
+   ],
+   "Team": [
+    "team_api_id",
+    "team_long_name"
+   ]
+  },
+  "reference_sql": "SELECT t2.team_long_name FROM Match AS t1 INNER JOIN Team AS t2 ON t1.away_team_api_id = t2.team_api_id ORDER BY t1.away_team_goal DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Clear columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Long name and away goals columns are plain"
+ },
+ {
+  "id": "1040",
+  "database": "european_football_2",
+  "question": "List the top 10 players' names whose heights are above 180 in descending order of average heading accuracy.",
+  "askers_note": "heights are above 180 refers to Player.height > 180; average heading accuracy = DIVIDE(SUM(heading_accuracy), COUNT(player_fifa_api_id));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Player": [
+    "height",
+    "player_api_id",
+    "player_name"
+   ],
+   "Player_Attributes": [
+    "heading_accuracy",
+    "player_api_id"
+   ]
+  },
+  "reference_sql": "SELECT p.player_name\nFROM Player            AS p\nJOIN  Player_Attributes AS pa\n      ON p.player_api_id = pa.player_api_id\nWHERE p.height > 180\nGROUP BY p.player_api_id, p.player_name\nORDER BY AVG(pa.heading_accuracy) DESC\nLIMIT 10;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Clear columns and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Height threshold and average are plain"
+ },
+ {
+  "id": "138",
+  "database": "financial",
+  "question": "In the branch where the second-highest number of crimes were committed in 1995 occurred, how many male clients are there?",
+  "askers_note": "Male refers to gender = 'M'; A15 stands for no. of commited crimes 1995",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "client": [
+    "client_id",
+    "district_id",
+    "gender"
+   ],
+   "district": [
+    "A15",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A15 = (SELECT T3.A15 FROM district AS T3 ORDER BY T3.A15 DESC LIMIT 1, 1)",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "A15 documented as 1995 crimes"
+ },
+ {
+  "id": "137",
+  "database": "financial",
+  "question": "How many accounts have running contracts in Branch location 1?",
+  "askers_note": "Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "district": [
+    "district_id"
+   ],
+   "loan": [
+    "account_id",
+    "status"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T1.district_id = 1 AND (T3.status = 'C' OR T3.status = 'D')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Statuses C and D documented as running"
+ },
+ {
+  "id": "93",
+  "database": "financial",
+  "question": "How many male customers live in a district in North Bohemia where the district’s average salary is greater than 8,000?",
+  "askers_note": "Male means that gender = 'M'; A3 refers to region; A11 pertains to average salary.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "client": [
+    "client_id",
+    "district_id",
+    "gender"
+   ],
+   "district": [
+    "A11",
+    "A3",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A3 = 'north Bohemia' AND T2.A11 > 8000",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Gender, A3 and A11 documented"
+ },
+ {
+  "id": "129",
+  "database": "financial",
+  "question": "Which are the district names of the top ten withdrawals (non-credit card) for the month of January 1996?",
+  "askers_note": "Non-credit card withdraws refers to type = 'VYDAJ' AND operation = 'VYBER' ; January 1996 can be found by date LIKE '1996-01%' in the database; A2 means district names",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "district": [
+    "A2",
+    "district_id"
+   ],
+   "trans": [
+    "account_id",
+    "amount",
+    "date",
+    "operation",
+    "type"
+   ]
+  },
+  "reference_sql": "SELECT d.`A2`\nFROM `district` AS d\nJOIN `account` AS a ON a.`district_id` = d.`district_id`\nJOIN `trans`   AS t ON t.`account_id` = a.`account_id`\nWHERE t.`type` = 'VYDAJ'\n  AND t.`operation` = 'VYBER'      -- keep only non-credit-card withdrawals\n  AND t.`date` LIKE '1996-01%'\nORDER BY t.`amount` DESC\nLIMIT 10;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Docs distinguish cash and card withdrawal codes.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Limits to cash withdrawals, dropping remittances also typed VYDAJ"
+ },
+ {
+  "id": "145",
+  "database": "financial",
+  "question": "Which account-holder identification numbers have credit card transactions in 1998 with amounts less than the overall average transaction amount in 1998?",
+  "askers_note": "Operation = 'VYBER KARTOU' refers to credit card withdrawal; the average refers to AVG(amount) WHERE STRFTIME('%Y', date) = '1998'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "disp": [
+    "account_id",
+    "client_id",
+    "type"
+   ],
+   "trans": [
+    "account_id",
+    "amount",
+    "date",
+    "operation"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT d.client_id\nFROM trans t\nJOIN disp d ON d.account_id = t.account_id AND d.type = 'OWNER'\nWHERE strftime('%Y', t.date) = '1998'\n  AND t.operation = 'VYBER KARTOU'\n  AND t.amount < (\n        SELECT AVG(amount)\n        FROM trans\n        WHERE strftime('%Y', date) = '1998'\n);",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Card withdrawal code documented; question says overall average.",
+  "opus_said": "FINDABLE",
+  "opus_why": "VYBER KARTOU documented as credit card withdrawal"
+ },
+ {
+  "id": "118",
+  "database": "financial",
+  "question": "For loan amount less than USD100,000, what is the percentage of accounts that is still running with no issue.",
+  "askers_note": "Status = 'C' stands for running contract, ok so far; Percentage of accounts by condition = [(COUNT(account) & condition) / COUNT(account)] * 100.",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "loan": [
+    "account_id",
+    "amount",
+    "status"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount < 100000",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Status C documented; standard percentage of accounts"
+ },
+ {
+  "id": "149",
+  "database": "financial",
+  "question": "Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000.",
+  "askers_note": "A11 represents the average salary; Salary and income share the similar meanings; when the account type = 'OWNER', it's eligible for loans",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "disp": [
+    "account_id",
+    "type"
+   ],
+   "district": [
+    "A11",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T3.`type`\nFROM `district` AS T1\nJOIN `account`  AS T2 ON T1.`district_id` = T2.`district_id`\nJOIN `disp`     AS T3 ON T2.`account_id`  = T3.`account_id`\nWHERE T3.`type` <> 'OWNER'\n  AND T1.`A11`  > 8000\n  AND T1.`A11` <= 9000;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Owner as loan-eligible type is inferable from docs and names.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Only OWNER and DISPONENT exist; owner borrowing is inferable"
+ },
+ {
+  "id": "169",
+  "database": "financial",
+  "question": "What was the growth rate of the total amount of loans across all accounts owned by a male client between 1996 and 1997?",
+  "askers_note": "Growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; Male refers to gender = 'M'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id"
+   ],
+   "client": [
+    "client_id",
+    "gender"
+   ],
+   "disp": [
+    "account_id",
+    "client_id",
+    "type"
+   ],
+   "loan": [
+    "account_id",
+    "amount",
+    "date"
+   ]
+  },
+  "reference_sql": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'OWNER'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard growth rate formula"
+ },
+ {
+  "id": "192",
+  "database": "financial",
+  "question": "What is the average amount of loan which are still on running contract with statement issuance after each transaction?",
+  "askers_note": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "frequency"
+   ],
+   "loan": [
+    "account_id",
+    "amount",
+    "status"
+   ]
+  },
+  "reference_sql": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK PO OBRATU'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Statuses C, D and issuance code documented"
+ },
+ {
+  "id": "94",
+  "database": "financial",
+  "question": "What is (1) the account number of the oldest female client and (2) the gap between the highest average salary and the lowest average salary?",
+  "askers_note": "Female means gender = 'F'; A11 refers to average salary; Gap = highest average salary - lowest average salary; If the person A's birthdate > B's birthdate, it means that person B is order than person A.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "client": [
+    "birth_date",
+    "client_id",
+    "gender"
+   ],
+   "disp": [
+    "account_id",
+    "client_id"
+   ],
+   "district": [
+    "A11",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT T1.account_id , ( SELECT MAX(A11) - MIN(A11) FROM district ) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T4.client_id = ( SELECT client_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1 ) ORDER BY T2.A11 DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Gender and A11 documented; gap is plain subtraction"
+ },
+ {
+  "id": "95",
+  "database": "financial",
+  "question": "Find the account number of the youngest client, breaking ties by choosing the highest average salary of their district.",
+  "askers_note": "If the person A's birthdate < B's birthdate, it means that person B is younger than person A; A11 refers to average salary",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "client": [
+    "birth_date",
+    "client_id"
+   ],
+   "disp": [
+    "account_id",
+    "client_id"
+   ],
+   "district": [
+    "A11",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT a.`account_id`\nFROM   `account`   AS a\nJOIN   `disp`      AS d    ON d.`account_id` = a.`account_id`\nJOIN   `client`    AS c    ON c.`client_id`  = d.`client_id`\nJOIN   `district`  AS dist ON dist.`district_id` = a.`district_id`\nORDER BY c.`birth_date` DESC,\n         dist.`A11`      DESC\nLIMIT 1;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Youngest is common knowledge; A11 documented"
+ },
+ {
+  "id": "112",
+  "database": "financial",
+  "question": "For the female client who was born in 1976/1/29, which district did she opened her account?",
+  "askers_note": "Female refers to gender = 'F'; A2 refers to district names",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "account": [
+    "account_id",
+    "district_id"
+   ],
+   "client": [
+    "birth_date",
+    "client_id",
+    "gender"
+   ],
+   "disp": [
+    "account_id",
+    "client_id"
+   ],
+   "district": [
+    "A2",
+    "district_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT d.A2\nFROM `client`  c\nJOIN `disp`    di ON di.`client_id` = c.`client_id`\nJOIN `account`  a  ON a.`account_id` = di.`account_id`\nJOIN `district` d  ON d.`district_id` = a.`district_id`\nWHERE c.`gender` = 'F'\n  AND c.`birth_date` = '1976-01-29';",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Codes and columns are documented.",
+  "opus_said": "FINDABLE",
+  "opus_why": "A2 documented as district name"
+ },
+ {
+  "id": "977",
+  "database": "formula_1",
+  "question": "From race no. 50 to 100, how many finishers have been disqualified?",
+  "askers_note": "disqualified refers to statusID = 2, finisher refers to time! = null; race no. refers to raceId; raceId > 50 and raceId < 100;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "results": [
+    "raceId",
+    "statusId",
+    "time"
+   ]
+  },
+  "reference_sql": "SELECT SUM(IIF(time IS NOT NULL, 1, 0)) FROM results WHERE statusId = 2 AND raceID < 100 AND raceId > 50",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Status labels list Disqualified; docs define finisher by time"
+ },
+ {
+  "id": "994",
+  "database": "formula_1",
+  "question": "Which constructor scored most points from Monaco Grand Prix between 1980 and 2010? List the score, name and nationality of this team.",
+  "askers_note": "Monaco Grand Priz refers to the race; race in year between 1980 and 2010; points refers to constructorResults.points",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "constructorResults": [
+    "constructorId",
+    "points",
+    "raceId"
+   ],
+   "constructors": [
+    "constructorId",
+    "name",
+    "nationality"
+   ],
+   "races": [
+    "name",
+    "raceId",
+    "year"
+   ]
+  },
+  "reference_sql": "SELECT SUM(T1.points), T2.name, T2.nationality FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId INNER JOIN races AS T3 ON T3.raceid = T1.raceid WHERE T3.name = 'Monaco Grand Prix' AND T3.year BETWEEN 1980 AND 2010 GROUP BY T2.name ORDER BY SUM(T1.points) DESC LIMIT 1",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Results or standings points give different scores; note chooses"
+ },
+ {
+  "id": "981",
+  "database": "formula_1",
+  "question": "On what year did the youngest driver had his first qualifying race? Also state the name, date and time of the race.",
+  "askers_note": "date of birth refers to drivers.dob; The larger the birthday value, the younger the person is, and vice versa; first qualifying race refers to MIN(races.date);",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "dob",
+    "driverId"
+   ],
+   "qualifying": [
+    "driverId",
+    "raceId"
+   ],
+   "races": [
+    "date",
+    "name",
+    "raceId",
+    "time",
+    "year"
+   ]
+  },
+  "reference_sql": "SELECT T3.year, T3.name, T3.date, T3.time FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T1.raceId = T3.raceId WHERE T1.driverId = ( SELECT driverId FROM drivers ORDER BY dob DESC LIMIT 1 ) ORDER BY T3.date ASC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Youngest by dob, earliest race date"
+ },
+ {
+  "id": "930",
+  "database": "formula_1",
+  "question": "In which Formula_1 races did Lewis Hamilton rank the highest?",
+  "askers_note": "rank the highest refers to min(positionOrder); Lewis Hamilton refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "forename",
+    "surname"
+   ],
+   "races": [
+    "name",
+    "raceId"
+   ],
+   "results": [
+    "driverId",
+    "positionOrder",
+    "raceId"
+   ]
+  },
+  "reference_sql": "SELECT r.`name`\nFROM `results`  AS res\nJOIN `drivers`  AS d ON d.`driverId` = res.`driverId`\nJOIN `races`    AS r ON r.`raceId`  = res.`raceId`\nWHERE d.`forename` = 'Lewis'\n  AND d.`surname`  = 'Hamilton'\n  AND res.`positionOrder` = 1;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "positionOrder versus rank column; answers differ"
+ },
+ {
+  "id": "909",
+  "database": "formula_1",
+  "question": "Among all European Grand Prix races, what is the percentage of the races were hosted in Germany?",
+  "askers_note": "European Grand Prix races refers to races.name = 'European Grand Prix';percentage = divide(COUNT(races where country = Germany and name = 'Europearn Grand Prix'),COUNT(races where name = 'Europearn Grand Prix'))*100",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "circuits": [
+    "circuitId",
+    "country"
+   ],
+   "races": [
+    "circuitId",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(CASE WHEN T1.country = 'Germany' THEN T2.circuitID END) AS REAL) * 100 / COUNT(T2.circuitId) FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'European Grand Prix'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard percentage by circuit country"
+ },
+ {
+  "id": "881",
+  "database": "formula_1",
+  "question": "For the drivers who took part in the race in 1983/7/16, what's their race completion rate?",
+  "askers_note": "DIVIDE(COUNT(driverid when when status = 'Finished' OR status LIKE '+% Lap%' ), COUNT(driverid )) * 100 as percentage; in 1983/7/16 refers to when date = '1983-07-16'",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "races": [
+    "date",
+    "raceId"
+   ],
+   "results": [
+    "raceId",
+    "statusId"
+   ],
+   "status": [
+    "status",
+    "statusId"
+   ]
+  },
+  "reference_sql": "SELECT 100.0 * SUM(CASE\n                     WHEN s.`status` = 'Finished'\n                          OR s.`status` LIKE '+% Lap%'\n                   THEN 1 ELSE 0 END) / COUNT(*) AS completion_rate\nFROM `races` r\nJOIN `results` res ON res.`raceId` = r.`raceId`\nJOIN `status`  s   ON s.`statusId` = res.`statusId`\nWHERE r.`date` = '1983-07-16';",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Counting lapped finishers as completing is a definitional choice.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Counting lapped cars as completed is undocumented and contradicts time rule"
+ },
+ {
+  "id": "902",
+  "database": "formula_1",
+  "question": "Which race was Alex Yoong in when he was in track number less than 20?",
+  "askers_note": "Alex Yoong refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;track number less than 10 refers to driverStandings.position < 20",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "driverStandings": [
+    "driverId",
+    "position",
+    "raceId"
+   ],
+   "drivers": [
+    "driverId",
+    "forename",
+    "surname"
+   ],
+   "races": [
+    "name",
+    "raceId"
+   ]
+  },
+  "reference_sql": "SELECT T1.name FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Alex' AND T3.surname = 'Yoong' AND T2.position < 20",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'Track number' is loose; note picks driverStandings.position.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Track number could be grid, results or standings position"
+ },
+ {
+  "id": "963",
+  "database": "formula_1",
+  "question": "How many French drivers who obtain the laptime less than 02:00.00?",
+  "askers_note": "lap time less than 02:00.00 refers to seconds < 120;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "nationality"
+   ],
+   "lapTimes": [
+    "driverId",
+    "time"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.driverId) FROM drivers AS T1 INNER JOIN lapTimes AS T2 on T1.driverId = T2.driverId WHERE T1.nationality = 'French' AND (CAST(SUBSTR(T2.time, 1, 1) AS INTEGER) * 60 + CAST(SUBSTR(T2.time, 3, 2) AS INTEGER) + CAST(SUBSTR(T2.time, 6, 3) AS REAL) / 1000) < 120",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data make meaning clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Two minutes equals 120 seconds"
+ },
+ {
+  "id": "962",
+  "database": "formula_1",
+  "question": "From 2000 to 2005, what percentage of race results were by drivers born before 1985 who completed more than 50 laps?",
+  "askers_note": "born before 1985 refers to year(dob)<1985; in 2000 to 2005 refers to year between 2000 and 2005; percentage = Divide(COUNT(driverId where year (dob) <1985 and laps >50),COUNT(DriverID) *100 where race year between 2000 and 2005;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "drivers": [
+    "dob",
+    "driverId"
+   ],
+   "races": [
+    "raceId",
+    "year"
+   ],
+   "results": [
+    "driverId",
+    "laps",
+    "raceId"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT( IIF(STRFTIME('%Y', T3.dob) < '1985' AND T1.laps > 50, T1.driverId, NULL)) AS REAL) * 100 / COUNT( T1.driverId) \nFROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN drivers AS T3 on T1.driverId = T3.driverId WHERE T2.year BETWEEN 2000 AND 2005",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Conditions and percentage given in question"
+ },
+ {
+  "id": "904",
+  "database": "formula_1",
+  "question": "State the race and year of race in which Michael Schumacher had his fastest lap.",
+  "askers_note": "fastest lap refers to min(milliseconds); Michael Schumacher refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "forename",
+    "surname"
+   ],
+   "lapTimes": [
+    "driverId",
+    "milliseconds",
+    "raceId"
+   ],
+   "races": [
+    "name",
+    "raceId",
+    "year"
+   ]
+  },
+  "reference_sql": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN lapTimes AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Michael' AND T3.surname = 'Schumacher' ORDER BY T2.milliseconds ASC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Minimum lap milliseconds is plain"
+ },
+ {
+  "id": "879",
+  "database": "formula_1",
+  "question": "For the driver who set the fastest lap speed, what is his nationality?",
+  "askers_note": "the fastest lap speed refers to (MAX) fastestLapSpeed;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "nationality"
+   ],
+   "results": [
+    "driverId",
+    "fastestLapSpeed"
+   ]
+  },
+  "reference_sql": "SELECT T1.nationality FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId ORDER BY CAST(T2.fastestLapSpeed AS REAL) DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Maximum fastestLapSpeed is plain"
+ },
+ {
+  "id": "944",
+  "database": "formula_1",
+  "question": "How much faster in percentage is the champion than the driver who finished all laps of the race last in the 1988 Australian Grand Prix?",
+  "askers_note": "how much faster in percentage = divide(incremental time, last_driver finished time) * 100; last driver finished time = incremental time + champion time; only champion's finished time is represented by 'HH:MM:SS.mmm'; finished all laps of the game refers to status LIKE 'Finished%'",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "races": [
+    "name",
+    "raceId",
+    "year"
+   ],
+   "results": [
+    "milliseconds",
+    "positionOrder",
+    "raceId",
+    "statusId"
+   ],
+   "status": [
+    "status",
+    "statusId"
+   ]
+  },
+  "reference_sql": "WITH time_in_seconds AS (\nSELECT T1.positionOrder, T1.milliseconds \nFROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId  INNER JOIN status T3 ON T1.statusId = T3.statusId\nWHERE T2.name = 'Australian Grand Prix' AND T3.status LIKE 'Finished%' AND T2.year = 1988), \nchampion_time AS (SELECT milliseconds FROM time_in_seconds WHERE positionOrder = 1), last_driver_incremental AS (\nSELECT milliseconds FROM time_in_seconds WHERE positionOrder = (\nSELECT MAX(positionOrder) FROM time_in_seconds)) \nSELECT CAST((SELECT milliseconds FROM last_driver_incremental) - (SELECT milliseconds FROM champion_time) AS REAL) * 100 / (SELECT milliseconds FROM last_driver_incremental)",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Percentage-faster baseline and finished-all-laps definition need choosing.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Percentage base, last driver's or champion's time, must be guessed"
+ },
+ {
+  "id": "869",
+  "database": "formula_1",
+  "question": "For the constructor which got the highest point in the race No. 9 , what is its introduction website?",
+  "askers_note": "race number refers to raceId; constructor which got the highest point refers to MAX(constructorResults.points); introduction website of the constructor refers to url;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "constructorResults": [
+    "constructorId",
+    "points",
+    "raceId"
+   ],
+   "constructors": [
+    "constructorId",
+    "url"
+   ]
+  },
+  "reference_sql": "SELECT T2.url FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T2.constructorId = T1.constructorId WHERE T1.raceId = 9 ORDER BY T1.points DESC LIMIT 1",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Results or standings points give different constructors"
+ },
+ {
+  "id": "950",
+  "database": "formula_1",
+  "question": "Please list the constructor names with 0 points at race 291.",
+  "askers_note": "race at 291 refers to raceID = 291; points refers to constructorResults.points",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "constructorResults": [
+    "constructorId",
+    "points",
+    "raceId"
+   ],
+   "constructors": [
+    "constructorId",
+    "name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT c.`name`\nFROM constructorResults cr\nJOIN constructors c ON c.`constructorId` = cr.`constructorId`\nWHERE cr.`raceId` = 291\n  AND cr.`points` = 0;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Results or standings points; answers differ, note picks results"
+ },
+ {
+  "id": "972",
+  "database": "formula_1",
+  "question": "Which drivers who were born in 1971 and has the fastest lap time on the race? Give id and code of these drivers.",
+  "askers_note": "born in 1971 refers to year(dob) = 1971; has the fastest lap time refers to fastestLapTime has values",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "code",
+    "dob",
+    "driverId"
+   ],
+   "results": [
+    "driverId",
+    "fastestLapTime"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.driverId, T2.code \nFROM results AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId \nWHERE STRFTIME('%Y', T2.dob) = '1971' AND T1.fastestLapTime IS NOT NULL",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'Fastest lap time' defined as merely having a value.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Reads 'has the fastest lap time' as merely having a value"
+ },
+ {
+  "id": "896",
+  "database": "formula_1",
+  "question": "Calculate the percentage whereby Hamilton did not finish at the 1st track of the f1 circuit since 2010.",
+  "askers_note": "percentage = DIVIDE(COUNT(raceId) where surname = 'Hamilton' and results.position>1), (COUNT(raceId) where surname = 'Hamilton'); since 2010 refers to year >= 2010.",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "surname"
+   ],
+   "races": [
+    "raceId",
+    "year"
+   ],
+   "results": [
+    "driverId",
+    "position",
+    "raceId"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(CASE WHEN res.`position` <> 1 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage_not_first\nFROM   `results`  res\nJOIN   `races`    r ON r.`raceId` = res.`raceId`\nJOIN   `drivers`  d ON d.`driverId` = res.`driverId`\nWHERE  d.`surname` = 'Hamilton'\n  AND  r.`year` >= 2010;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'Did not finish' redefined as position greater than 1.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "position>1 excludes unclassified retirements; other versions plausible"
+ },
+ {
+  "id": "971",
+  "database": "formula_1",
+  "question": "Please state the reference name of the oldest German driver.",
+  "askers_note": "oldest refers to MIN(dob); reference names appear in drverRef.",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "drivers": [
+    "dob",
+    "driverRef",
+    "nationality"
+   ]
+  },
+  "reference_sql": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "driverRef documented; oldest by dob"
+ },
+ {
+  "id": "859",
+  "database": "formula_1",
+  "question": "What's Bruno Senna's Q1 result in the qualifying race No. 354?",
+  "askers_note": "race number refers to raceId; Bruno Senna refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "drivers": [
+    "driverId",
+    "forename",
+    "surname"
+   ],
+   "qualifying": [
+    "driverId",
+    "q1",
+    "raceId"
+   ]
+  },
+  "reference_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "q1 and raceId lookup is plain"
+ },
+ {
+  "id": "898",
+  "database": "formula_1",
+  "question": "How old is the youngest Japanese driver? What is his name?",
+  "askers_note": "date of birth refers to drivers.dob; The larger the birthday value, the younger the person is, and vice versa; Japanese refers to nationality = 'Japanese'; age = SUBTRACT(SUBTRACT(year(current_timestamp), year(dob)), MMDD(current_timestamp) < MMDD(dob)); name refers to forename, surname",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "drivers": [
+    "dob",
+    "forename",
+    "nationality",
+    "surname"
+   ]
+  },
+  "reference_sql": "SELECT STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', dob) - CASE\n    WHEN strftime('%m-%d','now') < strftime('%m-%d', dob) THEN 1\n    ELSE 0\n  END AS age, forename, surname FROM drivers WHERE nationality = 'Japanese' ORDER BY dob DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard age calculation from dob"
+ },
+ {
+  "id": "948",
+  "database": "formula_1",
+  "question": "What are the maximum points of British constructors?",
+  "askers_note": "maximum points = MAX(points); British is a nationality",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "constructorStandings": [
+    "constructorId",
+    "points"
+   ],
+   "constructors": [
+    "constructorId",
+    "nationality"
+   ]
+  },
+  "reference_sql": "SELECT MAX(T1.points) FROM constructorStandings AS T1 INNER JOIN constructors AS T2 on T1.constructorId = T2.constructorId WHERE T2.nationality = 'British'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Names map to obvious columns; standard logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Note only restates maximum and nationality"
+ },
+ {
+  "id": "1351",
+  "database": "student_club",
+  "question": "What was Brent Thomason's major?",
+  "askers_note": "Brent Thomason is the full name; full name refers to first_name, last_name; major refers to major_name",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "major": [
+    "major_id",
+    "major_name"
+   ],
+   "member": [
+    "first_name",
+    "last_name",
+    "link_to_major"
+   ]
+  },
+  "reference_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.first_name = 'Brent' AND T1.last_name = 'Thomason'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward mapping to documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct major lookup"
+ },
+ {
+  "id": "1432",
+  "database": "student_club",
+  "question": "Among the members with t-shirt size of medium, what is the percentage of the amount 50 received by the Student_Club?",
+  "askers_note": "t_shirt_size = 'Medium' where position = 'Member'; percentage = DIVIDE(COUNT(amount = 50), COUNT(member_id)) * 100",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "income": [
+    "amount",
+    "income_id",
+    "link_to_member"
+   ],
+   "member": [
+    "member_id",
+    "position",
+    "t_shirt_size"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(CASE WHEN T2.amount = 50 THEN 1.0 ELSE 0 END) AS REAL) * 100 / COUNT(T2.income_id) FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.position = 'Member' AND T1.t_shirt_size = 'Medium'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Adds position='Member' filter the question never states.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Restricts members to position Member, excluding officers; changes percentage"
+ },
+ {
+  "id": "1371",
+  "database": "student_club",
+  "question": "How many members attended the \"Women's Soccer\" event?",
+  "askers_note": "'Women's Soccer' is the event name;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "attendance": [
+    "link_to_event",
+    "link_to_member"
+   ],
+   "event": [
+    "event_id",
+    "event_name"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T2.link_to_member) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Women''s Soccer'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Event name visible in data"
+ },
+ {
+  "id": "1404",
+  "database": "student_club",
+  "question": "Identify the category of expenses and their total value approved for 'October Meeting' event.",
+  "askers_note": "total value refers to SUM(cost); 'October Meeting' is an event name;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "budget": [
+    "budget_id",
+    "category",
+    "link_to_event"
+   ],
+   "event": [
+    "event_id",
+    "event_name"
+   ],
+   "expense": [
+    "approved",
+    "cost",
+    "link_to_budget"
+   ]
+  },
+  "reference_sql": "SELECT\n    T2.`category`,\n    SUM(T3.`cost`) AS total_approved_value\nFROM `event`  AS T1\nJOIN `budget` AS T2 ON T1.`event_id`  = T2.`link_to_event`\nJOIN `expense` AS T3 ON T2.`budget_id` = T3.`link_to_budget`\nWHERE T1.`event_name` = 'October Meeting'\n  AND T3.`approved` = 'true'  \nGROUP BY T2.`category`;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "cost column and event name are direct"
+ },
+ {
+  "id": "1381",
+  "database": "student_club",
+  "question": "List the name of students that have attended more than 7 events.",
+  "askers_note": "name of students means the full name; full name refers to first_name, last_name; attended more than 7 events refers to COUNT(link_to_event) > 7",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "attendance": [
+    "link_to_event",
+    "link_to_member"
+   ],
+   "member": [
+    "first_name",
+    "last_name",
+    "member_id"
+   ]
+  },
+  "reference_sql": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member GROUP BY T2.link_to_member HAVING COUNT(T2.link_to_event) > 7",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Counting attendance per member is direct"
+ },
+ {
+  "id": "1339",
+  "database": "student_club",
+  "question": "Calculate Elijah Allen’s average spend per event for events in September and October",
+  "askers_note": "Elijah Allen is the full name; full name refers to first_name, last_name; The 5th and 6th string of the expense_date in the expense table can refer to month; events in September and October refers to month(expense_date) = 9 OR month(expense_date) = 10",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "expense": [
+    "cost",
+    "expense_date",
+    "link_to_budget",
+    "link_to_member"
+   ],
+   "member": [
+    "first_name",
+    "last_name",
+    "member_id"
+   ]
+  },
+  "reference_sql": "SELECT SUM(T2.cost)  / COUNT(DISTINCT link_to_budget)\nFROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member \nWHERE T1.last_name = 'Allen' AND T1.first_name = 'Elijah' \nAND (SUBSTR(T2.expense_date, 6, 2) = '09' OR SUBSTR(T2.expense_date, 6, 2) = '10')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Expense and event months give same rows"
+ },
+ {
+  "id": "1317",
+  "database": "student_club",
+  "question": "Among the students from the Student_Club who attended the event \"Women's Soccer\", how many of them want a T-shirt that's in medium size?",
+  "askers_note": "Women's Soccer is an event name; T-shirt that is in medium size refers to t_shirt_size = 'Medium'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "attendance": [
+    "link_to_event",
+    "link_to_member"
+   ],
+   "event": [
+    "event_id",
+    "event_name"
+   ],
+   "member": [
+    "member_id",
+    "t_shirt_size"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.event_id) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T1.event_name = 'Women''s Soccer' AND T3.t_shirt_size = 'Medium'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward mapping to documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Medium value visible in data"
+ },
+ {
+  "id": "1464",
+  "database": "student_club",
+  "question": "Write the full names of students who received funds on the date of 9/9/2019 and include the amount received.",
+  "askers_note": "full name refers to first_name, last_name, amount of funds received refers to amount, received funds on date refers to date_received",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "income": [
+    "amount",
+    "date_received",
+    "link_to_member"
+   ],
+   "member": [
+    "first_name",
+    "last_name",
+    "member_id"
+   ]
+  },
+  "reference_sql": "SELECT M.`first_name`, M.`last_name`, I.`amount`\nFROM `Income` I\nJOIN `Member` M ON M.`member_id` = I.`link_to_member`\nWHERE I.`date_received` = '2019-09-09';",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Date and amount columns are direct"
+ },
+ {
+  "id": "1411",
+  "database": "student_club",
+  "question": "State what kind of expenses that Sacha Harrison incurred?",
+  "askers_note": "kind of expenses refers to expense_description; Sacha Harrison is the full name; full name refers to first_name, last_name;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "expense": [
+    "expense_description",
+    "link_to_member"
+   ],
+   "member": [
+    "first_name",
+    "last_name",
+    "member_id"
+   ]
+  },
+  "reference_sql": "SELECT T2.expense_description FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Sacha' AND T1.last_name = 'Harrison'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Kind of expense could be budget category or expense description"
+ },
+ {
+  "id": "1422",
+  "database": "student_club",
+  "question": "State the category of events were held at MU 215.",
+  "askers_note": "'MU 215' is the location of event;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "event": [
+    "location",
+    "type"
+   ]
+  },
+  "reference_sql": "SELECT `type`\nFROM `event`\nWHERE `location` = 'MU 215';",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward mapping to documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct location lookup"
+ },
+ {
+  "id": "1403",
+  "database": "student_club",
+  "question": "Indicate the name of the closed event whose cost has exceeded the budget the most.",
+  "askers_note": "closed events refers to event_name where status = 'Closed'; exceed the budget the most refers to MIN(SUM(remaining)) where SUM(remaining) < 0",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "budget": [
+    "link_to_event",
+    "remaining"
+   ],
+   "event": [
+    "event_id",
+    "event_name",
+    "status"
+   ]
+  },
+  "reference_sql": "SELECT e.`event_name`\nFROM `Event`  AS e\nJOIN `Budget` AS b\n     ON b.`link_to_event` = e.`event_id`\nWHERE e.`status` = 'Closed'\nGROUP BY e.`event_id`\nHAVING SUM(b.`remaining`) < 0        \nORDER BY SUM(b.`remaining`)            \nLIMIT 1;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column names and data values make mapping clear.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs define exceeding budget through negative remaining"
+ },
+ {
+  "id": "1361",
+  "database": "student_club",
+  "question": "What is the total cost of the pizzas for all the events?",
+  "askers_note": "total cost of the pizzas refers to SUM(cost) where expense_description = 'Pizza'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "expense": [
+    "cost",
+    "expense_description"
+   ]
+  },
+  "reference_sql": "SELECT SUM(cost) FROM expense WHERE expense_description = 'Pizza'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward mapping to documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Pizza visible as expense description"
+ },
+ {
+  "id": "1389",
+  "database": "student_club",
+  "question": "Which event has the highest cost? Break ties by name in ascending alphabetical order.",
+  "askers_note": "event refers to event_name; highest cost means MAX(SUM(cost))",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "budget": [
+    "budget_id",
+    "link_to_event"
+   ],
+   "event": [
+    "event_id",
+    "event_name"
+   ],
+   "expense": [
+    "cost",
+    "link_to_budget"
+   ]
+  },
+  "reference_sql": "SELECT e.event_name FROM event AS e JOIN budget AS b ON e.event_id = b.link_to_event JOIN expense AS ex ON b.budget_id = ex.link_to_budget GROUP BY e.event_id, e.event_name HAVING SUM(ex.cost) = ( \nSELECT MAX(total_cost) FROM ( SELECT SUM(ex2.cost) AS total_cost FROM event AS e2 JOIN budget AS b2 ON e2.event_id = b2.link_to_event JOIN expense AS ex2 ON b2.budget_id = ex2.link_to_budget GROUP BY e2.event_id) ) ORDER BY e.event_name LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward mapping to documented columns and values.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Sum of expense cost per event"
+ },
+ {
+  "id": "788",
+  "database": "superhero",
+  "question": "How many percent of female heroes were published by Marvel Comics?",
+  "askers_note": "percent = MULTIPLY(DIVIDE(COUNT(gender = 'Female' AND publisher_name = 'Marvel Comics'), COUNT(gender = 'Female')), 100); female heroes refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "gender": [
+    "gender",
+    "id"
+   ],
+   "publisher": [
+    "id",
+    "publisher_name"
+   ],
+   "superhero": [
+    "gender_id",
+    "publisher_id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'Female' AND T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) / COUNT(CASE WHEN T3.gender = 'Female' THEN 1 ELSE NULL END) * 100 FROM superhero AS T1 LEFT JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward lookup of named values and columns.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Standard percentage among female heroes"
+ },
+ {
+  "id": "744",
+  "database": "superhero",
+  "question": "Between DC and Marvel Comics, which publisher has published more superheroes? Find the difference in the number of superheroes they have published.",
+  "askers_note": "DC refers to publisher_name = 'DC Comics'; Marvel Comics refers to publisher_name = 'Marvel Comics'; calculation = SUBTRACT(SUM(publisher_name = 'Marvel Comics'), SUM(publisher_name = 'DC Comics'))",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "publisher": [
+    "id",
+    "publisher_name"
+   ],
+   "superhero": [
+    "publisher_id"
+   ]
+  },
+  "reference_sql": "SELECT CASE WHEN marvel_cnt > dc_cnt THEN 'Marvel Comics' ELSE 'DC Comics' END AS publisher_with_more_superheroes,\n       marvel_cnt - dc_cnt AS difference\nFROM (\n    SELECT SUM(CASE WHEN p.`publisher_name`='Marvel Comics' THEN 1 END) AS marvel_cnt,\n           SUM(CASE WHEN p.`publisher_name`='DC Comics' THEN 1 END)    AS dc_cnt\n    FROM `superhero` s\n    JOIN `publisher` p ON s.`publisher_id` = p.`id`\n) t;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward lookup of named values and columns.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Publisher names visible; plain subtraction"
+ },
+ {
+  "id": "733",
+  "database": "superhero",
+  "question": "How many gold-eyed superheroes did Marvel Comics publish?",
+  "askers_note": "gold-eyed refers to colour = 'Gold' where eye_colour_id = colour.id; superheroes that Marvel Comics published refers to publisher_name = 'Marvel Comics'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "publisher": [
+    "id",
+    "publisher_name"
+   ],
+   "superhero": [
+    "eye_colour_id",
+    "id",
+    "publisher_id"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.colour = 'Gold'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward lookup of named values and columns.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Colour and publisher values visible"
+ },
+ {
+  "id": "775",
+  "database": "superhero",
+  "question": "What is the percentage of blue female superheroes among all female superheroes?",
+  "askers_note": "percentage = MULTIPLY(DIVIDE(SUM(colour = 'Blue' WHERE gender = 'Female'), COUNT(gender = 'Female')), 100); blue refers to the color = 'Blue' WHERE skin_colour_id = colour.id; female refers to gender = 'Female';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "gender": [
+    "gender",
+    "id"
+   ],
+   "superhero": [
+    "gender_id",
+    "id",
+    "skin_colour_id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(CASE WHEN T3.colour = 'Blue' THEN T1.id ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.gender = 'Female'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "'Blue' could be eyes, hair or skin; note picks skin.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Blue heroes naturally means skin colour"
+ },
+ {
+  "id": "792",
+  "database": "superhero",
+  "question": "What is Abomination's superpower?",
+  "askers_note": "Abomination refers to superhero_name = 'Abomination'; superpower refers to power_name;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "hero_power": [
+    "hero_id",
+    "power_id"
+   ],
+   "superhero": [
+    "id",
+    "superhero_name"
+   ],
+   "superpower": [
+    "id",
+    "power_name"
+   ]
+  },
+  "reference_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Abomination'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct power_name lookup"
+ },
+ {
+  "id": "753",
+  "database": "superhero",
+  "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color.",
+  "askers_note": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; no eye color refers to colour = 'No Colour'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "superhero": [
+    "eye_colour_id",
+    "height_cm",
+    "superhero_name"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "No Colour value visible in data"
+ },
+ {
+  "id": "806",
+  "database": "superhero",
+  "question": "Provide the eye colour of the superhero who has Karen Beecher-Duncan as their full name.",
+  "askers_note": "eye colour refers to colour.colour where eye_colour_id = colour.id; Karen Beecher-Duncan is the full name of superhero;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "superhero": [
+    "eye_colour_id",
+    "full_name"
+   ]
+  },
+  "reference_sql": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct full_name to eye colour"
+ },
+ {
+  "id": "794",
+  "database": "superhero",
+  "question": "Which hero was the fastest?",
+  "askers_note": "which hero refers to superhero_name; fastest refers to MAX(attribute_value) WHERE attribute_name = 'Speed';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "attribute": [
+    "attribute_name",
+    "id"
+   ],
+   "hero_attribute": [
+    "attribute_id",
+    "attribute_value",
+    "hero_id"
+   ],
+   "superhero": [
+    "id",
+    "superhero_name"
+   ]
+  },
+  "reference_sql": "SELECT s.superhero_name FROM superhero AS s JOIN hero_attribute AS ha ON s.id = ha.hero_id JOIN attribute AS a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Speed' AND ha.attribute_value = ( SELECT MAX(ha2.attribute_value) FROM hero_attribute AS ha2 JOIN attribute AS a2 ON ha2.attribute_id = a2.id WHERE a2.attribute_name = 'Speed' )",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Speed attribute maximum is evident"
+ },
+ {
+  "id": "791",
+  "database": "superhero",
+  "question": "Calculate the average height for all superhero.",
+  "askers_note": "average = DIVIDE(SUM(height_cm), COUNT(all heros));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "superhero": [
+    "height_cm"
+   ]
+  },
+  "reference_sql": "SELECT AVG(height_cm) FROM superhero WHERE height_cm > 0;",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Keeping missing heights in denominator contradicts docs; unguessable.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Dividing by all heroes includes heights documented as missing"
+ },
+ {
+  "id": "822",
+  "database": "superhero",
+  "question": "How many green-skinned villains are there in the superhero universe?",
+  "askers_note": "green-skinned refers to colour.colour = 'Green' WHERE skin_colour_id = colour.id; villains refers to alignment = 'Bad';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "alignment": [
+    "alignment",
+    "id"
+   ],
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "superhero": [
+    "alignment_id",
+    "id",
+    "skin_colour_id"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'Bad' AND T3.colour = 'Green'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Villain is Bad alignment; skin colour evident"
+ },
+ {
+  "id": "765",
+  "database": "superhero",
+  "question": "How many heroes have stealth power?",
+  "askers_note": "stealth power refers to power_name = 'Stealth';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "hero_power": [
+    "hero_id",
+    "power_id"
+   ],
+   "superpower": [
+    "id",
+    "power_name"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Straightforward lookup of named values and columns.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Stealth is a visible power name"
+ },
+ {
+  "id": "758",
+  "database": "superhero",
+  "question": "Provide the hair colour of the human superhero who is 185 cm tall.",
+  "askers_note": "185 cm tall refers to height_cm = 185; human superhero refers to race = 'human'; hair colour refers to colour where hair_colour_id = colour.id;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "colour": [
+    "colour",
+    "id"
+   ],
+   "race": [
+    "id",
+    "race"
+   ],
+   "superhero": [
+    "hair_colour_id",
+    "height_cm",
+    "race_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T3.colour FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T1.height_cm = 185 AND T2.race = 'Human'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Column and value mapping visible in docs or data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Race, height and hair colour are plain"
+ },
+ {
+  "id": "1192",
+  "database": "thrombosis_prediction",
+  "question": "List all patients who were followed up at the outpatient clinic who underwent a laboratory test in October 1991 and had a total blood bilirubin level within the normal range.",
+  "askers_note": "followed up at the outpatient clinic refers to Admission = '-'; laboratory test in April 1981 refers to Date like '1991-10%'; blood bilirubin level within the normal range refers to T-BIL < 2.0;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "Date",
+    "ID",
+    "T-BIL"
+   ],
+   "Patient": [
+    "Admission",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.Admission = '-' AND T2.\"T-BIL\" < 2.0 AND T2.Date LIKE '1991-10-%'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes and standard calculations.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Admission code and T-BIL range documented"
+ },
+ {
+  "id": "1156",
+  "database": "thrombosis_prediction",
+  "question": "State the ID and age of patient with positive degree of coagulation.",
+  "askers_note": "age refers to SUBTRACT(SUBTRACT(year(current_timestamp), year(Birthday)), MMDD(current_timestamp) < MMDD(Birthday)); positive degree of coagulation refers to RVVT = '+';",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Examination": [
+    "ID",
+    "RVVT"
+   ],
+   "Patient": [
+    "Birthday",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T1.ID, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) - CASE\n    WHEN strftime('%m-%d','now') < strftime('%m-%d', Birthday) THEN 1\n    ELSE 0\n  END AS age FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.RVVT = '+'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Three coagulation columns; note picks only RVVT.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "KCT, RVVT and LAC share description; note picks RVVT"
+ },
+ {
+  "id": "1257",
+  "database": "thrombosis_prediction",
+  "question": "Among the patients whose creatinine level is abnormal, how many of them aren't 70 yet?",
+  "askers_note": "creatinine level is abnormal refers to CRE >= 1.5; aren't 70 yet refers to ADD(Birthday, 70 years) > current_timestamp;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Laboratory": [
+    "CRE",
+    "ID"
+   ],
+   "Patient": [
+    "Birthday",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.CRE >= 1.5 AND  date(Birthday, '+70 years') > date('now')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes and standard calculations.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Creatinine range documented; age calculation standard"
+ },
+ {
+  "id": "1164",
+  "database": "thrombosis_prediction",
+  "question": "How many of the patients with the most serious thrombosis cases examined in 1997 are women?",
+  "askers_note": "the most serious thrombosis refers to Thrombosis = '1' (the most severe one); women refers to sex = 'F'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Examination": [
+    "Examination Date",
+    "ID",
+    "Thrombosis"
+   ],
+   "Patient": [
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID)\nFROM `Patient` AS T1\nJOIN `Examination` AS T2 ON T1.ID = T2.ID\nWHERE T1.`SEX` = 'F'\n  AND STRFTIME('%Y', T2.`Examination Date`) = '1997'\n  AND T2.`Thrombosis` = 1;",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes, columns or standard age logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs mark Thrombosis 1 as most serious"
+ },
+ {
+  "id": "1175",
+  "database": "thrombosis_prediction",
+  "question": "How old was the patient who had the highest hemoglobin count at the time of the laboratory test, and what is the doctor's diagnosis?",
+  "askers_note": "How old the patient refers to SUBTRACT(SUBTRACT(year(`Date`), year(Birthday)), MMDD(`Date`) < MMDD(Birthday)); the highest hemoglobin count refers to MAX(HGB); doctor's diagnosis refers to Patient.diagnosis",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Laboratory": [
+    "Date",
+    "HGB",
+    "ID"
+   ],
+   "Patient": [
+    "Birthday",
+    "Diagnosis",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT STRFTIME('%Y', T2.Date) - STRFTIME('%Y', T1.Birthday) - CASE\n    WHEN strftime('%m-%d',T2.Date) < strftime('%m-%d', Birthday) THEN 1\n    ELSE 0\n  END AS age ,T1.Diagnosis   FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID ORDER BY T2.HGB DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes and standard calculations.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Age at test is standard; only Patient has diagnosis"
+ },
+ {
+  "id": "1243",
+  "database": "thrombosis_prediction",
+  "question": "For all patients who are older than 55 years old, what percentage of those with at least one record indicating an abnormal prothrombin time (PT) are female?",
+  "askers_note": "older than 55 years old = ADD(Birthday, 55 years) < current_timestamp; abnormal prothrombin time (PT) refers to PT > = 14; percentage = DIVIDE(SUM(PT > = 14 AND SEX = 'F'), SUM(PT > = 14)) * 100; female refers to sex = 'F';",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Laboratory": [
+    "ID",
+    "PT"
+   ],
+   "Patient": [
+    "Birthday",
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.PT >= 14 AND T1.SEX = 'F' THEN T1.ID END) AS REAL) * 100 / COUNT(DISTINCT CASE WHEN T2.PT >= 14 THEN T1.ID END) \nFROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE date(Birthday, '+55 years') < date('now')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes, columns or standard age logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "PT normal range under 14 documented"
+ },
+ {
+  "id": "1169",
+  "database": "thrombosis_prediction",
+  "question": "What is the ratio of male to female patients among all those with abnormal uric acid counts?",
+  "askers_note": "male refers to SEX = 'M'; female refers to SEX = 'F'; abnormal uric acid refers to UA < = '8.0' where SEX = 'M', UA < = '6.5' where SEX = 'F'; calculation = DIVIDE(SUM(UA <= '8.0' and SEX = 'M'), SUM(UA <= '6.5 and SEX = 'F'))",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "ID",
+    "UA"
+   ],
+   "Patient": [
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.UA <= 8.0 AND T1.SEX = 'M' THEN T1.ID ELSE NULL END) AS REAL) / COUNT(DISTINCT CASE WHEN T2.UA <= 6.5 AND T1.SEX = 'F' THEN T1.ID ELSE NULL END) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Normal uric acid thresholds are in documentation.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Docs give uric acid normal ranges by sex"
+ },
+ {
+  "id": "1247",
+  "database": "thrombosis_prediction",
+  "question": "How many male patients had a lab result with a normal level of white blood cells, but abnormal fibrinogen level?",
+  "askers_note": "male patients refers to Sex = 'M'; normal level of white blood cells refers to WBC > 3.5 and WBC <9.0; abnormal fibrinogen level refers to FG < = 150 or FG > = 450; Don't compute repetitive ones.",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "FG",
+    "ID",
+    "WBC"
+   ],
+   "Patient": [
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.FG <= 150 OR T2.FG >= 450) AND T2.WBC > 3.5 AND T2.WBC < 9.0 AND T1.SEX = 'M'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes, columns or standard age logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "WBC and FG ranges documented"
+ },
+ {
+  "id": "1270",
+  "database": "thrombosis_prediction",
+  "question": "Among the patients who has a normal anti-scl70, how many of them are female and does not have any symptom?",
+  "askers_note": "normal anti-scl70 refers to SC170 IN('negative', '0'); female refers to Sex = 'F'; does not have any symptom refers to symptoms IS NULL or the patient does not have no examination record; Should consider DISTINCT in the final result;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Examination": [
+    "ID",
+    "Symptoms"
+   ],
+   "Laboratory": [
+    "ID",
+    "SC170"
+   ],
+   "Patient": [
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT p.ID)\nFROM `Patient`   p\nJOIN `Laboratory` l ON p.ID = l.ID\nWHERE p.SEX = 'F'\n  AND l.SC170 IN ('negative','0')\n  AND NOT EXISTS (  \n        SELECT 1\n        FROM `Examination` e\n        WHERE e.ID = p.ID\n          AND e.Symptoms IS NOT NULL\n  );",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Data values show negative and 0 mean normal.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Counting patients without examination record as symptom-free is a choice"
+ },
+ {
+  "id": "1281",
+  "database": "thrombosis_prediction",
+  "question": "Among the patients who have an abnormal level of glutamic oxaloacetic transaminase, when was the youngest of them born?",
+  "askers_note": "abnormal level of glutamic oxaloacetic transaminase refers to GOT > = 60; The larger the birthday value, the younger the person is, and vice versa;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "GOT",
+    "ID"
+   ],
+   "Patient": [
+    "Birthday",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GOT >= 60 ORDER BY T1.Birthday DESC LIMIT 1",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes, columns or standard age logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "GOT normal range under 60 documented"
+ },
+ {
+  "id": "1302",
+  "database": "thrombosis_prediction",
+  "question": "For the patients with a normal range of creatinine phosphokinase, how many of them have a positive measure of degree of coagulation?",
+  "askers_note": "normal range of creatinine phosphokinase refers to CPK < 250; positive measure of degree of coagulation refers to KCT = '+' or RVVT = '+' or LAC = '+' ;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Examination": [
+    "ID",
+    "KCT",
+    "LAC",
+    "RVVT"
+   ],
+   "Laboratory": [
+    "CPK",
+    "ID"
+   ],
+   "Patient": [
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.CPK < 250 AND (T3.KCT = '+' OR T3.RVVT = '+' OR T3.LAC = '+')",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes, columns or standard age logic.",
+  "opus_said": "FINDABLE",
+  "opus_why": "All three coagulation columns documented; any positive counts"
+ },
+ {
+  "id": "1195",
+  "database": "thrombosis_prediction",
+  "question": "What is the average blood albumin level across all lab records for female patients diagnosed with SLE in records where PLT > 400?",
+  "askers_note": "average blood albumin level refers to AVG(ALB); female refers to SEX = 'F'; PLT greater than 400 refers to PLT > 400; diagnosed with SLE refers to Diagnosis= 'SLE'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "ALB",
+    "ID",
+    "PLT"
+   ],
+   "Patient": [
+    "Diagnosis",
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT AVG(T2.ALB) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.PLT > 400 AND T1.Diagnosis = 'SLE' AND T1.SEX = 'F'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes and standard calculations.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Exact 'SLE' excludes composite diagnoses, changing the average"
+ },
+ {
+  "id": "1275",
+  "database": "thrombosis_prediction",
+  "question": "Among the patients who has a normal level of anti-centromere and a normal level of anti-SSB, how many of them are male?",
+  "askers_note": "normal level of anti-centromere refers to CENTROMEA IN('negative', '0'); normal level of anti-SSB refers to SSB IN('negative', '0'); male refers to Sex = 'M'; Should consider DISTINCT in the final result;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "CENTROMEA",
+    "ID",
+    "SSB"
+   ],
+   "Patient": [
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.CENTROMEA IN ('negative', '0') AND T2.SSB IN ('negative', '0') AND T1.SEX = 'M'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Negative codes visible in data.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Data holds only negative and 0 as normal codes"
+ },
+ {
+  "id": "1198",
+  "database": "thrombosis_prediction",
+  "question": "How many female patients were given an APS diagnosis?",
+  "askers_note": "female refers to SEX = 'F'; APS diagnosis refers to Patient.Diagnosis='APS'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Patient": [
+    "Diagnosis",
+    "ID",
+    "SEX"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(ID) FROM Patient WHERE SEX = 'F' AND Diagnosis = 'APS'",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Note picks Patient table and exact APS, excluding combined diagnoses.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "Exact 'APS' in Patient excludes composites; Examination diagnosis also plausible"
+ },
+ {
+  "id": "1256",
+  "database": "thrombosis_prediction",
+  "question": "How many patients with a abnormal C-reactive protein don't have their data recorded?",
+  "askers_note": "abnormal C-reactive protein refers to CRP ='+'; don't have data recorded refers to Description IS NULL;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "Laboratory": [
+    "CRP",
+    "ID"
+   ],
+   "Patient": [
+    "Description",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.CRP = '+') AND T1.Description IS NULL",
+  "group": "39: the data could not settle it",
+  "sonnet_said": "UNWRITTEN",
+  "sonnet_why": "Abnormal CRP limited to '+', despite numeric and graded values.",
+  "opus_said": "UNWRITTEN",
+  "opus_why": "CRP limited to '+', ignoring 2+, 3+ and high numbers"
+ },
+ {
+  "id": "1166",
+  "database": "thrombosis_prediction",
+  "question": "What are the symptoms observed by the youngest patient to ever did a medical examination? Identify the patient diagnosis.",
+  "askers_note": "The larger the birthday value, the younger the person is, and vice versa; patient diagnosis refers to patient.diagnosis",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "Examination": [
+    "ID",
+    "Symptoms"
+   ],
+   "Patient": [
+    "Birthday",
+    "Diagnosis",
+    "ID"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT e.Symptoms, p.Diagnosis FROM Patient AS p INNER JOIN Examination AS e ON p.ID = e.ID WHERE p.Birthday = ( SELECT MAX(p2.Birthday) FROM Patient AS p2 INNER JOIN Examination AS e2 ON p2.ID = e2.ID ) AND NOT e.Symptoms IS NULL UNION SELECT NULL AS Symptoms, p.Diagnosis FROM Patient AS p WHERE p.ID = (SELECT p2.ID FROM Patient AS p2 INNER JOIN Examination AS e2 ON p2.ID = e2.ID WHERE p2.Birthday = (SELECT MAX(p3.Birthday) FROM Patient AS p3 INNER JOIN Examination AS e3 ON p3.ID = e3.ID ) ) AND NOT EXISTS( SELECT 1 FROM Examination AS e WHERE e.ID = p.ID AND NOT e.Symptoms IS NULL )",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented ranges, codes and standard calculations.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Youngest means latest birthday; both diagnoses agree"
+ },
+ {
+  "id": "198",
+  "database": "toxicology",
+  "question": "On average how many single bonds does a carcinogenic molecule contain?",
+  "askers_note": "carcinogenic molecules refers to label = '+'; single-bonded refers to bond_type = '-'; average = DIVIDE(SUM(bond_type = '-'), COUNT(molecule_id))",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "bond": [
+    "bond_type",
+    "molecule_id"
+   ],
+   "molecule": [
+    "label",
+    "molecule_id"
+   ]
+  },
+  "reference_sql": "SELECT CAST(SUM(IIF(T1.bond_type = '-', 1, 0)) AS REAL) / COUNT(DISTINCT T1.molecule_id) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Average per carcinogenic molecule; codes documented"
+ },
+ {
+  "id": "208",
+  "database": "toxicology",
+  "question": "Which type of label is the most numerous in molecules with hydrogen?",
+  "askers_note": "with hydrogen refers to element = 'h'; label most numerous in atoms refers to MAX(COUNT(label));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "atom": [
+    "element",
+    "molecule_id"
+   ],
+   "molecule": [
+    "label",
+    "molecule_id"
+   ]
+  },
+  "reference_sql": "SELECT T.label FROM ( SELECT T2.label, COUNT(T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'h' GROUP BY T2.label ORDER BY COUNT(T2.molecule_id) DESC LIMIT 1 ) t",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Element h documented; most frequent label"
+ },
+ {
+  "id": "248",
+  "database": "toxicology",
+  "question": "List all the atom IDs of the triple bonds in molecule \"TR041\"?",
+  "askers_note": "TR041 is the molecule id; triple bond refers to bond_type = '#';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "atom": [
+    "atom_id"
+   ],
+   "bond": [
+    "bond_id",
+    "bond_type",
+    "molecule_id"
+   ],
+   "connected": [
+    "atom_id",
+    "bond_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.atom_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '#' AND T3.molecule_id = 'TR041'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Triple bond code documented"
+ },
+ {
+  "id": "213",
+  "database": "toxicology",
+  "question": "What type of bond is there between the atoms TR004_8 and TR004_20?",
+  "askers_note": "type of bond refers to bond_type; between the atoms TR004_8 and TR004_20 refers to atom_id = 'TR004_8' AND atom_id2 = 'TR004_20' OR another way around",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "bond": [
+    "bond_id",
+    "bond_type"
+   ],
+   "connected": [
+    "atom_id",
+    "atom_id2",
+    "bond_id"
+   ]
+  },
+  "reference_sql": "SELECT distinct T1.bond_type FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.atom_id = 'TR004_8' AND T2.atom_id2 = 'TR004_20' OR T2.atom_id2 = 'TR004_8' AND T2.atom_id = 'TR004_20'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct atom pair lookup"
+ },
+ {
+  "id": "232",
+  "database": "toxicology",
+  "question": "Please list top three molecules that have single bonds between two atoms and are not carcinogenic in alphabetical order.",
+  "askers_note": "label = '-' means molecules are not carcinogenic; single type bond refers to bond_type = '-'; list top three molecules refers to return molecule_id and order by molecule_id;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "bond": [
+    "bond_type",
+    "molecule_id"
+   ],
+   "molecule": [
+    "label",
+    "molecule_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-' AND T2.label = '-' ORDER BY T2.molecule_id LIMIT 3",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Codes documented; ordering stated in question"
+ },
+ {
+  "id": "253",
+  "database": "toxicology",
+  "question": "List the elements of all the triple bonds.",
+  "askers_note": "triple bond refers to bond_type = '#';",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "atom": [
+    "atom_id",
+    "element"
+   ],
+   "bond": [
+    "bond_id",
+    "bond_type"
+   ],
+   "connected": [
+    "atom_id",
+    "bond_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '#'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Triple bond code documented"
+ },
+ {
+  "id": "240",
+  "database": "toxicology",
+  "question": "List all distinct elements of the toxicology of the molecule \"TR004\".",
+  "askers_note": "TR004 is the molecule id;",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "atom": [
+    "element",
+    "molecule_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR004'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented codes and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Molecule ID given in question"
+ },
+ {
+  "id": "247",
+  "database": "toxicology",
+  "question": "List all the elements of atoms that are not bond with any other atoms.",
+  "askers_note": "atoms are bond with other atoms means atom_id NOT in connected table;",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "atom": [
+    "atom_id",
+    "element"
+   ],
+   "connected": [
+    "atom_id"
+   ]
+  },
+  "reference_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.atom_id NOT IN (SELECT DISTINCT atom_id FROM connected)",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Unbonded atoms are absent from connected table"
+ },
+ {
+  "id": "212",
+  "database": "toxicology",
+  "question": "Which element is the least numerous in non-carcinogenic molecules?",
+  "askers_note": "label = '-' means molecules are non-carcinogenic; least numerous refers to MIN(COUNT(element));",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "atom": [
+    "element",
+    "molecule_id"
+   ],
+   "molecule": [
+    "label",
+    "molecule_id"
+   ]
+  },
+  "reference_sql": "SELECT `a`.`element`\nFROM `atom` AS `a`\nJOIN `molecule` AS `m`  ON `a`.`molecule_id` = `m`.`molecule_id`\nWHERE `m`.`label` = '-'\nGROUP BY `a`.`element`\nHAVING COUNT(*) = (\n    SELECT MIN(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM `atom` AS `a2`\n        JOIN `molecule` AS `m2` ON `a2`.`molecule_id` = `m2`.`molecule_id`\n        WHERE `m2`.`label` = '-'\n        GROUP BY `a2`.`element`\n    )\n);",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Documented codes and standard calculation fixed by question.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Minus label documented; least count direct"
+ },
+ {
+  "id": "236",
+  "database": "toxicology",
+  "question": "What are the bond type and the atoms of the bond ID of TR001_6_9?",
+  "askers_note": "atoms refer to atom_id, atom_id2",
+  "note_rewritten_by_the_correctors": true,
+  "where_to_look": {
+   "bond": [
+    "bond_id",
+    "bond_type"
+   ],
+   "connected": [
+    "atom_id",
+    "atom_id2",
+    "bond_id"
+   ]
+  },
+  "reference_sql": "SELECT T1.bond_type, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.bond_id = 'TR001_6_9'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Direct bond id lookup"
+ },
+ {
+  "id": "234",
+  "database": "toxicology",
+  "question": "How many bonds which involved atom 12 does molecule TR009 have?",
+  "askers_note": "TR009 is the molecule id; involved atom 12 refers to atom_id = 'TR009_12' or atom_id2 = 'TR009_12'",
+  "note_rewritten_by_the_correctors": false,
+  "where_to_look": {
+   "connected": [
+    "atom_id",
+    "atom_id2",
+    "bond_id"
+   ]
+  },
+  "reference_sql": "SELECT COUNT(DISTINCT bond_id) FROM connected WHERE atom_id = 'TR009_12' OR atom_id2 = 'TR009_12'",
+  "group": "117: the data could settle it",
+  "sonnet_said": "FINDABLE",
+  "sonnet_why": "Element and bond codes documented; calculation standard.",
+  "opus_said": "FINDABLE",
+  "opus_why": "Atom id format documented"
+ }
+]

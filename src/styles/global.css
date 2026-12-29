@@ -1058,6 +1058,12 @@ strong { font-weight: 600; color: var(--text); }
   color: var(--muted);
   margin-top: 0.7rem;
 }
+/* Small print after the last paragraph of an essay. */
+.prose p:not(.metric-note) + .metric-note {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
 
 /* A pull-quote that is an argument, not decoration. */
 .prose .claim {
@@ -1070,6 +1076,23 @@ strong { font-weight: 600; color: var(--text); }
   border-bottom: 1px solid var(--hairline);
   padding: 1.15rem 0;
   margin: 2.5rem 0;
+}
+
+/* One-line summary at the end of a section, for readers who skim. */
+.prose .takeaway {
+  font-family: var(--font-heading);
+  font-size: 0.88em;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 0.95rem 1.15rem;
+  margin: 2rem 0;
+}
+.prose .takeaway b {
+  font-weight: 650;
+  color: var(--accent);
+  margin-right: 0.35em;
 }
 
 /* ===== Series nav ===== */

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1018" width="400" height="1018" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">One question, one reply, one saved answer</title><desc id="desc">Two panels. On the left, what the agent hands back for the question, who is the strongest player in the database: five names, Christopher Samba, Daniel van Buyten, Didier Drogba, Herold Goulon and John Carew. Under the answer it says what it did: it returned every player who reached the highest strength score on any record. Under that it says what is still open: strongest was read as peak strength, and by overall rating it would be a different measure altogether. On the right, the person replies that by strongest they meant the highest overall rating, not the strength score. The new answer is Lionel Messi, and the correction can be saved for next time with who it applies to, an owner and a date to check it again.</desc>
+<rect width="400" height="1018" fill="#FFFFFF"/>
+<text x="16" y="28" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >What the agent hands back</text>
+<rect x="16" y="42" width="368" height="444" rx="8" fill="#FFFFFF" stroke="#DCDCE0" />
+<text x="38" y="78" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Who is the strongest player</text>
+<text x="38" y="100" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >in the database?</text>
+<text x="38" y="128" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >Christopher Samba, Daniel van Buyten,</text>
+<text x="38" y="150" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >Didier Drogba, Herold Goulon,</text>
+<text x="38" y="172" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >John Carew</text>
+<line x1="38.0" y1="196.0" x2="362.0" y2="196.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="38" y="224" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >What I did</text>
+<text x="38" y="247" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >Returned every player who reached</text>
+<text x="38" y="269" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >the highest strength score on any</text>
+<text x="38" y="291" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >record (96): five players are tied.</text>
+<line x1="38.0" y1="315.0" x2="362.0" y2="315.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="38" y="343" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >Still open</text>
+<text x="38" y="366" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >‘Strongest’ was read as peak strength</text>
+<text x="38" y="388" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >score. … by overall rating it would be</text>
+<text x="38" y="410" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >a different measure altogether.</text>
+<rect x="38" y="434" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#B9BBC3" />
+<text x="76.0" y="455" font-size="14.5" fill="#111113" font-weight="550" text-anchor="middle" >Right</text>
+<rect x="124" y="434" width="156" height="32" rx="6" fill="#111113" stroke="#111113" />
+<text x="202.0" y="455" font-size="14.5" fill="#FFFFFF" font-weight="550" text-anchor="middle" >Not what I meant</text>
+<line x1="200.0" y1="492.0" x2="200.0" y2="516.0" stroke="#111113" stroke-width="1.75" />
+<polygon points="200.0,518.0 195.0,508.0 205.0,508.0" fill="#111113"/>
+<text x="16" y="542" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >What you do with it</text>
+<rect x="16" y="556" width="368" height="396" rx="8" fill="#FFFFFF" stroke="#DCDCE0" />
+<text x="38" y="592" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >Your reply</text>
+<rect x="38" y="608" width="324" height="66" rx="6" fill="rgba(36,67,214,0.07)" stroke="none" />
+<text x="52" y="634" font-size="15.5" fill="#111113" font-weight="500" text-anchor="start" >By strongest I meant the highest</text>
+<text x="52" y="656" font-size="15.5" fill="#111113" font-weight="500" text-anchor="start" >overall rating, not the strength score.</text>
+<text x="38" y="708" font-size="15.5" fill="#62646C" font-weight="400" text-anchor="start" >New answer</text>
+<text x="140" y="708" font-size="20" fill="#111113" font-weight="650" text-anchor="start" >Lionel Messi</text>
+<line x1="38.0" y1="734.0" x2="362.0" y2="734.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="38" y="764" font-size="15.5" fill="#111113" font-weight="650" text-anchor="start" >Save this for next time?</text>
+<text x="38" y="791" font-size="15" fill="#62646C" font-weight="400" text-anchor="start" >Note</text>
+<text x="140" y="791" font-size="15" fill="#111113" font-weight="500" text-anchor="start" >strongest = overall rating</text>
+<text x="38" y="818" font-size="15" fill="#62646C" font-weight="400" text-anchor="start" >Applies to</text>
+<text x="140" y="818" font-size="15" fill="#111113" font-weight="500" text-anchor="start" >my team</text>
+<text x="38" y="845" font-size="15" fill="#62646C" font-weight="400" text-anchor="start" >Owner</text>
+<text x="140" y="845" font-size="15" fill="#111113" font-weight="500" text-anchor="start" >me</text>
+<text x="38" y="872" font-size="15" fill="#62646C" font-weight="400" text-anchor="start" >Check again</text>
+<text x="140" y="872" font-size="15" fill="#111113" font-weight="500" text-anchor="start" >in six months</text>
+<rect x="38" y="899" width="76" height="32" rx="6" fill="#111113" stroke="#111113" />
+<text x="76.0" y="920" font-size="14.5" fill="#FFFFFF" font-weight="550" text-anchor="middle" >Save</text>
+<rect x="124" y="899" width="128" height="32" rx="6" fill="#FFFFFF" stroke="#B9BBC3" />
+<text x="188.0" y="920" font-size="14.5" fill="#111113" font-weight="550" text-anchor="middle" >Just this once</text>
+<text x="16" y="978" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >“What I did” is for the gaps the agent never</text>
+<text x="16" y="999" font-size="15" fill="#111113" font-weight="600" text-anchor="start" >noticed. “Still open” is for the ones it did.</text>
+</svg>

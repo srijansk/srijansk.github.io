@@ -1,0 +1,89 @@
+way_of_working,model,database,items,tokens_reported,tokens_less_the_fixed_start,tool_uses,seconds,database_queries
+explain first,Claude Opus 5.6,california_schools,15,180948,126188,36,503,170
+explain first,Claude Opus 5.6,card_games,16,193611,138851,53,720,208
+explain first,Claude Opus 5.6,codebase_community,12,134065,79305,35,421,130
+explain first,Claude Opus 5.6,debit_card_specializing,16,162118,107358,30,582,142
+explain first,Claude Opus 5.6,european_football_2,13,146375,91615,31,458,159
+explain first,Claude Opus 5.6,financial,12,120408,65648,26,266,141
+explain first,Claude Opus 5.6,formula_1,20,197850,143090,40,592,276
+explain first,Claude Opus 5.6,student_club,13,129792,75032,20,275,78
+explain first,Claude Opus 5.6,superhero,12,142853,88093,25,401,150
+explain first,Claude Opus 5.6,thrombosis_prediction,16,160192,105432,41,501,157
+explain first,Claude Opus 5.6,toxicology,11,98606,43846,16,243,76
+explain first,Claude Sonnet 5.6,california_schools,15,87858,33098,7,66,59
+explain first,Claude Sonnet 5.6,card_games,16,84032,29272,7,119,75
+explain first,Claude Sonnet 5.6,codebase_community,12,76886,22126,7,39,34
+explain first,Claude Sonnet 5.6,debit_card_specializing,16,79810,25050,6,83,68
+explain first,Claude Sonnet 5.6,european_football_2,13,80470,25710,5,70,37
+explain first,Claude Sonnet 5.6,financial,12,75770,21010,5,42,30
+explain first,Claude Sonnet 5.6,formula_1,20,86194,31434,8,74,66
+explain first,Claude Sonnet 5.6,student_club,13,92954,38194,6,48,33
+explain first,Claude Sonnet 5.6,superhero,12,78554,23794,5,40,42
+explain first,Claude Sonnet 5.6,thrombosis_prediction,16,87801,33041,6,65,73
+explain first,Claude Sonnet 5.6,toxicology,11,73354,18594,6,43,34
+just ask,Claude Opus 5.6,california_schools,15,145279,90519,30,356,133
+just ask,Claude Opus 5.6,card_games,16,136642,81882,25,315,141
+just ask,Claude Opus 5.6,codebase_community,12,111363,56603,16,263,143
+just ask,Claude Opus 5.6,debit_card_specializing,16,125757,70997,21,324,115
+just ask,Claude Opus 5.6,european_football_2,13,123576,68816,21,304,115
+just ask,Claude Opus 5.6,financial,12,96711,41951,15,146,111
+just ask,Claude Opus 5.6,formula_1,20,168228,113468,38,515,138
+just ask,Claude Opus 5.6,student_club,13,115475,60715,15,158,60
+just ask,Claude Opus 5.6,superhero,12,101691,46931,16,137,74
+just ask,Claude Opus 5.6,thrombosis_prediction,16,138517,83757,30,383,136
+just ask,Claude Opus 5.6,toxicology,11,83831,29071,11,114,43
+just ask,Claude Sonnet 5.6,california_schools,15,78607,23847,5,33,38
+just ask,Claude Sonnet 5.6,card_games,16,80085,25325,7,108,55
+just ask,Claude Sonnet 5.6,codebase_community,12,73070,18310,5,27,26
+just ask,Claude Sonnet 5.6,debit_card_specializing,16,73024,18264,5,39,42
+just ask,Claude Sonnet 5.6,european_football_2,13,75455,20695,4,27,24
+just ask,Claude Sonnet 5.6,financial,12,71843,17083,4,27,23
+just ask,Claude Sonnet 5.6,formula_1,20,79740,24980,5,40,38
+just ask,Claude Sonnet 5.6,student_club,13,84028,29268,5,24,28
+just ask,Claude Sonnet 5.6,superhero,12,73149,18389,4,23,27
+just ask,Claude Sonnet 5.6,thrombosis_prediction,16,75508,20748,5,32,40
+just ask,Claude Sonnet 5.6,toxicology,11,68378,13618,4,30,22
+"next time, corrections on file",Claude Opus 5.6,california_schools,15,167056,112296,31,469,128
+"next time, corrections on file",Claude Opus 5.6,card_games,16,121052,66292,28,253,123
+"next time, corrections on file",Claude Opus 5.6,codebase_community,12,92248,37488,16,102,67
+"next time, corrections on file",Claude Opus 5.6,debit_card_specializing,16,118568,63808,21,305,80
+"next time, corrections on file",Claude Opus 5.6,european_football_2,13,104107,49347,18,264,78
+"next time, corrections on file",Claude Opus 5.6,financial,12,96830,42070,17,147,86
+"next time, corrections on file",Claude Opus 5.6,formula_1,20,127505,72745,29,249,158
+"next time, corrections on file",Claude Opus 5.6,student_club,13,109963,55203,15,134,60
+"next time, corrections on file",Claude Opus 5.6,superhero,12,91142,36382,15,99,53
+"next time, corrections on file",Claude Opus 5.6,thrombosis_prediction,16,116883,62123,30,233,111
+"next time, corrections on file",Claude Opus 5.6,toxicology,11,79531,24771,9,101,47
+"next time, corrections on file",Claude Sonnet 5.6,california_schools,15,77256,22496,5,29,28
+"next time, corrections on file",Claude Sonnet 5.6,card_games,16,77408,22648,4,35,29
+"next time, corrections on file",Claude Sonnet 5.6,codebase_community,12,71821,17061,4,22,22
+"next time, corrections on file",Claude Sonnet 5.6,debit_card_specializing,16,74560,19800,5,42,33
+"next time, corrections on file",Claude Sonnet 5.6,european_football_2,13,76461,21701,5,61,29
+"next time, corrections on file",Claude Sonnet 5.6,financial,12,71510,16750,4,27,24
+"next time, corrections on file",Claude Sonnet 5.6,formula_1,20,76275,21515,5,31,37
+"next time, corrections on file",Claude Sonnet 5.6,student_club,13,79122,24362,4,21,21
+"next time, corrections on file",Claude Sonnet 5.6,superhero,12,73503,18743,5,23,28
+"next time, corrections on file",Claude Sonnet 5.6,thrombosis_prediction,16,75363,20603,5,29,33
+"next time, corrections on file",Claude Sonnet 5.6,toxicology,11,68414,13654,4,21,20
+"revise after the replies (second test, run again)",Claude Opus 5.6,california_schools,7,99706,44946,12,123,63
+"revise after the replies (second test, run again)",Claude Opus 5.6,card_games,9,91474,36714,14,83,68
+"revise after the replies (second test, run again)",Claude Opus 5.6,codebase_community,5,77808,23048,8,34,23
+"revise after the replies (second test, run again)",Claude Opus 5.6,debit_card_specializing,6,78820,24060,9,63,37
+"revise after the replies (second test, run again)",Claude Opus 5.6,european_football_2,4,75750,20990,8,32,16
+"revise after the replies (second test, run again)",Claude Opus 5.6,financial,4,75633,20873,7,40,21
+"revise after the replies (second test, run again)",Claude Opus 5.6,formula_1,11,105060,50300,15,150,56
+"revise after the replies (second test, run again)",Claude Opus 5.6,student_club,5,82505,27745,10,49,30
+"revise after the replies (second test, run again)",Claude Opus 5.6,superhero,9,82864,28104,9,48,39
+"revise after the replies (second test, run again)",Claude Opus 5.6,thrombosis_prediction,11,94281,39521,17,90,58
+"revise after the replies (second test, run again)",Claude Opus 5.6,toxicology,3,70619,15859,7,31,20
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,california_schools,9,75243,20483,4,21,16
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,card_games,8,74870,20110,4,23,16
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,codebase_community,5,69523,14763,4,17,9
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,debit_card_specializing,10,72285,17525,3,31,12
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,european_football_2,9,72814,18054,3,13,9
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,financial,7,71004,16244,4,14,3
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,formula_1,11,75911,21151,7,147,14
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,student_club,7,71257,16497,4,19,10
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,superhero,8,70270,15510,3,11,8
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,thrombosis_prediction,12,75769,21009,5,25,22
+"revise after the replies (second test, run again)",Claude Sonnet 5.6,toxicology,2,65213,10453,3,7,2

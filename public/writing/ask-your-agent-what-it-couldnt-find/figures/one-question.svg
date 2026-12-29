@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">One question, two kinds of help</title><desc id="desc">A real benchmark question: which team won the most away matches in Scotland’s Premier League in the 2010 season? Two seasons fit. In 2009/10 Rangers and Celtic won 11 away matches each. In 2010/11 Rangers won 16. With only the question, both models answered Rangers, the 2010/11 season. Told exactly which tables and columns to use, both answered Rangers again. Given the asker’s note, 2010 season refers to season = 2009/2010, both answered Rangers and Celtic, which is what the asker meant.</desc>
+<rect width="1000" height="470" fill="#FFFFFF"/>
+<rect x="40" y="28" width="920" height="58" rx="3" fill="#F7F7F8" stroke="#DCDCE0" />
+<text x="62" y="64" font-size="19.5" fill="#111113" font-weight="600" text-anchor="start" >“Which team won the most away matches in Scotland’s Premier League in the 2010 season?”</text>
+<text x="40" y="122" font-size="16" fill="#111113" font-weight="650" text-anchor="start" >Two seasons fit “2010”</text>
+<rect x="382.1" y="104" width="365.0" height="114" rx="4" fill="#EBEBEE" stroke="none" />
+<text x="564.5833333333334" y="122" font-size="14" fill="#62646C" font-weight="600" text-anchor="middle" >the year 2010</text>
+<rect x="230.0" y="132" width="282.9" height="28" rx="4" fill="#2443D6" stroke="none" />
+<text x="371.4375" y="151.5" font-size="14.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >2009/10 season</text>
+<text x="526.875" y="151.5" font-size="15" fill="#111113" font-weight="500" text-anchor="start" >Rangers and Celtic, 11 away wins each</text>
+<rect x="595.0" y="172" width="289.0" height="28" rx="4" fill="#111113" stroke="none" />
+<text x="739.4791666666667" y="191.5" font-size="14.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >2010/11 season</text>
+<text x="581.0" y="191.5" font-size="15" fill="#111113" font-weight="500" text-anchor="end" >Rangers, 16 away wins</text>
+<rect x="40" y="240" width="288" height="200" rx="3" fill="#FFFFFF" stroke="#DCDCE0" />
+<text x="60" y="272" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >The question, nothing else</text>
+<text x="60" y="299" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >The agent finds the</text>
+<text x="60" y="320" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >tables by itself.</text>
+<line x1="60.0" y1="338.0" x2="308.0" y2="338.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="60" y="374" font-size="25" fill="#111113" font-weight="650" text-anchor="start" >Rangers</text>
+<text x="60" y="397" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >2010/11 season</text>
+<text x="60" y="423" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >both models</text>
+<circle cx="188.0" cy="418.0" r="9" fill="#C2410C" />
+<text x="188" y="423" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle" >✕</text>
+<text x="204" y="423" font-size="14.5" fill="#111113" font-weight="600" text-anchor="start" >not as meant</text>
+<rect x="356" y="240" width="288" height="200" rx="3" fill="#FFFFFF" stroke="#DCDCE0" />
+<text x="376" y="272" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Plus where to look</text>
+<text x="376" y="299" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >The exact tables and</text>
+<text x="376" y="320" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >the columns to use.</text>
+<line x1="376.0" y1="338.0" x2="624.0" y2="338.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="376" y="374" font-size="25" fill="#111113" font-weight="650" text-anchor="start" >Rangers</text>
+<text x="376" y="397" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >2010/11 season</text>
+<text x="376" y="423" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >both models</text>
+<circle cx="504.0" cy="418.0" r="9" fill="#C2410C" />
+<text x="504" y="423" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle" >✕</text>
+<text x="520" y="423" font-size="14.5" fill="#111113" font-weight="600" text-anchor="start" >not as meant</text>
+<rect x="672" y="240" width="288" height="200" rx="3" fill="rgba(36,67,214,0.05)" stroke="rgba(36,67,214,0.4)" />
+<text x="692" y="272" font-size="17" fill="#111113" font-weight="650" text-anchor="start" >Plus the asker’s note</text>
+<text x="692" y="299" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >“2010 season refers to</text>
+<text x="692" y="320" font-size="15.5" fill="#2C2D32" font-weight="400" text-anchor="start" >season = ‘2009/2010’”</text>
+<line x1="692.0" y1="338.0" x2="940.0" y2="338.0" stroke="#EBEBEE" stroke-width="1.25" />
+<text x="692" y="374" font-size="25" fill="#111113" font-weight="650" text-anchor="start" >Rangers and Celtic</text>
+<text x="692" y="397" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >2009/10 season</text>
+<text x="692" y="423" font-size="14.5" fill="#62646C" font-weight="400" text-anchor="start" >both models</text>
+<circle cx="820.0" cy="418.0" r="9" fill="#2443D6" />
+<text x="820" y="423" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle" >✓</text>
+<text x="836" y="423" font-size="14.5" fill="#111113" font-weight="600" text-anchor="start" >as meant</text>
+</svg>

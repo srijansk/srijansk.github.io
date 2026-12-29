@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="title desc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">The loop</title><desc id="desc">Five steps. You say what you need it for. The agent looks. The agent hands back two things: what it did, and what is still open. You correct what it got wrong, in one short message. You write the correction down, with who it applies to, an owner and a date to check it again, and the next agent reads it before it answers.</desc>
+<rect width="1000" height="300" fill="#FFFFFF"/>
+<rect x="40" y="32" width="164" height="176" rx="4" fill="rgba(36,67,214,0.05)" stroke="rgba(36,67,214,0.4)" />
+<rect x="54" y="48" width="50" height="24" rx="12" fill="#2443D6" stroke="none" />
+<text x="79.0" y="65" font-size="13.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >You</text>
+<text x="54" y="102" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Say what you</text>
+<text x="54" y="123" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >need it for</text>
+<text x="54" y="158" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >the goal, and how</text>
+<text x="54" y="178" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >you’ll judge it</text>
+<line x1="207.0" y1="120.0" x2="224.0" y2="120.0" stroke="#62646C" stroke-width="1.75" />
+<polygon points="226.0,120.0 216.0,125.0 216.0,115.0" fill="#62646C"/>
+<rect x="229" y="32" width="164" height="176" rx="4" fill="#FFFFFF" stroke="#DCDCE0" />
+<rect x="243" y="48" width="62" height="24" rx="12" fill="#111113" stroke="none" />
+<text x="274.0" y="65" font-size="13.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >Agent</text>
+<text x="243" y="102" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Look</text>
+<text x="243" y="158" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >the data, and the</text>
+<text x="243" y="178" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >saved corrections</text>
+<line x1="396.0" y1="120.0" x2="413.0" y2="120.0" stroke="#62646C" stroke-width="1.75" />
+<polygon points="415.0,120.0 405.0,125.0 405.0,115.0" fill="#62646C"/>
+<rect x="418" y="32" width="164" height="176" rx="4" fill="#FFFFFF" stroke="#DCDCE0" />
+<rect x="432" y="48" width="62" height="24" rx="12" fill="#111113" stroke="none" />
+<text x="463.0" y="65" font-size="13.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >Agent</text>
+<text x="432" y="102" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Hand back</text>
+<text x="432" y="123" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >two things</text>
+<text x="432" y="158" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >what it did, and</text>
+<text x="432" y="178" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >what’s still open</text>
+<line x1="585.0" y1="120.0" x2="602.0" y2="120.0" stroke="#62646C" stroke-width="1.75" />
+<polygon points="604.0,120.0 594.0,125.0 594.0,115.0" fill="#62646C"/>
+<rect x="607" y="32" width="164" height="176" rx="4" fill="rgba(36,67,214,0.05)" stroke="rgba(36,67,214,0.4)" />
+<rect x="621" y="48" width="50" height="24" rx="12" fill="#2443D6" stroke="none" />
+<text x="646.0" y="65" font-size="13.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >You</text>
+<text x="621" y="102" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Correct what</text>
+<text x="621" y="123" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >it got wrong</text>
+<text x="621" y="158" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >in one short</text>
+<text x="621" y="178" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >message</text>
+<line x1="774.0" y1="120.0" x2="791.0" y2="120.0" stroke="#62646C" stroke-width="1.75" />
+<polygon points="793.0,120.0 783.0,125.0 783.0,115.0" fill="#62646C"/>
+<rect x="796" y="32" width="164" height="176" rx="4" fill="rgba(36,67,214,0.05)" stroke="rgba(36,67,214,0.4)" />
+<rect x="810" y="48" width="50" height="24" rx="12" fill="#2443D6" stroke="none" />
+<text x="835.0" y="65" font-size="13.5" fill="#FFFFFF" font-weight="650" text-anchor="middle" >You</text>
+<text x="810" y="102" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >Write it</text>
+<text x="810" y="123" font-size="16.5" fill="#111113" font-weight="650" text-anchor="start" >down</text>
+<text x="810" y="158" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >who it applies to,</text>
+<text x="810" y="178" font-size="14" fill="#2C2D32" font-weight="400" text-anchor="start" >owner, check date</text>
+<path d="M878 208 V246 H311 V220" fill="none" stroke="#2443D6" stroke-width="2"/><polygon points="311,211 305,222 317,222" fill="#2443D6"/>
+<text x="594.5" y="274" font-size="15" fill="#111113" font-weight="600" text-anchor="middle" >the next agent reads it before it answers</text>
+</svg>
